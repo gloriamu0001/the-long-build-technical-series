@@ -1,0 +1,98 @@
+<div align="center">
+
+# The Long Build · Technical Series
+
+**You use AI for simple tasks. This course takes you from working well with AI to launching an app with paying users. No coding background needed.**
+
+A free course of 35 planned tutorials on one illustrated course map, published one at a time. For working professionals who want to build with AI, at about 2–3 hours a week.
+
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
+
+[Open the course map](https://gloriamu0001.github.io/the-long-build-technical-series/) · [Start with tutorial 1.1](https://gloriamu0001.github.io/the-long-build-technical-series/s1-1-llm-fundamentals-and-tool-selection/) · [Get each new tutorial by email](https://gloriamu.substack.com/subscribe)
+
+<img src="docs/social-preview.png" alt="The Long Build · Technical Series: from simple AI tasks to an app with paying users. A free course for professionals with no coding background. Beside the text, an illustrated town with four buildings, a dashed fifth building that is planned, and a numbered route through them." width="100%">
+
+</div>
+
+---
+
+## Why this course
+
+Most guides to building with AI are out of date. Today's models are very capable, so the skills a builder needs have changed. The skills that grow are directing the AI and checking its work, not writing the code yourself. This course teaches only what still matters, and spends none of your time on the rest.
+
+- **For people with no coding background.** It is written for working professionals in roles such as marketing, consulting or operations, who use AI only for simple tasks today.
+- **A route, not a pile of tutorials.** The course is a map of 35 stops in five districts. Each district has a goal: a real result you can show.
+- **Current.** Each tutorial shows the date it was last checked, and uses the models and tools of that date.
+- **Shown, not told.** Each tutorial has a worked example from a non-technical job, run for real with Claude, with the real output shown.
+
+## What you get
+
+**A course map.** The home page is an illustrated town. Each district is a building, and each tutorial is a numbered stop on the road through it. A yellow stop is published, a white stop is coming soon, and a dashed stop is planned. When you finish a tutorial, you can stamp it "Done" on your map.
+
+<img src="docs/course-map.png" alt="The course map: an illustrated town with the Apprentice Workshop, the Night-Shift Factory, the Corner Shop, the Busy Market and a planned Lab on the Hill, joined by a road of numbered stops from 1.1 to 5.5. A pink 'You are here' sign marks stop 1.1." width="100%">
+
+**Interactive tutorials.** Each tutorial answers the questions a newcomer asks, in plain words and drawings. It has a worked example with prompts you can copy, the common mistakes and the fix for each, and vetted further resources.
+
+## The route
+
+| District | What you learn | What you have at the end | Tutorials |
+| --- | --- | --- | --- |
+| 1. The Apprentice Workshop | Working with AI | A multi-step work task completed with AI, all output verified | 8 |
+| 2. The Night-Shift Factory | Automation | A scheduled automation running unattended on a work task | 8 |
+| 3. The Corner Shop | Your first web application | A password-protected web tool at a public URL, with no exposed data and with backups | 5 |
+| 4. The Busy Market | Production applications | A deployed application with users and live payments | 9 |
+| 5. The Lab on the Hill (planned) | AI-native applications | An AI feature in production with evals, tracing and cost limits | 5 |
+
+Districts 1 to 4 will be written. District 5 is planned.
+
+## Start here: tutorial 1.1
+
+[**How an AI model works, and how to choose your model, assistant and plan**](https://gloriamu0001.github.io/the-long-build-technical-series/s1-1-llm-fundamentals-and-tool-selection/)
+
+<a href="https://gloriamu0001.github.io/the-long-build-technical-series/s1-1-llm-fundamentals-and-tool-selection/"><img src="docs/tutorial-1-1.png" alt="The top of tutorial 1.1: the title, a contents list, and a drawing of an office that stands for an AI model, labeled with the questions the tutorial answers." width="100%"></a>
+
+Picture the AI behind Claude, ChatGPT or Gemini as a new colleague. It has read a vast library, and it works only from what is on its desk. The tutorial explains how that colleague reads, writes and goes wrong. Then it walks you through six choices, from which model to use to whether to pay.
+
+It answers these questions:
+
+- Why does AI state wrong things so confidently?
+- Which should I use for what: Fable, Opus or Sonnet (Claude's models); Claude, ChatGPT or Gemini?
+- Can I run a model on my own laptop, and should I?
+- Do I need a paid plan, and what do usage limits mean for me?
+
+Also on Substack: [How AI models work](https://gloriamu.substack.com/p/how-ai-models-work).
+
+## Published so far
+
+| Tutorial | Published |
+| --- | --- |
+| [1.1 LLM fundamentals and tool selection](https://gloriamu0001.github.io/the-long-build-technical-series/s1-1-llm-fundamentals-and-tool-selection/) | 8 December 2026 |
+
+Next: 1.2 Task specification and delegation. To get each new tutorial by email, [subscribe on Substack](https://gloriamu.substack.com/subscribe).
+
+## How to follow it
+
+1. Open the [course map](https://gloriamu0001.github.io/the-long-build-technical-series/) and start at stop 1.1.
+2. Take the stops in order. The course is planned for about 2–3 hours a week.
+3. Do each "Try it" exercise with your own AI assistant and your own work.
+4. At the end of a tutorial, stamp the stop in the "Quest complete" panel. The map keeps your progress in your browser.
+
+## Limits
+
+- **Snapshots in time.** AI models, plans and prices change fast. Each tutorial shows the date it was last checked. After that date, some details may be out of date.
+- **Not endorsed.** The course names and shows products such as Claude, ChatGPT and Gemini. Their makers did not review or endorse it.
+- **Published one tutorial at a time.** Most stops on the map are not published yet.
+
+## Privacy
+
+The course website collects no data. It has no accounts, no cookies, no analytics and no outside fonts or scripts. It saves two things in your own browser only: your "Done" stamps and your dark-mode choice. GitHub Pages may log standard request data under GitHub's own policy. Issues and discussions on GitHub are public, so remove private details before you post.
+
+## License
+
+Text and drawings: [CC BY-NC-SA 4.0](LICENSE). You may share and adapt the course for non-commercial purposes, with credit, and you must share adaptations under the same license.
+
+**Third-party material.** Screenshots of other companies' apps and websites, product logos, and quoted text belong to their owners. The license above does not cover them.
+
+## Feedback
+
+Found something wrong or out of date? [Report it](https://github.com/gloriamu0001/the-long-build-technical-series/issues/new?template=wrong-or-outdated.yml). Have a question you want a tutorial to answer? [Suggest it](https://github.com/gloriamu0001/the-long-build-technical-series/issues/new?template=suggest-a-question.yml). For anything else, start a [discussion](https://github.com/gloriamu0001/the-long-build-technical-series/discussions). See [CONTRIBUTING](CONTRIBUTING.md).

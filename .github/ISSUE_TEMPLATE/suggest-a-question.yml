@@ -1,0 +1,22 @@
+name: Suggest a question
+description: A question about building with AI that you want the course to answer.
+labels: ["question-suggestion"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      placeholder: "e.g. How do I know if an AI agent is safe to give access to my email?"
+    validations: {required: true}
+  - type: textarea
+    id: context
+    attributes:
+      label: When the question came up
+      description: What were you trying to do? Remove anything private.
+    validations: {required: false}
+  - type: input
+    id: tutorial
+    attributes:
+      label: Tutorial it fits, if you know
+      placeholder: "e.g. 1.6 Security, privacy and responsible AI use"
+    validations: {required: false}

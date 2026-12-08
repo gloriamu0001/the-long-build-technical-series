@@ -1,0 +1,28 @@
+name: Something is wrong or out of date
+description: A fact, price, plan, link or step in a tutorial is wrong or no longer true.
+labels: ["wrong-or-outdated"]
+body:
+  - type: input
+    id: tutorial
+    attributes:
+      label: Tutorial
+      placeholder: "e.g. 1.1 LLM fundamentals and tool selection"
+    validations: {required: true}
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      placeholder: "e.g. Choice 4: the plan"
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: Quote the sentence if you can.
+    validations: {required: true}
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct now
+      description: Add a link to a source if you have one.
+    validations: {required: false}
