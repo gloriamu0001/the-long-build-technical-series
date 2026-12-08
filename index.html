@@ -670,13 +670,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
   .sp{position:absolute;left:0;top:0;transform:translate(var(--x0),var(--y0));will-change:transform}
   .sp svg{display:block;width:100%;height:auto;overflow:visible}
   .car svg{transform:scaleX(1)}
-  .car.goes{animation:stroll var(--t) ease-in-out infinite}
-  .car.goes svg{transform:scaleX(-1)}
-  .car .lb{display:none}
+  .car.goes{animation:drive var(--t) linear infinite}
+    .car .lb{display:none}
   .car .beam,.car .glint{visibility:hidden}
   [data-theme=dark] .car .beam,[data-theme=dark] .car .glint{visibility:visible}
   .walker{animation:stroll var(--t) linear infinite}
   .walker svg{animation:step .7s steps(2) infinite}
+  @keyframes drive{0%{transform:translate(var(--x0),var(--y0));opacity:0}4%{opacity:1}92%{opacity:1}96%,100%{transform:translate(var(--x1),var(--y1));opacity:0}}   /* drives forward to the end of its stretch, fades out, starts again */
   @keyframes stroll{0%,2%{transform:translate(var(--x0),var(--y0))}48%,52%{transform:translate(var(--x1),var(--y1))}98%,100%{transform:translate(var(--x0),var(--y0))}}
   @keyframes step{to{transform:translateY(-.11cqw)}}
 }
