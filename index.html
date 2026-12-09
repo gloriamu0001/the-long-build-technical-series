@@ -864,7 +864,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "Do I need a paid plan, and what do usage limits mean for me?"
      ],
      "can": "explain why a model invents facts, and choose a model, an assistant and a plan for a task.",
-     "make": "a setup note for the district task: the assistant, model and plan chosen, and one test of an answer against its source.",
+     "make": "a setup note for your task: the assistant, model and plan chosen, and one test of an answer against its source.",
      "builds": "nothing.",
      "returns": "District 2, tutorial 8 (what a run costs); District 5, tutorial 1 (a model for a feature).",
      "href": "d1-1-llm-fundamentals-and-tool-selection/",
@@ -960,7 +960,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "Which prompting habits I learned are now outdated?"
      ],
      "can": "write a brief that says what \"done\" means and how much the AI decides.",
-     "make": "a brief for the district task with checkable \"done\" lines.",
+     "make": "a brief for your task with checkable \"done\" lines.",
      "builds": "tutorial 1 (model, context window).",
      "returns": "District 2, tutorial 3 (the brief as a skill); District 4, tutorial 2 (a specification for a whole product).",
      "href": null,
@@ -1020,7 +1020,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I point the agent at the right files and folders?"
      ],
      "can": "point a desktop agent at a folder and have it do research, document and data work there.",
-     "make": "the district task run by a desktop agent on a folder of public files, and a list of the steps the agent did and the steps you kept.",
+     "make": "your task run by a desktop agent on a folder of public files, and a list of the steps the agent did and the steps you kept.",
      "builds": "tutorial 1 (chat or agent mode), tutorial 2 (the brief).",
      "returns": "District 2, tutorial 1 (project files); District 2, tutorial 2 (a real undo).",
      "href": null,
@@ -1132,7 +1132,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "Is it normal to feel lost, and how long until I feel comfortable?"
      ],
      "can": "use AI as a tutor, and tell work you understand from work you only delegated.",
-     "make": "a one-page explanation, in your own words, of one concept the district task depends on, corrected after the AI questions you on it.",
+     "make": "a one-page explanation, in your own words, of one concept your task depends on, corrected after the AI questions you on it.",
      "builds": "tutorials 2 to 4 (delegation and checking).",
      "returns": "none.",
      "href": null,
@@ -1240,7 +1240,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I set up a knowledge base, such as Obsidian, that AI can use?"
      ],
      "can": "give the AI your background once and have it use that in every session.",
-     "make": "a project memory file and a small knowledge base folder for the district task, and a second run that needs no repeated explanation, checked against the same \"done\" lines.",
+     "make": "a project memory file and a small knowledge base folder for your task, and a second run that needs no repeated explanation, checked against the same \"done\" lines.",
      "builds": "tutorial 1 (context window), tutorial 3 (files and folders), tutorial 6 (what may go into which tool).",
      "returns": "District 2, tutorial 3 (a memory file for a coding agent); District 5, tutorial 3 (context for an AI feature).",
      "href": null,
@@ -3342,7 +3342,7 @@ function openCard(el){
     +'<h2 class="card-title" id="card-title">'+esc(t.question||t.title)+'</h2>'
     +'<h3 class="card-h">You will learn</h3><ul class="card-learn">'+c.learn.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
     +'<h3 class="card-h">Words you will pick up</h3><ul class="card-terms">'+(c.terms||[]).map(function(x){return '<li class="term"><strong>'+esc(x)+'</strong></li>';}).join('')+'</ul>'
-    +'<h3 class="card-h">You will make</h3><p class="card-make">'+esc(c.make)+'</p>';
+    +'<h3 class="card-h">You will be able to make</h3><p class="card-make">'+esc(c.make)+'</p>';
   h+='<p class="card-foot">'+(done?'<span class="card-done">'+STAMP+'Done</span>':'')
     +(t.href?'<a class="btn start" href="'+esc(t.href)+'">'+(done?'Open the tutorial again':'Start the tutorial')+' <span aria-hidden="true">\u2192</span></a>'
       :'<span class="card-wait">'+(fog?'Planned':'Coming soon')+'</span>'+(links.subscribe?'<a class="card-sub" href="'+esc(links.subscribe)+'">Subscribe to get it by email</a>':''))+'</p>';

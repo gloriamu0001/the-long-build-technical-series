@@ -4,7 +4,7 @@
 
 **You use AI for simple tasks. This course takes you from working well with AI to launching an app with paying users. No coding background needed.**
 
-A free course of 35 planned tutorials on one illustrated course map, published one at a time. For working professionals who want to build with AI, at about 2–3 hours a week.
+A free course of 36 planned tutorials on one illustrated course map, published one at a time. For working professionals who want to build with AI, at about 2–3 hours a week.
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 
@@ -21,9 +21,9 @@ A free course of 35 planned tutorials on one illustrated course map, published o
 Most guides to building with AI are out of date. Today's models are very capable, so the skills a builder needs have changed. The skills that grow are directing the AI and checking its work, not writing the code yourself. This course teaches only what still matters, and spends none of your time on the rest.
 
 - **For people with no coding background.** It is written for working professionals in roles such as marketing, consulting or operations, who use AI only for simple tasks today.
-- **A route, not a pile of tutorials.** The course is a map of 35 stops in five districts. Each district has a goal: a real result you can show.
+- **A route, not a pile of tutorials.** The course is a map of 36 stops in five districts. Each district has a goal: a real result you can show.
 - **Current.** Each tutorial shows the date it was last checked, and uses the models and tools of that date.
-- **Shown, not told.** Each tutorial has a worked example from a non-technical job, run for real with Claude, with the real output shown.
+- **Ready to use.** Each tutorial gives you prompts to copy, the tools and settings to choose, and the common mistakes with the fix for each.
 
 ## What you get
 
@@ -31,15 +31,15 @@ Most guides to building with AI are out of date. Today's models are very capable
 
 <img src="docs/course-map.png" alt="The course map: an illustrated town with the Apprentice Workshop, the Night-Shift Factory, the Corner Shop, the Busy Market and a planned Lab on the Hill, joined by a road of numbered stops from 1.1 to 5.5. A pink 'You are here' sign marks stop 1.1." width="100%">
 
-**Interactive tutorials.** Each tutorial answers the questions a newcomer asks, in plain words and drawings. It has a worked example with prompts you can copy, the common mistakes and the fix for each, and vetted further resources.
+**Interactive tutorials.** Each tutorial answers the questions a newcomer asks, in plain words and drawings. It gives you prompts to copy, the common mistakes and the fix for each, and vetted further resources.
 
 ## The route
 
 | District | What you learn | What you have at the end | Tutorials |
 | --- | --- | --- | --- |
 | 1. The Apprentice Workshop | Working with AI | A multi-step work task completed with AI, all output verified | 8 |
-| 2. The Night-Shift Factory | Automation | A scheduled automation running unattended on a work task | 8 |
-| 3. The Corner Shop | Your first web application | A password-protected web tool at a public URL, with no exposed data and with backups | 5 |
+| 2. The Night-Shift Factory | Automation | A scheduled automation running unattended on a work task, with a test set, safe keys and a spend limit | 8 |
+| 3. The Corner Shop | Your first web application | A password-protected web tool at a public web address, with no exposed data and with backups | 6 |
 | 4. The Busy Market | Production applications | A deployed application with users and live payments | 9 |
 | 5. The Lab on the Hill (planned) | AI-native applications | An AI feature in production with evals, tracing and cost limits | 5 |
 
