@@ -8,7 +8,7 @@ A free course of 35 planned tutorials on one illustrated course map, published o
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 
-[Open the course map](https://gloriamu0001.github.io/the-long-build-technical-series/) · [Start with tutorial 1.1](https://gloriamu0001.github.io/the-long-build-technical-series/s1-1-llm-fundamentals-and-tool-selection/) · [Get each new tutorial by email](https://gloriamu.substack.com/subscribe)
+[Open the course map](https://gloriamu0001.github.io/the-long-build-technical-series/) · [Start with tutorial 1.1](https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/) · [Get each new tutorial by email](https://gloriamu.substack.com/subscribe)
 
 <img src="docs/social-preview.png" alt="The Long Build · Technical Series: from simple AI tasks to an app with paying users. A free course for professionals with no coding background. Beside the text, an illustrated town with four buildings, a dashed fifth building that is planned, and a numbered route through them." width="100%">
 
@@ -47,9 +47,9 @@ Districts 1 to 4 will be written. District 5 is planned.
 
 ## Start here: tutorial 1.1
 
-[**How an AI model works, and how to choose your model, assistant and plan**](https://gloriamu0001.github.io/the-long-build-technical-series/s1-1-llm-fundamentals-and-tool-selection/)
+[**How an AI model works, and how to choose your model, assistant and plan**](https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/)
 
-<a href="https://gloriamu0001.github.io/the-long-build-technical-series/s1-1-llm-fundamentals-and-tool-selection/"><img src="docs/tutorial-1-1.png" alt="The top of tutorial 1.1: the title, a contents list, and a drawing of an office that stands for an AI model, labeled with the questions the tutorial answers." width="100%"></a>
+<a href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/"><img src="docs/tutorial-1-1.png" alt="The top of tutorial 1.1: the title, a contents list, and a drawing of an office that stands for an AI model, labeled with the questions the tutorial answers." width="100%"></a>
 
 Picture the AI behind Claude, ChatGPT or Gemini as a new colleague. It has read a vast library, and it works only from what is on its desk. The tutorial explains how that colleague reads, writes and goes wrong. Then it walks you through six choices, from which model to use to whether to pay.
 
@@ -66,7 +66,7 @@ Also on Substack: [How AI models work](https://gloriamu.substack.com/p/how-ai-mo
 
 | Tutorial | Published |
 | --- | --- |
-| [1.1 LLM fundamentals and tool selection](https://gloriamu0001.github.io/the-long-build-technical-series/s1-1-llm-fundamentals-and-tool-selection/) | 8 December 2026 |
+| [1.1 LLM fundamentals and tool selection](https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/) | 8 December 2026 |
 
 Next: 1.2 Task specification and delegation. To get each new tutorial by email, [subscribe on Substack](https://gloriamu.substack.com/subscribe).
 

@@ -429,9 +429,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
 
 /*HERO-LINK-RULES*/
 
-/* table first columns on wide screens (#sec-choice-4 and #sec-choice-5: S1.1's plan and product tables) */
+/* table first columns on wide screens (D1.1's plan and product tables) */
 @media (min-width:700px){
- #sec-choice-4 .rtable thead th:first-child,#sec-choice-4 .rtable tbody th,#sec-choice-5 .rtable thead th:first-child,#sec-choice-5 .rtable tbody th{width:24%;min-width:11em;white-space:nowrap}
+ #sec-do-you-need-a-paid-plan .rtable thead th:first-child,#sec-do-you-need-a-paid-plan .rtable tbody th,#sec-when-you-need-images-video-or-voice .rtable thead th:first-child,#sec-when-you-need-images-video-or-voice .rtable tbody th{width:24%;min-width:11em;white-space:nowrap}
  .ttable tbody th{width:22%}
  .rtable:not(.ttable):not(.wtable) thead th:first-child,.rtable:not(.ttable):not(.wtable) tbody th{min-width:11em;white-space:nowrap}
 }
@@ -646,6 +646,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
 @keyframes land{0%{opacity:0;transform:rotate(-34deg) scale(2)}55%{opacity:1;transform:rotate(-14deg) scale(.86)}100%{transform:rotate(-14deg) scale(1)}}
 .here{font:500 12px/1 var(--mono);white-space:nowrap;padding:5px 7px;border:1.5px solid var(--ink);background:linear-gradient(var(--pink),var(--pink)),var(--paper);color:var(--t-pink,var(--ink))}
 .s-title{display:block;font:700 15.5px/1.25 var(--sans);letter-spacing:-.005em}
+.s-topic{display:block;margin-top:3px;font:400 13.5px/1.3 var(--sans);color:var(--grey)}   /* the topic name under the reader question: the caption look */
 .s-state{display:block;margin-top:3px;font:400 12px/1.3 var(--mono);color:var(--grey)}
 
 /* ================= wide: the whole town on one canvas (1320 × 970), labels and stops placed on it in % ================= */
@@ -666,6 +667,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
   .tip-l .s-text{left:-10px;transform:none}
   .stop:hover .s-text,.stop:focus-visible .s-text{display:block}
   .s-title{font:500 12.5px/1.35 var(--mono);letter-spacing:0}
+  .s-topic{margin-top:2px;font-size:12px}
   .s-state{margin-top:2px}
   /* the flag sits above its stop, on the side away from the neighbouring stops, clear of the lane below */
   .here{position:absolute;left:calc(50% - 17px);bottom:calc(100% + 10px);animation:bob 2.6s ease-in-out infinite}
@@ -729,8 +731,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
   .bar .theme-switch{margin-left:auto}
 }
 
-/* ---- the card ---- */
-.stopcard{width:min(560px,calc(100vw - 32px));max-height:min(86vh,740px);padding:0;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);overflow:auto}
+/* ---- the card: the question, three things you will learn, the key terms, what you make, one action; it fits the screen where it can, otherwise the whole card scrolls ---- */
+.stopcard{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);overflow:auto}
 .stopcard::backdrop{background:var(--scrim)}
 .stopcard[open]{animation:rise .22s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
@@ -738,32 +740,45 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
 .card-close{position:absolute;right:14px;top:12px;min-height:32px;padding:4px 8px;border:0;background:none;color:var(--ink);font:500 12.5px/1 var(--mono);cursor:pointer}
 .card-close:hover{background:var(--hover)}
 .card-kick{margin:0 70px 0 0;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
-.card-title{margin:10px 0 0;font:800 25px/1.15 var(--sans);letter-spacing:-.02em;text-wrap:balance}
-.card-id{display:inline-block;vertical-align:.18em;margin-right:4px;padding:3px 6px;border:1.5px solid var(--ink);font:500 13px/1 var(--mono);letter-spacing:0}
-.card-done{display:flex;align-items:center;gap:8px;margin:12px 0 0;font:500 13px/1 var(--mono);color:var(--t-mint,var(--ink))}
+.card-title{margin:12px 0 0;font:800 25px/1.15 var(--sans);letter-spacing:-.02em;text-wrap:balance}
+.card-h{margin:20px 0 7px;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.card-learn{list-style:none;margin:0;padding:0;font:400 16px/1.4 var(--sans)}
+.card-learn li{position:relative;padding:3px 0 3px 20px}
+.card-learn li::before{content:"";position:absolute;left:0;top:.85em;width:10px;border-top:1.5px solid var(--ink)}
+/* the key terms: the "new term" look of the tutorial pages (bold, mint highlight; .term strong in tutorial.css), in one wrapping row */
+.card-terms{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:400 14.5px/1.35 var(--sans)}
+.card-terms li{margin:0}
+.card-make{margin:0;font:400 16.5px/1.4 var(--serif)}
+.card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:26px 0 0}
+.card-done{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--mono);color:var(--t-mint,var(--ink))}
 .card-done .stamp{position:static;width:22px;height:22px}
-.card-h{margin:22px 0 8px;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.card-topics,.card-qs{list-style:none;margin:0;padding:0;font:400 16px/1.4 var(--serif)}
-.card-topics li{padding:7px 0;border-top:1px solid var(--hair)}
-.card-topics li:last-child{border-bottom:1px solid var(--hair)}
-.card-qs li{position:relative;padding:4px 0 4px 20px}
-.card-qs li::before{content:"";position:absolute;left:0;top:.86em;width:10px;border-top:1.5px solid var(--ink)}
-.card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:24px 0 0}
 .btn.start{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;background:#FFE44D;color:#111;border-color:#111;box-shadow:0 3px 0 var(--ink);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
 .btn.start:hover{background:#FFE44D;transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
 .card-wait{display:inline-flex;align-items:center;gap:9px;margin:0;padding:7px 13px;background:var(--hover);color:var(--ink);font:500 13.5px/1.2 var(--mono)}
 .card-wait::before{content:"";width:11px;height:11px;border:1.5px solid var(--ink);border-radius:50%}
 .card-sub{font:400 13px/1.3 var(--mono)}
+/* wide map: a short card on the half of the screen away from its stop, so the stop stays in view */
 @media (min-width:1080px){
-  .stopcard{inset:0 0 0 auto;margin:0;width:min(470px,92vw);height:100dvh;max-height:none;border-width:0 0 0 1.5px}
-  .stopcard[open]{animation-name:slide}
-  @keyframes slide{from{opacity:0;transform:translateX(18px)}}
-  .stopcard .card-in{padding:30px 30px 34px}
+  .stopcard{width:min(460px,40vw);margin:auto 24px auto auto}
+  .stopcard.on-left{margin:auto auto auto 24px}
+  .stopcard .card-in{padding:28px 30px 30px}
+}
+/* narrow: the card sits at the bottom edge, or at the top edge when its stop is in the lower half of the screen */
+@media (max-width:1079.98px){
+  .stopcard{margin:auto auto 16px}
+  .stopcard.at-top{margin:16px auto auto}
 }
 @media (max-width:600px){
-  .stopcard{width:100%;max-width:100%;max-height:88vh;margin:auto 0 0;border-width:1.5px 0 0}
-  .card-in{padding:22px 16px 26px}
-  .card-title{font-size:22px}
+  .stopcard{width:100%;max-width:100%;max-height:calc(100dvh - 24px);margin:auto 0 0;border-width:1.5px 0 0}
+  .stopcard.at-top{margin:0 0 auto;border-width:0 0 1.5px}
+  .card-in{padding:16px}
+  .card-title{margin-top:8px;font-size:20px}
+  .card-h{margin:14px 0 5px}
+  .card-learn{font-size:15px;line-height:1.35}
+  .card-learn li{padding:2px 0 2px 18px}
+  .card-terms{gap:3px 14px;font-size:14px}
+  .card-make{font-size:15.5px;line-height:1.38}
+  .card-foot{margin-top:16px;gap:8px 16px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -784,7 +799,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
   <header class="town-intro">
     <h1 class="display" id="title"><span class="tok y" style="--i:0">The</span><span class="tok p" style="--i:1"> Long</span><span class="tok m" style="--i:2"> Build</span><span class="tok y" style="--i:3"> - Technical</span><span class="tok p" style="--i:4"> Series</span></h1>
     <p class="intro-lede">You use AI for simple tasks. This course takes you from working well with AI to launching an app with paying users. No coding background needed.</p>
-    <p class="facts"><span id="n-tut">35</span> tutorials · about 2–3 hours a week</p>
+    <p class="facts"><span id="n-tut">36</span> tutorials · about 2–3 hours a week</p>
   <div class="mapkey">
   <ul class="legend" aria-label="What the stops mean">
     <li class="is-pub"><span class="s-mark" aria-hidden="true"></span>Published</li>
@@ -806,39 +821,40 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
 </dialog>
 
 <script type="application/json" id="roadmap">{
- "seasons": [
+ "districts": [
   {
    "n": 1,
    "title": "Working with AI",
    "goal": "a multi-step work task completed with AI, all output verified.",
    "tutorials": [
     {
-     "id": "S1.1",
+     "id": "D1.1",
      "title": "LLM fundamentals and tool selection",
+     "question": "Why does AI state wrong things so confidently, and which model should I use?",
      "topics": [
       {
-       "text": "Tokens, context window, model limits",
-       "depth": "Core"
+       "text": "Explain tokens, the context window and model limits",
+       "depth": null
       },
       {
-       "text": "Capabilities and failure modes: hallucination, knowledge cutoff",
-       "depth": "Core"
+       "text": "Know what models can do and where they fail (hallucination, the knowledge cutoff), and ground an answer in a source",
+       "depth": null
       },
       {
-       "text": "Model and tool selection",
-       "depth": "Core"
+       "text": "Choose a model, an assistant, and chat or agent mode for a task",
+       "depth": null
       },
       {
-       "text": "Local and open-weight models",
-       "depth": "Judge"
+       "text": "Decide whether a subscription plan and its usage limits fit the work",
+       "depth": null
       },
       {
-       "text": "Multimodal models: voice, vision, image generation",
-       "depth": "Judge"
+       "text": "Decide when voice, vision and image generation help",
+       "depth": null
       },
       {
-       "text": "Subscription plans and usage limits",
-       "depth": "Judge"
+       "text": "Decide whether to run a model on your own computer (local and open-weight models)",
+       "depth": null
       }
      ],
      "questions": [
@@ -847,63 +863,94 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "Can I run a model on my own laptop, and should I?",
       "Do I need a paid plan, and what do usage limits mean for me?"
      ],
-     "href": "s1-1-llm-fundamentals-and-tool-selection/",
+     "can": "explain why a model invents facts, and choose a model, an assistant and a plan for a task.",
+     "make": "a setup note for the district task: the assistant, model and plan chosen, and one test of an answer against its source.",
+     "builds": "nothing.",
+     "returns": "District 2, tutorial 8 (what a run costs); District 5, tutorial 1 (a model for a feature).",
+     "href": "d1-1-llm-fundamentals-and-tool-selection/",
      "outline": [
       {
-       "part": "How an AI model works",
-       "items": [
-        "Tokens and training",
-        "The context window",
-        "Hallucination",
-        "Grounding"
-       ]
-      },
-      {
-       "part": "What to choose",
-       "items": [
-        "Choice 1: the model and its effort",
-        "Choice 2: chat or agent mode",
-        "Choice 3: the assistant",
-        "Choice 4: the plan",
-        "Choice 5: images, video and voice",
-        "Choice 6: where the model runs"
-       ]
-      },
-      {
-       "part": "Try it",
+       "part": "How a model writes an answer",
        "items": []
       },
       {
-       "part": "Five common mistakes with AI assistants, and the fix for each",
+       "part": "Why a long chat gets worse",
+       "items": []
+      },
+      {
+       "part": "Why AI states wrong things so confidently",
+       "items": []
+      },
+      {
+       "part": "How to catch a wrong answer",
+       "items": []
+      },
+      {
+       "part": "When to let the assistant carry out a whole task",
+       "items": []
+      },
+      {
+       "part": "Which model to use, and how hard it should think",
+       "items": []
+      },
+      {
+       "part": "Does it matter which assistant you use?",
+       "items": []
+      },
+      {
+       "part": "Do you need a paid plan?",
+       "items": []
+      },
+      {
+       "part": "When you need images, video or voice",
+       "items": []
+      },
+      {
+       "part": "Can you run a model on your own computer?",
+       "items": []
+      },
+      {
+       "part": "Mistakes to avoid with AI assistants",
        "items": []
       }
      ],
-     "keytopics": [
-      "Tokens and the context window: how AI reads",
-      "Why AI states wrong things confidently",
-      "Choosing a model, an assistant and a plan",
-      "Local models and images, video, voice"
-     ]
+     "card": {
+      "learn": [
+       "How much text a model can hold at once, and where its knowledge ends",
+       "How to check an answer against a source, so you catch invented facts",
+       "How to choose a model, an assistant and a plan that fit your task"
+      ],
+      "terms": [
+       "token",
+       "context window",
+       "hallucination",
+       "knowledge cutoff",
+       "grounding",
+       "agent mode"
+      ],
+      "make": "Your own choice of assistant, model and plan, and four prompts you can reuse in any chat."
+     }
     },
     {
-     "id": "S1.2",
+     "id": "D1.2",
      "title": "Task specification and delegation",
+     "question": "How do I tell AI exactly what I want, so I don't have to redo the work?",
      "topics": [
       {
-       "text": "Acceptance criteria",
-       "depth": "Core"
+       "text": "Write acceptance criteria (\"done\" lines) that two people would check the same way",
+       "depth": null
       },
       {
-       "text": "Level of guidance",
-       "depth": "Core"
+       "text": "Set the level of guidance: what to specify and what to leave to the AI",
+       "depth": null
       },
       {
-       "text": "Requirements elicitation by the AI",
-       "depth": "Judge"
+       "text": "Have the AI ask its questions before it starts",
+       "depth": null
       },
       {
-       "text": "Deprecated prompting practices",
-       "depth": "Judge"
+       "text": "Drop prompting practices that no longer help",
+       "depth": null
       }
      ],
      "questions": [
@@ -912,81 +959,117 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I get the AI to ask me questions before it starts?",
       "Which prompting habits I learned are now outdated?"
      ],
+     "can": "write a brief that says what \"done\" means and how much the AI decides.",
+     "make": "a brief for the district task with checkable \"done\" lines.",
+     "builds": "tutorial 1 (model, context window).",
+     "returns": "District 2, tutorial 3 (the brief as a skill); District 4, tutorial 2 (a specification for a whole product).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Acceptance criteria",
-        "Level of guidance",
-        "Requirements elicitation by the AI",
-        "Deprecated prompting practices"
+        "Write acceptance criteria (\"done\" lines) that two people would check the same way",
+        "Set the level of guidance: what to specify and what to leave to the AI",
+        "Have the AI ask its questions before it starts",
+        "Drop prompting practices that no longer help"
        ]
       }
      ],
-     "keytopics": [
-      "Acceptance criteria: saying what \"done\" means",
-      "How much detail to give the AI",
-      "Getting the AI to ask you questions first",
-      "Outdated prompting habits to drop"
-     ]
+     "card": {
+      "learn": [
+       "How to write “done” lines that two people would check the same way",
+       "How much to spell out in a brief, and what to leave to the AI",
+       "How to get the AI to ask its questions before it starts"
+      ],
+      "terms": [
+       "brief",
+       "acceptance criteria",
+       "level of guidance",
+       "requirements elicitation",
+       "delegation"
+      ],
+      "make": "A brief for your own task that an AI can work from without guessing"
+     }
     },
     {
-     "id": "S1.3",
+     "id": "D1.3",
      "title": "Desktop agents for knowledge work",
+     "question": "Which of my weekly tasks can I hand to an agent today?",
      "topics": [
       {
-       "text": "File system, folders, paths",
-       "depth": "Judge"
+       "text": "Run research, document and data-analysis tasks on local files",
+       "depth": null
       },
       {
-       "text": "Research, document and data-analysis tasks on local files",
-       "depth": "Core"
+       "text": "Divide the work between the agent and yourself",
+       "depth": null
       },
       {
-       "text": "Division of work between AI agents and the builder",
-       "depth": "Core"
+       "text": "Point the agent at the right files, folders and paths",
+       "depth": null
+      },
+      {
+       "text": "Copy a folder before an agent works on it",
+       "depth": null
       }
      ],
      "questions": [
+      "Which of my weekly tasks can I hand to an agent today?",
       "What can AI agents do on their own today, and what do I still need to do myself?",
       "What can a desktop agent do with the files on my computer?",
-      "Which of my weekly tasks can I hand off today?",
       "How do I point the agent at the right files and folders?"
      ],
+     "can": "point a desktop agent at a folder and have it do research, document and data work there.",
+     "make": "the district task run by a desktop agent on a folder of public files, and a list of the steps the agent did and the steps you kept.",
+     "builds": "tutorial 1 (chat or agent mode), tutorial 2 (the brief).",
+     "returns": "District 2, tutorial 1 (project files); District 2, tutorial 2 (a real undo).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "File system, folders, paths",
-        "Research, document and data-analysis tasks on local files",
-        "Division of work between AI agents and the builder"
+        "Run research, document and data-analysis tasks on local files",
+        "Divide the work between the agent and yourself",
+        "Point the agent at the right files, folders and paths",
+        "Copy a folder before an agent works on it"
        ]
       }
      ],
-     "keytopics": [
-      "What AI agents can do on their own",
-      "Files, folders and paths on your computer",
-      "Research and data tasks on local files",
-      "Dividing work between you and the agent"
-     ]
+     "card": {
+      "learn": [
+       "What a desktop agent can do with the documents and data on your computer",
+       "How to split a task between the agent and yourself",
+       "How to point the agent at the right folder, and why you copy it first"
+      ],
+      "terms": [
+       "desktop agent",
+       "local files",
+       "file path",
+       "data analysis"
+      ],
+      "make": "Your task done by a desktop agent on a folder of public files, with a note of which steps it did"
+     }
     },
     {
-     "id": "S1.4",
+     "id": "D1.4",
      "title": "Output verification",
+     "question": "How do I check AI work when I can't judge every detail?",
      "topics": [
       {
-       "text": "Independent verification",
-       "depth": "Core"
+       "text": "Verify a result with a check the AI did not write",
+       "depth": null
       },
       {
-       "text": "Behavioural (black-box) testing",
-       "depth": "Core"
+       "text": "Test what the output does, not how it was made (behavioural testing)",
+       "depth": null
       },
       {
-       "text": "Stop criteria for debugging loops",
-       "depth": "Judge"
+       "text": "Recognise sycophancy: the model tells you what you want to hear",
+       "depth": null
+      },
+      {
+       "text": "Decide when to stop asking for fixes and change approach",
+       "depth": null
       }
      ],
      "questions": [
@@ -994,142 +1077,53 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "Can I trust the AI when it says the task is done?",
       "When should I stop asking it to fix something and change approach?"
      ],
+     "can": "check a result without relying on the AI's own word that it is done.",
+     "make": "a check record for the run from tutorial 3: each \"done\" line, how it was checked and the result.",
+     "builds": "tutorial 1 (grounding), tutorial 2 (acceptance criteria), tutorial 3 (the run).",
+     "returns": "District 2, tutorial 4 (a test set); District 4, tutorial 3 (tests); District 5, tutorial 2 (evals).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Independent verification",
-        "Behavioural (black-box) testing",
-        "Stop criteria for debugging loops"
+        "Verify a result with a check the AI did not write",
+        "Test what the output does, not how it was made (behavioural testing)",
+        "Recognise sycophancy: the model tells you what you want to hear",
+        "Decide when to stop asking for fixes and change approach"
        ]
       }
      ],
-     "keytopics": [
-      "Checking AI work you cannot judge yourself",
-      "Testing results without reading the code",
-      "When to stop fixing and change approach"
-     ]
+     "card": {
+      "learn": [
+       "How to check what a result does, with a test the AI did not write",
+       "How to notice when the AI only tells you what you want to hear",
+       "When to stop asking for fixes and try a different approach"
+      ],
+      "terms": [
+       "verification",
+       "behavioural testing",
+       "sycophancy",
+       "spot check"
+      ],
+      "make": "A check record for your agent’s run: each “done” line, how you checked it and the result"
+     }
     },
     {
-     "id": "S1.5",
-     "title": "Context management",
-     "topics": [
-      {
-       "text": "Project memory files",
-       "depth": "Core"
-      },
-      {
-       "text": "Personal knowledge base (for example Obsidian) read and written by the AI",
-       "depth": "Core"
-      }
-     ],
-     "questions": [
-      "Why does AI forget what I told it last time?",
-      "How do I give it my background once, so I don't repeat myself?",
-      "How do I set up a knowledge base, such as Obsidian, that AI can use?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "Project memory files",
-        "Personal knowledge base (for example Obsidian) read and written by the AI"
-       ]
-      }
-     ],
-     "keytopics": [
-      "Why AI forgets between chats",
-      "Memory files: your background, written once",
-      "A personal knowledge base the AI can use"
-     ]
-    },
-    {
-     "id": "S1.6",
-     "title": "Security, privacy and responsible AI use",
-     "topics": [
-      {
-       "text": "Account security",
-       "depth": "Core"
-      },
-      {
-       "text": "Browser and computer-use agents",
-       "depth": "Judge"
-      },
-      {
-       "text": "Bias, AI disclosure, intellectual property",
-       "depth": "Judge"
-      }
-     ],
-     "questions": [
-      "What happens to the data I give AI tools?",
-      "What could go wrong if an agent uses my browser or computer?",
-      "Can I publish AI-generated content, and do I need to disclose it?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "Account security",
-        "Browser and computer-use agents",
-        "Bias, AI disclosure, intellectual property"
-       ]
-      }
-     ],
-     "keytopics": [
-      "What happens to the data you share",
-      "Keeping your AI accounts secure",
-      "Risks of agents using your browser",
-      "Disclosure, bias and copyright of AI content"
-     ]
-    },
-    {
-     "id": "S1.7",
-     "title": "App integrations",
-     "topics": [
-      {
-       "text": "Email, calendar and file connectors (MCP)",
-       "depth": "Judge"
-      },
-      {
-       "text": "Data exfiltration risk: private data, untrusted input, external communication",
-       "depth": "Core"
-      }
-     ],
-     "questions": [
-      "How do I connect AI to my email, calendar and files?",
-      "What is MCP, and do I need it?",
-      "What are the risks of letting AI read my inbox and act for me?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "Email, calendar and file connectors (MCP)",
-        "Data exfiltration risk: private data, untrusted input, external communication"
-       ]
-      }
-     ],
-     "keytopics": [
-      "Connecting AI to email, calendar and files",
-      "MCP: a standard way to connect apps",
-      "Private data leaking through connected apps"
-     ]
-    },
-    {
-     "id": "S1.8",
+     "id": "D1.5",
      "title": "Learning with AI",
+     "question": "How do I use AI to learn a topic, not just finish a task?",
      "topics": [
       {
-       "text": "Concept learning versus delegation",
-       "depth": "Core"
+       "text": "Separate learning a concept from delegating a task",
+       "depth": null
       },
       {
-       "text": "Learning-curve expectations",
-       "depth": "Judge"
+       "text": "Have the AI question you until you can explain the concept yourself",
+       "depth": null
+      },
+      {
+       "text": "Set realistic expectations of the learning curve",
+       "depth": null
       }
      ],
      "questions": [
@@ -1137,42 +1131,216 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I know I really understand what the AI did?",
       "Is it normal to feel lost, and how long until I feel comfortable?"
      ],
+     "can": "use AI as a tutor, and tell work you understand from work you only delegated.",
+     "make": "a one-page explanation, in your own words, of one concept the district task depends on, corrected after the AI questions you on it.",
+     "builds": "tutorials 2 to 4 (delegation and checking).",
+     "returns": "none.",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Concept learning versus delegation",
-        "Learning-curve expectations"
+        "Separate learning a concept from delegating a task",
+        "Have the AI question you until you can explain the concept yourself",
+        "Set realistic expectations of the learning curve"
        ]
       }
      ],
-     "keytopics": [
-      "Learning a topic versus handing off a task",
-      "Checking that you really understand",
-      "How long feeling lost lasts"
-     ]
+     "card": {
+      "learn": [
+       "How to tell work you understand from work you only handed off",
+       "How to have the AI question you until you can explain a concept yourself",
+       "What a realistic learning curve looks like, and why feeling lost is normal"
+      ],
+      "terms": [
+       "AI tutor",
+       "Socratic questioning",
+       "learning curve",
+       "active recall"
+      ],
+      "make": "A one-page explanation, in your own words, of one concept your task depends on"
+     }
+    },
+    {
+     "id": "D1.6",
+     "title": "Security, privacy and responsible AI use",
+     "question": "What happens to the data I give AI tools?",
+     "topics": [
+      {
+       "text": "Secure the accounts that agents act with",
+       "depth": null
+      },
+      {
+       "text": "Find out what each tool does with your data, and set its privacy controls",
+       "depth": null
+      },
+      {
+       "text": "Weigh the risks of browser and computer-use agents",
+       "depth": null
+      },
+      {
+       "text": "Handle bias, AI disclosure and intellectual property when you publish",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "What happens to the data I give AI tools?",
+      "What could go wrong if an agent uses my browser or computer?",
+      "Can I publish AI-generated content, and do I need to disclose it?"
+     ],
+     "can": "decide what data goes into which tool, secure the accounts an agent acts with, and publish AI-assisted work responsibly.",
+     "make": "a personal data rule sheet: which material may go into which tool, your privacy settings, and your account-security checks done.",
+     "builds": "tutorial 3 (agents that act on your computer).",
+     "returns": "District 2, tutorial 7 (limits an agent cannot ignore); District 4, tutorial 9 (your users' data); District 5, tutorial 5 (safety controls in your own product).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Secure the accounts that agents act with",
+        "Find out what each tool does with your data, and set its privacy controls",
+        "Weigh the risks of browser and computer-use agents",
+        "Handle bias, AI disclosure and intellectual property when you publish"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "What each tool does with your data, and which privacy settings to change",
+       "How to secure the accounts that an agent signs in and acts with",
+       "What can go wrong when an agent uses your browser or computer"
+      ],
+      "terms": [
+       "two-factor authentication",
+       "data retention",
+       "computer-use agent",
+       "AI disclosure",
+       "intellectual property"
+      ],
+      "make": "A data rule sheet: which material may go into which tool, your privacy settings and account checks"
+     }
+    },
+    {
+     "id": "D1.7",
+     "title": "Context management",
+     "question": "Why does AI forget what I told it last time?",
+     "topics": [
+      {
+       "text": "Write a project memory file with only what the AI cannot find itself, and add each correction to it",
+       "depth": null
+      },
+      {
+       "text": "Set up a personal knowledge base, for example Obsidian, that the AI reads and writes",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "Why does AI forget what I told it last time?",
+      "How do I give it my background once, so I don't repeat myself?",
+      "How do I set up a knowledge base, such as Obsidian, that AI can use?"
+     ],
+     "can": "give the AI your background once and have it use that in every session.",
+     "make": "a project memory file and a small knowledge base folder for the district task, and a second run that needs no repeated explanation, checked against the same \"done\" lines.",
+     "builds": "tutorial 1 (context window), tutorial 3 (files and folders), tutorial 6 (what may go into which tool).",
+     "returns": "District 2, tutorial 3 (a memory file for a coding agent); District 5, tutorial 3 (context for an AI feature).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Write a project memory file with only what the AI cannot find itself, and add each correction to it",
+        "Set up a personal knowledge base, for example Obsidian, that the AI reads and writes"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "How to write a memory file that gives the AI your background once",
+       "What belongs in that file, and how each correction you make goes into it",
+       "How to set up a knowledge base, such as Obsidian, that the AI reads and writes"
+      ],
+      "terms": [
+       "memory file",
+       "session",
+       "context management",
+       "knowledge base"
+      ],
+      "make": "A memory file and a notes folder for your task, and a second run with nothing explained twice"
+     }
+    },
+    {
+     "id": "D1.8",
+     "title": "App integrations",
+     "question": "How do I connect AI to my email, calendar and files?",
+     "topics": [
+      {
+       "text": "Recognise the data-theft risk (data exfiltration) when an agent holds private data, reads content from strangers and can send messages out",
+       "depth": null
+      },
+      {
+       "text": "Connect email, calendar and file apps through connectors (Model Context Protocol), and read what each connection may access",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "How do I connect AI to my email, calendar and files?",
+      "What is the Model Context Protocol (MCP), and do I need it?",
+      "What are the risks of letting AI read my inbox and act for me?"
+     ],
+     "can": "connect an assistant to an app and judge what that connection puts at risk.",
+     "make": "one read-only connection, limited to one folder that holds the task's public files, and the complete district task run through that connection and checked from start to finish. This is the district outcome.",
+     "builds": "tutorial 6 (data rules, account security), tutorial 4 (checking).",
+     "returns": "District 2, tutorial 6 (connections through an API); District 5, tutorial 5 (prompt injection).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Recognise the data-theft risk (data exfiltration) when an agent holds private data, reads content from strangers and can send messages out",
+        "Connect email, calendar and file apps through connectors (Model Context Protocol), and read what each connection may access"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "How an agent that holds your private data can be tricked into sending it out",
+       "What a connector is, and how MCP lets one assistant reach many apps",
+       "How to see what each connection is allowed to reach, and keep it read-only"
+      ],
+      "terms": [
+       "connector",
+       "MCP (Model Context Protocol)",
+       "data exfiltration",
+       "read-only access"
+      ],
+      "make": "Your whole task run through one read-only connection, limited on purpose to a folder of public files"
+     }
     }
    ],
    "status": "committed",
-   "district": "The Apprentice Workshop"
+   "place": "The Apprentice Workshop"
   },
   {
    "n": 2,
    "title": "Automation",
-   "goal": "a scheduled automation running unattended on a work task.",
+   "goal": "a scheduled automation running unattended on a work task, with a test set, safe keys and a spend limit.",
    "tutorials": [
     {
-     "id": "S2.1",
+     "id": "D2.1",
      "title": "Development environment basics",
+     "question": "Do I need to learn the terminal?",
      "topics": [
       {
-       "text": "Terminal and desktop agent apps",
-       "depth": "Judge"
+       "text": "Choose the desktop app or the terminal version of a coding agent, and know what the terminal is",
+       "depth": null
       },
       {
-       "text": "Project file structure",
-       "depth": "Judge"
+       "text": "Know what a coding agent is, and how it differs from the desktop agent of District 1",
+       "depth": null
+      },
+      {
+       "text": "Read a project's file structure: which files the AI made and which ones matter",
+       "depth": null
       }
      ],
      "questions": [
@@ -1180,279 +1348,170 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "What are all these files the AI created, and which ones matter?",
       "What is the difference between the desktop app and the terminal version?"
      ],
+     "can": "work with a coding agent in a project folder, in the desktop app or the terminal, and tell which files matter.",
+     "make": "a project folder for the automation, opened with a coding agent, and a short note of what each file in it is for.",
+     "builds": "District 1, tutorial 3 (files, folders and paths).",
+     "returns": "District 3, tutorial 4 (your computer versus a server).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Terminal and desktop agent apps",
-        "Project file structure"
+        "Choose the desktop app or the terminal version of a coding agent, and know what the terminal is",
+        "Know what a coding agent is, and how it differs from the desktop agent of District 1",
+        "Read a project's file structure: which files the AI made and which ones matter"
        ]
       }
      ],
-     "keytopics": [
-      "Terminal versus desktop agent apps",
-      "What the files the AI created are",
-      "Which project files matter"
-     ]
+     "card": {
+      "learn": [
+       "What a coding agent is, and how it differs from a desktop agent",
+       "Whether to use a coding agent in its desktop app or in the terminal",
+       "How to read a project folder, and tell the files that matter from the rest"
+      ],
+      "terms": [
+       "terminal",
+       "coding agent",
+       "project folder",
+       "file structure"
+      ],
+      "make": "A project folder for your automation, opened with a coding agent, with a note on each file"
+     }
     },
     {
-     "id": "S2.2",
+     "id": "D2.2",
      "title": "Version control",
+     "question": "How do I undo a change that broke everything?",
      "topics": [
       {
-       "text": "Git and GitHub",
-       "depth": "Core"
+       "text": "Save and restore versions with Git, and keep a copy on GitHub",
+       "depth": null
       },
       {
-       "text": "Agent checkpoints and their limits",
-       "depth": "Judge"
+       "text": "Read what the agent changed and where (the diff)",
+       "depth": null
+      },
+      {
+       "text": "Know what the agent's own checkpoints do not protect",
+       "depth": null
       }
      ],
      "questions": [
-      "What is Git, and why does everyone say I need it?",
       "How do I undo a change that broke everything?",
+      "What is Git, and why does everyone say I need it?",
       "Isn't the AI's built-in undo enough?"
      ],
+     "can": "save versions of a project with Git, see what the agent changed, and go back.",
+     "make": "the project folder under Git with a copy on GitHub, and one change undone on purpose.",
+     "builds": "tutorial 1; District 1, tutorial 3 (the copy of a folder).",
+     "returns": "tutorial 5 (rollback); District 3, tutorial 6 (recovering a broken project); District 4, tutorial 9 (rollback of a release).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Git and GitHub",
-        "Agent checkpoints and their limits"
+        "Save and restore versions with Git, and keep a copy on GitHub",
+        "Read what the agent changed and where (the diff)",
+        "Know what the agent's own checkpoints do not protect"
        ]
       }
      ],
-     "keytopics": [
-      "Git and GitHub: saving versions of your work",
-      "Undoing a change that broke things",
-      "Why the AI's built-in undo is not enough"
-     ]
+     "card": {
+      "learn": [
+       "How to save versions of your project with Git, and go back to one",
+       "How to read what the agent changed, line by line",
+       "What the agent’s built-in checkpoints do not protect, and why Git does"
+      ],
+      "terms": [
+       "Git",
+       "GitHub",
+       "repository",
+       "commit",
+       "diff",
+       "checkpoint"
+      ],
+      "make": "Your project saved in Git with a copy on GitHub, and one change undone on purpose"
+     }
     },
     {
-     "id": "S2.3",
+     "id": "D2.3",
      "title": "Agent configuration",
+     "question": "How do I set up an agent so it works my way every time?",
      "topics": [
       {
-       "text": "Memory files",
-       "depth": "Judge"
+       "text": "Turn a repeated task into a skill",
+       "depth": null
       },
       {
-       "text": "Skills",
-       "depth": "Core"
+       "text": "Have the agent plan before it acts, and review the plan (plan mode)",
+       "depth": null
       },
       {
-       "text": "Plan mode",
-       "depth": "Judge"
+       "text": "Check a third-party skill, extension or package before you install it (supply-chain risk)",
+       "depth": null
       },
       {
-       "text": "Multi-agent orchestration: subagents and parallel sessions",
-       "depth": "Judge"
-      },
-      {
-       "text": "Third-party extension trust (supply-chain risk)",
-       "depth": "Core"
+       "text": "Write a memory file for a project",
+       "depth": null
       }
      ],
      "questions": [
+      "How do I set up an agent so it works my way every time?",
       "What is a memory file, and what should go in it?",
       "What are skills, and where do I find good ones?",
-      "When does it make sense to run several agents at once?",
       "Are third-party skills and extensions safe to install?"
      ],
+     "can": "give a coding agent standing instructions, a reusable skill and a plan step, and judge whether an add-on is safe to install.",
+     "make": "a memory file and one skill for the automation (the brief from District 1 turned into a skill), and one plan reviewed before the agent ran it.",
+     "builds": "District 1, tutorial 2 (the brief); District 1, tutorial 7 (memory file).",
+     "returns": "tutorial 7 (rules the agent cannot ignore); District 4, tutorial 2 (the plan for a whole product); District 4, tutorial 8 (the packages an app depends on).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Memory files",
-        "Skills",
-        "Plan mode",
-        "Multi-agent orchestration: subagents and parallel sessions",
-        "Third-party extension trust (supply-chain risk)"
+        "Turn a repeated task into a skill",
+        "Have the agent plan before it acts, and review the plan (plan mode)",
+        "Check a third-party skill, extension or package before you install it (supply-chain risk)",
+        "Write a memory file for a project"
        ]
       }
      ],
-     "keytopics": [
-      "Memory files: what to put in them",
-      "Skills: reusable instructions for the AI",
-      "Plan mode and running several agents",
-      "Whether third-party extensions are safe"
-     ]
+     "card": {
+      "learn": [
+       "How to turn a task you repeat into a skill the agent can reuse",
+       "How to have the agent plan first, and review the plan before it acts",
+       "How to check a skill, extension or package from someone else before you install it"
+      ],
+      "terms": [
+       "skill",
+       "plan mode",
+       "supply-chain risk",
+       "package"
+      ],
+      "make": "A skill made from your brief, and a memory file for your automation"
+     }
     },
     {
-     "id": "S2.4",
-     "title": "Debugging",
-     "topics": [
-      {
-       "text": "Incremental changes",
-       "depth": "Core"
-      },
-      {
-       "text": "Reproduction and error evidence",
-       "depth": "Core"
-      },
-      {
-       "text": "Rollback",
-       "depth": "Judge"
-      }
-     ],
-     "questions": [
-      "Why does fixing one thing break another, and how do I stop it?",
-      "What should I tell the AI when something doesn't work?",
-      "How do I go back to the last version that worked?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "Incremental changes",
-        "Reproduction and error evidence",
-        "Rollback"
-       ]
-      }
-     ],
-     "keytopics": [
-      "Changing one thing at a time",
-      "Giving the AI evidence of the error",
-      "Going back to the last working version"
-     ]
-    },
-    {
-     "id": "S2.5",
-     "title": "APIs and integrations",
-     "topics": [
-      {
-       "text": "APIs and API keys",
-       "depth": "Core"
-      },
-      {
-       "text": "OAuth",
-       "depth": "Judge"
-      },
-      {
-       "text": "Webhooks",
-       "depth": "Judge"
-      },
-      {
-       "text": "Secret leakage by agents",
-       "depth": "Core"
-      }
-     ],
-     "questions": [
-      "What is an API, and what is an API key?",
-      "How do I connect two apps so they share data?",
-      "Where should I keep my keys so they don't leak?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "APIs and API keys",
-        "OAuth",
-        "Webhooks",
-        "Secret leakage by agents"
-       ]
-      }
-     ],
-     "keytopics": [
-      "APIs and API keys: how apps talk",
-      "Connecting apps with OAuth and webhooks",
-      "Keeping keys from leaking"
-     ]
-    },
-    {
-     "id": "S2.6",
-     "title": "Agent permissions and sandboxing",
-     "topics": [
-      {
-       "text": "Instructions versus enforced controls",
-       "depth": "Core"
-      },
-      {
-       "text": "Permissions, hooks, deny rules, sandbox",
-       "depth": "Core"
-      }
-     ],
-     "questions": [
-      "Should I let the agent run everything without asking me?",
-      "How do I stop an agent from deleting or changing things it shouldn't?",
-      "Why doesn't telling the AI \"don't do X\" always work?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "Instructions versus enforced controls",
-        "Permissions, hooks, deny rules, sandbox"
-       ]
-      }
-     ],
-     "keytopics": [
-      "Why telling the AI \"don't\" can fail",
-      "Permissions, rules and sandbox as real limits",
-      "Stopping an agent changing what it shouldn't"
-     ]
-    },
-    {
-     "id": "S2.7",
-     "title": "Cost management",
-     "topics": [
-      {
-       "text": "Token consumption",
-       "depth": "Judge"
-      },
-      {
-       "text": "Request scoping",
-       "depth": "Core"
-      },
-      {
-       "text": "Spend limits",
-       "depth": "Core"
-      }
-     ],
-     "questions": [
-      "Why did I use up my credits so fast?",
-      "How do I estimate what a task will cost?",
-      "How do I set a limit so I never get a surprise bill?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "Token consumption",
-        "Request scoping",
-        "Spend limits"
-       ]
-      }
-     ],
-     "keytopics": [
-      "Why AI credits run out fast",
-      "Estimating what a task will cost",
-      "Narrowing requests to spend less",
-      "Setting spend limits"
-     ]
-    },
-    {
-     "id": "S2.8",
+     "id": "D2.4",
      "title": "Scheduled automation",
+     "question": "How do I make a task run on its own every week?",
      "topics": [
       {
-       "text": "Scheduled agents",
-       "depth": "Core"
+       "text": "Run an agent on a schedule, and know where it runs: on your computer, which must be on, or in the cloud",
+       "depth": null
       },
       {
-       "text": "Automation platforms versus custom code",
-       "depth": "Core"
+       "text": "Choose a scheduled agent, an automation platform (Zapier, Make, n8n) or custom code",
+       "depth": null
       },
       {
-       "text": "Test sets",
-       "depth": "Judge"
+       "text": "Set the limits for a first unattended run in the agent's settings, not as instructions: read-only access, a spend limit, your approval before anything is sent, and a way to stop it",
+       "depth": null
+      },
+      {
+       "text": "Build a small test set: fixed inputs with results you have checked",
+       "depth": null
       }
      ],
      "questions": [
@@ -1460,43 +1519,340 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "Should I use Zapier, Make or n8n, or have AI write the code?",
       "How do I know the automation is still working correctly?"
      ],
+     "can": "make an agent run a task on a schedule within safe limits, and choose between a scheduled agent, an automation platform and code.",
+     "make": "the first version of the automation: the task runs on a schedule with read-only access, a spend limit, a stop you have tried, and a small test set.",
+     "builds": "tutorial 3 (the skill); District 1, tutorial 4 (checks); District 1, tutorial 8 (connections).",
+     "returns": "tutorial 7 (enforced limits); tutorial 8 (cost, failure alerts); District 4, tutorial 3 (tests); District 5, tutorial 2 (evals).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Scheduled agents",
-        "Automation platforms versus custom code",
-        "Test sets"
+        "Run an agent on a schedule, and know where it runs: on your computer, which must be on, or in the cloud",
+        "Choose a scheduled agent, an automation platform (Zapier, Make, n8n) or custom code",
+        "Set the limits for a first unattended run in the agent's settings, not as instructions: read-only access, a spend limit, your approval before anything is sent, and a way to stop it",
+        "Build a small test set: fixed inputs with results you have checked"
        ]
       }
      ],
-     "keytopics": [
-      "Running an agent on a schedule",
-      "Automation platforms or AI-written code",
-      "Test sets: checking it still works"
-     ]
+     "card": {
+      "learn": [
+       "Where a scheduled task runs: on your computer, which must stay on, or in the cloud",
+       "When to use a scheduled task, an automation platform such as Zapier, or code",
+       "Which limits to set in the agent’s settings before it runs alone"
+      ],
+      "terms": [
+       "scheduled task",
+       "automation platform",
+       "spend limit",
+       "test set"
+      ],
+      "make": "The first version of your automation, running every week and checked against a small test set"
+     }
+    },
+    {
+     "id": "D2.5",
+     "title": "Debugging",
+     "question": "Why does fixing one thing break another, and how do I stop it?",
+     "topics": [
+      {
+       "text": "Reproduce the fault and give the agent the evidence: the error message, the log, a screenshot",
+       "depth": null
+      },
+      {
+       "text": "Change one thing at a time",
+       "depth": null
+      },
+      {
+       "text": "Go back to the last version that worked (rollback)",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "Why does fixing one thing break another, and how do I stop it?",
+      "What should I tell the AI when something doesn't work?",
+      "How do I go back to the last version that worked?"
+     ],
+     "can": "get an agent out of a fix loop with small steps, evidence and a return to the last working version.",
+     "make": "one fault in the automation fixed (a real one, or one you planted), with a record: how you reproduced it, the evidence you gave the agent, and the fix or the rollback.",
+     "builds": "tutorial 2 (Git); District 1, tutorial 4 (when to stop and change approach).",
+     "returns": "District 3, tutorial 6 (recovering a broken project).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Reproduce the fault and give the agent the evidence: the error message, the log, a screenshot",
+        "Change one thing at a time",
+        "Go back to the last version that worked (rollback)"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "How to reproduce a fault and give the agent evidence: the error, the log, a screenshot",
+       "Why changing one thing at a time gets you out of a fix loop",
+       "How to go back to the last version that worked"
+      ],
+      "terms": [
+       "debugging",
+       "error message",
+       "log",
+       "fix loop",
+       "rollback"
+      ],
+      "make": "One real or planted fault fixed, with a record of your evidence and the fix or rollback"
+     }
+    },
+    {
+     "id": "D2.6",
+     "title": "APIs and integrations",
+     "question": "How do I connect two apps so they share data?",
+     "topics": [
+      {
+       "text": "Explain what an API and an API key are, and get a key",
+       "depth": null
+      },
+      {
+       "text": "Keep keys out of the files an agent shares, and replace a leaked key",
+       "depth": null
+      },
+      {
+       "text": "Read a request, its response and the data format JSON",
+       "depth": null
+      },
+      {
+       "text": "Let one app sign in to another without sharing a password (OAuth)",
+       "depth": null
+      },
+      {
+       "text": "Start an automation from an event in another app (webhooks)",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "How do I connect two apps so they share data?",
+      "What is an API, and what is an API key?",
+      "Where should I keep my keys so they don't leak?"
+     ],
+     "can": "connect the automation to another service, read the data that comes back, and keep the keys safe.",
+     "make": "the automation delivering its result to one outside service through an API, with the key stored where the agent cannot leak it.",
+     "builds": "tutorial 4; District 1, tutorial 8 (connectors).",
+     "returns": "District 3, tutorial 3 (public and secret keys); District 3, tutorial 4 (environment variables); District 4, tutorial 7 (payment webhooks).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Explain what an API and an API key are, and get a key",
+        "Keep keys out of the files an agent shares, and replace a leaked key",
+        "Read a request, its response and the data format JSON",
+        "Let one app sign in to another without sharing a password (OAuth)",
+        "Start an automation from an event in another app (webhooks)"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "What an API and an API key are, and how to get a key",
+       "Where to keep keys so an agent cannot leak them, and how to replace one that leaked",
+       "How to read a request, the response that comes back, and the JSON inside it"
+      ],
+      "terms": [
+       "API",
+       "API key",
+       "JSON",
+       "OAuth",
+       "webhook"
+      ],
+      "make": "Your automation sending its result to another service through an API"
+     }
+    },
+    {
+     "id": "D2.7",
+     "title": "Agent permissions and sandboxing",
+     "question": "Should I let the agent run everything without asking me?",
+     "topics": [
+      {
+       "text": "Tell an instruction from an enforced control",
+       "depth": null
+      },
+      {
+       "text": "Set permissions, deny rules and hooks (checks that run automatically on what the agent does)",
+       "depth": null
+      },
+      {
+       "text": "Run the agent in a sandbox (a closed space it cannot act outside)",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "Should I let the agent run everything without asking me?",
+      "How do I stop an agent from deleting or changing things it shouldn't?",
+      "Why doesn't telling the AI \"don't do X\" always work?"
+     ],
+     "can": "set limits that an agent cannot ignore.",
+     "make": "permission settings for the automation (what it may read, change and send), and one deny rule tested by asking the agent to break it.",
+     "builds": "tutorial 3 (instructions in a memory file); tutorial 4 (first limits); tutorial 6 (keys to protect); District 1, tutorial 6 (risks of agents that act for you).",
+     "returns": "District 5, tutorial 5 (approval gates).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Tell an instruction from an enforced control",
+        "Set permissions, deny rules and hooks (checks that run automatically on what the agent does)",
+        "Run the agent in a sandbox (a closed space it cannot act outside)"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "Why an instruction such as “don’t do X” does not reliably stop an agent",
+       "How to set rules the agent cannot break, and checks that run on every action",
+       "How to run the agent in a sealed-off space, away from the rest of your computer"
+      ],
+      "terms": [
+       "permissions",
+       "deny rule",
+       "hook",
+       "sandbox"
+      ],
+      "make": "Permission settings for your automation, and one deny rule you tested by asking the agent to break it"
+     }
+    },
+    {
+     "id": "D2.8",
+     "title": "Cost management",
+     "question": "Why did I use up my credits so fast?",
+     "topics": [
+      {
+       "text": "Find what consumes tokens in a run",
+       "depth": null
+      },
+      {
+       "text": "Scope a request so it costs less",
+       "depth": null
+      },
+      {
+       "text": "Estimate what a run costs, and set the spend limit from the estimate",
+       "depth": null
+      },
+      {
+       "text": "Get told when a run fails, and rerun the test set after each change",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "Why did I use up my credits so fast?",
+      "How do I estimate what a task will cost?",
+      "How do I set a limit so I never get a surprise bill?"
+     ],
+     "can": "estimate and limit what an automation costs, and know when it stops working.",
+     "make": "a cost estimate for one run with the spend limit set from it, a failure alert, and the finished automation run unattended and checked against the test set. This is the district outcome.",
+     "builds": "tutorial 4 (test set, first spend limit); District 1, tutorial 1 (tokens, usage limits).",
+     "returns": "District 4, tutorial 9 (hosting costs); District 5, tutorial 1 (cost per user).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Find what consumes tokens in a run",
+        "Scope a request so it costs less",
+        "Estimate what a run costs, and set the spend limit from the estimate",
+        "Get told when a run fails, and rerun the test set after each change"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "What uses up tokens in a run, and how to narrow a request so it costs less",
+       "How to estimate what one run costs, and set the spend limit from that",
+       "How to get an alert when a run fails"
+      ],
+      "terms": [
+       "cost estimate",
+       "usage credits",
+       "request scoping",
+       "failure alert"
+      ],
+      "make": "Your finished automation, running on its own and checked against your test set"
+     }
     }
    ],
    "status": "committed",
-   "district": "The Night-Shift Factory"
+   "place": "The Night-Shift Factory"
   },
   {
    "n": 3,
    "title": "First web application",
-   "goal": "a password-protected web tool at a public URL, with no exposed data and with backups.",
+   "goal": "a password-protected web tool at a public web address, with no exposed data and with backups.",
    "tutorials": [
     {
-     "id": "S3.1",
-     "title": "Build tool selection",
+     "id": "D3.1",
+     "title": "Product scope",
+     "question": "What should I build first?",
      "topics": [
       {
-       "text": "App builders versus coding agents",
-       "depth": "Core"
+       "text": "Choose a problem from your own work and state the outcome for its user",
+       "depth": null
       },
       {
-       "text": "Vendor lock-in and migration",
-       "depth": "Judge"
+       "text": "Cut the idea to the smallest version that is useful",
+       "depth": null
+      },
+      {
+       "text": "Name the riskiest assumption and test it before you build",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "What should I build first?",
+      "How small should my first version be?",
+      "How do I know the idea is worth building before I build it?"
+     ],
+     "can": "choose a tool worth building and cut it to the smallest version that is useful.",
+     "make": "a one-page plan: who the tool is for, the outcome it gives them, the smallest first version, and the riskiest assumption with the test you ran on it.",
+     "builds": "District 1, tutorial 2 (what \"done\" means).",
+     "returns": "District 4, tutorial 1 (prototype or product); District 4, tutorial 2 (the specification).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Choose a problem from your own work and state the outcome for its user",
+        "Cut the idea to the smallest version that is useful",
+        "Name the riskiest assumption and test it before you build"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "How to pick a problem from your own work, and the outcome its user gets",
+       "How to cut an idea down to the smallest version that is still useful",
+       "How to name your riskiest assumption and test it before you build"
+      ],
+      "terms": [
+       "product scope",
+       "MVP (minimum viable product)",
+       "riskiest assumption",
+       "validation"
+      ],
+      "make": "A one-page plan for the tool you will build in this district"
+     }
+    },
+    {
+     "id": "D3.2",
+     "title": "Build tool selection",
+     "question": "Should I use an app builder like Lovable, or a coding agent like Claude Code?",
+     "topics": [
+      {
+       "text": "Choose between an app builder and a coding agent",
+       "depth": null
+      },
+      {
+       "text": "Weigh vendor lock-in, and keep a copy of the code you can move",
+       "depth": null
       }
      ],
      "questions": [
@@ -1504,41 +1860,55 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "What happens when I outgrow the app builder?",
       "How do I move my project out of an app builder?"
      ],
+     "can": "choose an app builder or a coding agent for a project, and keep a way out of an app builder.",
+     "make": "the first version of the tool running with sample data, with its code saved in your own GitHub repository.",
+     "builds": "tutorial 1; District 2, tutorials 1 and 2 (project folder, Git).",
+     "returns": "District 4, tutorial 1 (platform and stack).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "App builders versus coding agents",
-        "Vendor lock-in and migration"
+        "Choose between an app builder and a coding agent",
+        "Weigh vendor lock-in, and keep a copy of the code you can move"
        ]
       }
      ],
-     "keytopics": [
-      "App builders versus coding agents",
-      "Outgrowing an app builder",
-      "Moving your project out"
-     ]
+     "card": {
+      "learn": [
+       "What an app builder and a coding agent each leave you in control of",
+       "What vendor lock-in costs you when you outgrow an app builder",
+       "How to keep a copy of your code that you can move elsewhere"
+      ],
+      "terms": [
+       "app builder",
+       "code export",
+       "vendor lock-in",
+       "code ownership"
+      ],
+      "make": "The first version of your tool, running with sample data"
+     }
     },
     {
-     "id": "S3.2",
+     "id": "D3.3",
      "title": "Web architecture",
+     "question": "What are the main parts of an app, and what do the common terms mean?",
      "topics": [
       {
-       "text": "Client and server",
-       "depth": "Core"
+       "text": "Draw the map of a web app and use its terms: frontend, backend, database, hosting",
+       "depth": null
       },
       {
-       "text": "Databases",
-       "depth": "Judge"
+       "text": "Tell what runs in the browser from what runs on a server (client and server)",
+       "depth": null
       },
       {
-       "text": "Public and secret keys",
-       "depth": "Core"
+       "text": "Tell which keys may be public and which must stay secret",
+       "depth": null
       },
       {
-       "text": "Full-stack map and terminology",
-       "depth": "Core"
+       "text": "Describe your data as tables, rows and fields (databases)",
+       "depth": null
       }
      ],
      "questions": [
@@ -1547,40 +1917,63 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "Where does my app's data actually live?",
       "Which keys can be public, and which must stay secret?"
      ],
+     "can": "name the parts of a web app, say what runs where and where the data lives, and tell a public key from a secret key.",
+     "make": "a map of your tool: its parts, where each runs, its data as tables, and each key marked public or secret.",
+     "builds": "District 2, tutorial 6 (APIs, keys, JSON).",
+     "returns": "District 4, tutorial 5 (schema design); District 4, tutorial 6 (the trust boundary).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Client and server",
-        "Databases",
-        "Public and secret keys",
-        "Full-stack map and terminology"
+        "Draw the map of a web app and use its terms: frontend, backend, database, hosting",
+        "Tell what runs in the browser from what runs on a server (client and server)",
+        "Tell which keys may be public and which must stay secret",
+        "Describe your data as tables, rows and fields (databases)"
        ]
       }
      ],
-     "keytopics": [
-      "Parts of an app and common terms",
-      "Browser versus server: what runs where",
-      "Where your app's data lives",
-      "Public keys versus secret keys"
-     ]
+     "card": {
+      "learn": [
+       "How to describe your data as tables, rows and fields",
+       "What runs in your browser, what runs on a server, and where the data lives",
+       "Which keys may be public, and which must stay secret"
+      ],
+      "terms": [
+       "frontend",
+       "backend",
+       "database",
+       "table",
+       "hosting",
+       "secret key"
+      ],
+      "make": "A map of your own tool, with its parts, its data and its keys"
+     }
     },
     {
-     "id": "S3.3",
+     "id": "D3.4",
      "title": "Deployment",
+     "question": "How do I put my app online at a real web address?",
      "topics": [
       {
-       "text": "Local to production",
-       "depth": "Core"
+       "text": "Move the app from your computer to a live address (local to production), and choose where it runs (hosting)",
+       "depth": null
       },
       {
-       "text": "Environment variables",
-       "depth": "Judge"
+       "text": "Add a password, or a login service if the tool has several users",
+       "depth": null
       },
       {
-       "text": "Authentication and backups",
-       "depth": "Core"
+       "text": "Make backups",
+       "depth": null
+      },
+      {
+       "text": "Set environment variables on the host (settings and keys kept outside the code)",
+       "depth": null
+      },
+      {
+       "text": "Know what a domain name is, and when you need your own",
+       "depth": null
       }
      ],
      "questions": [
@@ -1588,34 +1981,51 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "Why does it work on my computer but not online?",
       "How do I add a password and keep backups?"
      ],
+     "can": "put a tool online at a real address, behind a password, with backups.",
+     "make": "your tool live at a public address, behind a password or a login, with one backup made. It still holds sample data only.",
+     "builds": "tutorial 3; District 2, tutorial 6 (keys).",
+     "returns": "District 4, tutorial 5 (backup and restore); District 4, tutorial 6 (logins); District 4, tutorial 9 (running a live app).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Local to production",
-        "Environment variables",
-        "Authentication and backups"
+        "Move the app from your computer to a live address (local to production), and choose where it runs (hosting)",
+        "Add a password, or a login service if the tool has several users",
+        "Make backups",
+        "Set environment variables on the host (settings and keys kept outside the code)",
+        "Know what a domain name is, and when you need your own"
        ]
       }
      ],
-     "keytopics": [
-      "From your computer to a public web address",
-      "Environment variables: settings kept outside the code",
-      "Adding a password and backups"
-     ]
+     "card": {
+      "learn": [
+       "Why an app that works on your computer can fail online, and how to choose a host",
+       "How to protect it with a password or a login, and make backups",
+       "Where settings and keys go on the host, and when you need your own domain name"
+      ],
+      "terms": [
+       "deployment",
+       "production",
+       "environment variable",
+       "domain name",
+       "backup"
+      ],
+      "make": "Your tool live at a public address, behind a password, still holding sample data only"
+     }
     },
     {
-     "id": "S3.4",
+     "id": "D3.5",
      "title": "Data exposure testing",
+     "question": "How do I know whether my app's data is public?",
      "topics": [
       {
-       "text": "Unauthenticated and cross-user access tests",
-       "depth": "Core"
+       "text": "Test access when logged out, and as another user where the tool has user accounts",
+       "depth": null
       },
       {
-       "text": "Database access control",
-       "depth": "Core"
+       "text": "Set database access rules",
+       "depth": null
       }
      ],
      "questions": [
@@ -1623,29 +2033,51 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I check that one user can't see another user's data?",
       "What are database access rules, and how do I set them?"
      ],
+     "can": "test whether a stranger or another user can reach your app's data, and set the database rules that stop it.",
+     "make": "an exposure test record for the live tool: the test when logged out, the test as a second user if the tool has user accounts, and the rules you fixed. Real data goes in only after the tests pass. This is the district outcome.",
+     "builds": "tutorials 3 and 4; District 1, tutorial 4 (behavioural testing).",
+     "returns": "District 4, tutorial 6 (who can see which data); District 4, tutorial 8 (security review).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Unauthenticated and cross-user access tests",
-        "Database access control"
+        "Test access when logged out, and as another user where the tool has user accounts",
+        "Set database access rules"
        ]
       }
      ],
-     "keytopics": [
-      "Checking whether your data is public",
-      "Checking one user cannot see another's data",
-      "Database access rules"
-     ]
+     "card": {
+      "learn": [
+       "How to test what a stranger can see when they are not logged in",
+       "How to check that one user cannot see another user’s data",
+       "How to set the database rules that keep each user’s data private"
+      ],
+      "terms": [
+       "data exposure",
+       "access control",
+       "user account",
+       "database access rules"
+      ],
+      "make": "A test record for your live tool; real data goes in only after it passes"
+     }
     },
     {
-     "id": "S3.5",
+     "id": "D3.6",
      "title": "Developer handoff",
+     "question": "When should I bring in a developer?",
      "topics": [
       {
-       "text": "Handover and recovery",
-       "depth": "Core"
+       "text": "Decide when to bring in a developer",
+       "depth": null
+      },
+      {
+       "text": "Prepare a handover: code, data, accounts, keys and notes",
+       "depth": null
+      },
+      {
+       "text": "Recover a broken project from Git and from backups",
+       "depth": null
       }
      ],
      "questions": [
@@ -1653,24 +2085,39 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I prepare my project so a developer can take over?",
       "How do I recover a project the AI broke?"
      ],
+     "can": "decide when a developer is needed, hand a project over, and recover a project the AI broke.",
+     "make": "a handover pack for the tool: what it does, where the code, data, accounts and keys live, how to run it, and its known problems.",
+     "builds": "tutorial 4 (backups); District 2, tutorial 2 (Git); District 2, tutorial 5 (rollback).",
+     "returns": "none.",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Handover and recovery"
+        "Decide when to bring in a developer",
+        "Prepare a handover: code, data, accounts, keys and notes",
+        "Recover a broken project from Git and from backups"
        ]
       }
      ],
-     "keytopics": [
-      "When to bring in a developer",
-      "Preparing your project for handover",
-      "Recovering a project the AI broke"
-     ]
+     "card": {
+      "learn": [
+       "Which signs show that a problem is beyond what you and the AI can fix",
+       "What a developer needs from you to take over: code, data, accounts, keys and notes",
+       "How to recover a project the AI broke, from Git or from a backup"
+      ],
+      "terms": [
+       "handover",
+       "documentation",
+       "credentials",
+       "restore"
+      ],
+      "make": "A handover pack that lets a developer run your tool and know its problems"
+     }
     }
    ],
    "status": "committed",
-   "district": "The Corner Shop"
+   "place": "The Corner Shop"
   },
   {
    "n": 4,
@@ -1678,12 +2125,17 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
    "goal": "a deployed application with users and live payments.",
    "tutorials": [
     {
-     "id": "S4.1",
+     "id": "D4.1",
      "title": "Prototype versus production",
+     "question": "What is the difference between a prototype and a real product?",
      "topics": [
       {
-       "text": "Architecture decisions: data model, authentication, platform, stack",
-       "depth": "Core"
+       "text": "Make the decisions that are hard to change: data model, login, platform and stack",
+       "depth": null
+      },
+      {
+       "text": "Decide whether to upgrade the prototype or rebuild it",
+       "depth": null
       }
      ],
      "questions": [
@@ -1691,204 +2143,114 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "Which early decisions are hard to change later?",
       "Which tech stack should I choose, and does it matter?"
      ],
+     "can": "tell a prototype from a product, and make the early decisions that are hard to change.",
+     "make": "a decision record for your product: data model, login method, platform and stack (the set of technologies it is built with), each with its reason, and the choice to upgrade the prototype or rebuild it.",
+     "builds": "District 3, tutorials 1 to 3.",
+     "returns": "tutorial 5 (the data model); tutorial 6 (logins).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Architecture decisions: data model, authentication, platform, stack"
+        "Make the decisions that are hard to change: data model, login, platform and stack",
+        "Decide whether to upgrade the prototype or rebuild it"
        ]
       }
      ],
-     "keytopics": [
-      "Prototype versus real product",
-      "Early decisions that are hard to change",
-      "Data, logins, hosting and tech stack"
-     ]
+     "card": {
+      "learn": [
+       "Which early decisions are hard to change later, such as your data model and login",
+       "How to choose your set of technologies, and how much the choice matters",
+       "Whether to upgrade your prototype or rebuild it from the start"
+      ],
+      "terms": [
+       "prototype",
+       "tech stack",
+       "data model",
+       "authentication"
+      ],
+      "make": "A decision record for your product: each early choice with its reason"
+     }
     },
     {
-     "id": "S4.2",
+     "id": "D4.2",
      "title": "Specification and the software development life cycle",
+     "question": "How do I write a specification the AI can build from?",
      "topics": [
       {
-       "text": "Software development life cycle",
-       "depth": "Judge"
+       "text": "Write a specification, and review the agent's plan before it builds",
+       "depth": null
       },
       {
-       "text": "Specification review",
-       "depth": "Core"
+       "text": "Work in a test copy, never in the live app (environments: development, test, production)",
+       "depth": null
+      },
+      {
+       "text": "Follow the steps teams use from idea to launch (the software development life cycle)",
+       "depth": null
+      },
+      {
+       "text": "Split a large build across sessions and agents, with a handoff note for each",
+       "depth": null
       }
      ],
      "questions": [
-      "How do professional teams go from idea to launch?",
       "How do I write a specification the AI can build from?",
-      "How do I review the AI's plan before it builds?"
+      "How do professional teams go from idea to launch?",
+      "How do I review the AI's plan before it builds?",
+      "When does it make sense to run several agents at once?"
      ],
+     "can": "write and review a specification, and organise the build the way a professional team does.",
+     "make": "a reviewed specification for the product, and a test copy of the app that is separate from the live one.",
+     "builds": "tutorial 1; District 1, tutorial 2 (the brief); District 2, tutorial 3 (plan mode).",
+     "returns": "tutorial 3 (tests from the specification); tutorial 5 (test data and customer data).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Software development life cycle",
-        "Specification review"
+        "Write a specification, and review the agent's plan before it builds",
+        "Work in a test copy, never in the live app (environments: development, test, production)",
+        "Follow the steps teams use from idea to launch (the software development life cycle)",
+        "Split a large build across sessions and agents, with a handoff note for each"
        ]
       }
      ],
-     "keytopics": [
-      "How teams go from idea to launch",
-      "Writing a specification the AI can build from",
-      "Reviewing the AI's plan before it builds"
-     ]
+     "card": {
+      "learn": [
+       "What a specification must say, and how to review the agent’s plan before it builds",
+       "Why you build in a test copy and never in the live app",
+       "How teams go from idea to launch, and how to split a large build across agents"
+      ],
+      "terms": [
+       "specification",
+       "environment",
+       "software development life cycle",
+       "handoff note"
+      ],
+      "make": "A reviewed specification for your product, and a test copy of your app"
+     }
     },
     {
-     "id": "S4.3",
-     "title": "Frontend and UI design",
-     "topics": [
-      {
-       "text": "UI states",
-       "depth": "Judge"
-      },
-      {
-       "text": "Design systems",
-       "depth": "Judge"
-      },
-      {
-       "text": "Generic AI-generated design patterns",
-       "depth": "Core"
-      }
-     ],
-     "questions": [
-      "How do I make my app not look AI-generated?",
-      "What is a design system, and do I need one?",
-      "Which screens and states do I need to design: empty, loading, error?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "UI states",
-        "Design systems",
-        "Generic AI-generated design patterns"
-       ]
-      }
-     ],
-     "keytopics": [
-      "Why AI-made designs look generic",
-      "Design systems: shared look and rules",
-      "Screens: empty, loading and error states"
-     ]
-    },
-    {
-     "id": "S4.4",
-     "title": "Data management",
-     "topics": [
-      {
-       "text": "Environments",
-       "depth": "Judge"
-      },
-      {
-       "text": "Schema design",
-       "depth": "Core"
-      },
-      {
-       "text": "Migrations",
-       "depth": "Judge"
-      },
-      {
-       "text": "Test and production data separation",
-       "depth": "Core"
-      },
-      {
-       "text": "Backup and restore",
-       "depth": "Core"
-      }
-     ],
-     "questions": [
-      "How do I design the way my data is organised?",
-      "How do I change the database without losing data?",
-      "How do I keep test data apart from real customer data, and restore from a backup?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "Environments",
-        "Schema design",
-        "Migrations",
-        "Test and production data separation",
-        "Backup and restore"
-       ]
-      }
-     ],
-     "keytopics": [
-      "Designing how your data is organised",
-      "Changing the database without losing data",
-      "Keeping test and real data apart",
-      "Backups and restoring them"
-     ]
-    },
-    {
-     "id": "S4.5",
-     "title": "Backend",
-     "topics": [
-      {
-       "text": "Client–server trust boundary",
-       "depth": "Core"
-      },
-      {
-       "text": "Authentication and sessions",
-       "depth": "Judge"
-      },
-      {
-       "text": "Authorization and row-level security",
-       "depth": "Core"
-      },
-      {
-       "text": "File storage",
-       "depth": "Judge"
-      }
-     ],
-     "questions": [
-      "What does the backend do, and why can't I trust the browser?",
-      "How do user logins and sessions work?",
-      "How do I control who can see and change which data?"
-     ],
-     "href": null,
-     "outline": [
-      {
-       "part": null,
-       "items": [
-        "Client–server trust boundary",
-        "Authentication and sessions",
-        "Authorization and row-level security",
-        "File storage"
-       ]
-      }
-     ],
-     "keytopics": [
-      "Why the browser cannot be trusted",
-      "Logins and sessions",
-      "Controlling who sees which data",
-      "Storing uploaded files"
-     ]
-    },
-    {
-     "id": "S4.6",
+     "id": "D4.3",
      "title": "Testing",
+     "question": "What are tests, and why do I need them if the AI writes the code?",
      "topics": [
       {
-       "text": "Test case definition",
-       "depth": "Core"
+       "text": "Define the test cases from the specification",
+       "depth": null
       },
       {
-       "text": "AI-written tests",
-       "depth": "Judge"
+       "text": "Verify test results with a check the agent did not write",
+       "depth": null
       },
       {
-       "text": "Independent verification of test results",
-       "depth": "Core"
+       "text": "Have the agent write and run the tests",
+       "depth": null
+      },
+      {
+       "text": "Run the tests automatically before each release (continuous integration)",
+       "depth": null
       }
      ],
      "questions": [
@@ -1896,31 +2258,237 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I decide what to test?",
       "How do I know the AI didn't fake its tests?"
      ],
+     "can": "define what must be tested, have the agent write and run the tests, and check that the tests are real.",
+     "make": "a list of test cases from the specification, the tests the agent wrote from it and ran on the tool from District 3, and one test you watched fail for the right reason.",
+     "builds": "tutorial 2; District 1, tutorial 4 (independent checks); District 2, tutorial 4 (test set).",
+     "returns": "tutorial 8 (hostile tests); District 5, tutorial 2 (evals).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Test case definition",
-        "AI-written tests",
-        "Independent verification of test results"
+        "Define the test cases from the specification",
+        "Verify test results with a check the agent did not write",
+        "Have the agent write and run the tests",
+        "Run the tests automatically before each release (continuous integration)"
        ]
       }
      ],
-     "keytopics": [
-      "What tests are and why they matter",
-      "Deciding what to test",
-      "AI-written tests",
-      "Checking the AI did not fake tests"
-     ]
+     "card": {
+      "learn": [
+       "How to decide what to test, starting from your specification",
+       "How to tell real tests from tests the AI faked to pass",
+       "How to have the agent write the tests and run them before every release"
+      ],
+      "terms": [
+       "test case",
+       "test suite",
+       "automated test",
+       "continuous integration (CI)"
+      ],
+      "make": "Tests written from your specification, run on your tool, and one you watched fail for the right reason"
+     }
     },
     {
-     "id": "S4.7",
-     "title": "Payments",
+     "id": "D4.4",
+     "title": "Frontend and UI design",
+     "question": "How do I make my app not look AI-generated?",
      "topics": [
       {
-       "text": "Test mode, checkout, subscriptions, payment webhooks, refunds",
-       "depth": "Core"
+       "text": "Recognise generic AI-generated design and replace it",
+       "depth": null
+      },
+      {
+       "text": "Set a design system",
+       "depth": null
+      },
+      {
+       "text": "Design every state of a screen: empty, loading, error",
+       "depth": null
+      },
+      {
+       "text": "Check the screens on a phone, for accessibility, and for how search engines read them",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "How do I make my app not look AI-generated?",
+      "What is a design system, and do I need one?",
+      "Which screens and states do I need to design: empty, loading, error?"
+     ],
+     "can": "direct the design of an app's screens so that it does not look generic and works for every user.",
+     "make": "a small design system (colours, type, components), and the main screens with their empty, loading and error states.",
+     "builds": "tutorial 2 (the specification).",
+     "returns": "District 5, tutorial 1 (the screen of an AI feature).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Recognise generic AI-generated design and replace it",
+        "Set a design system",
+        "Design every state of a screen: empty, loading, error",
+        "Check the screens on a phone, for accessibility, and for how search engines read them"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "How to spot the generic look of AI-generated design and replace it",
+       "How to design every state of a screen, including empty, loading and error",
+       "How to check your screens on a phone, for accessibility, and for search engines"
+      ],
+      "terms": [
+       "design system",
+       "component",
+       "empty state",
+       "accessibility",
+       "responsive design"
+      ],
+      "make": "A small design system of colours, type and components, and your main screens redesigned"
+     }
+    },
+    {
+     "id": "D4.5",
+     "title": "Data management",
+     "question": "How do I design the way my data is organised?",
+     "topics": [
+      {
+       "text": "Design the schema: tables, fields and the relationships between them",
+       "depth": null
+      },
+      {
+       "text": "Keep test data apart from customer data",
+       "depth": null
+      },
+      {
+       "text": "Back up and restore, and test the restore",
+       "depth": null
+      },
+      {
+       "text": "Change the database without losing data (migrations)",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "How do I design the way my data is organised?",
+      "How do I change the database without losing data?",
+      "How do I keep test data apart from real customer data, and restore from a backup?"
+     ],
+     "can": "decide how the product's data is organised, change it without loss, and restore it.",
+     "make": "a schema reviewed against the specification, one database change run in the test copy first, and one restore from a backup.",
+     "builds": "tutorial 1 (the data model); tutorial 2 (the test copy); District 3, tutorial 3 (tables); District 3, tutorial 4 (backups).",
+     "returns": "tutorial 6 (who can see which data).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Design the schema: tables, fields and the relationships between them",
+        "Keep test data apart from customer data",
+        "Back up and restore, and test the restore",
+        "Change the database without losing data (migrations)"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "How to lay out your data as tables, fields and the links between them",
+       "How to keep test data apart from your customers’ data",
+       "How to change the database without losing data, and restore it from a backup"
+      ],
+      "terms": [
+       "schema",
+       "relationship",
+       "migration",
+       "test data"
+      ],
+      "make": "A schema for your product, checked against your specification"
+     }
+    },
+    {
+     "id": "D4.6",
+     "title": "Backend",
+     "question": "What does the backend do, and why can't I trust the browser?",
+     "topics": [
+      {
+       "text": "Explain the trust boundary between browser and server, and check every input on the server",
+       "depth": null
+      },
+      {
+       "text": "Control who can see and change which data (authorization, row-level security)",
+       "depth": null
+      },
+      {
+       "text": "Use a login service, and know how logins and sessions work (authentication)",
+       "depth": null
+      },
+      {
+       "text": "Store uploaded files safely (file storage)",
+       "depth": null
+      }
+     ],
+     "questions": [
+      "What does the backend do, and why can't I trust the browser?",
+      "How do user logins and sessions work?",
+      "How do I control who can see and change which data?"
+     ],
+     "can": "direct how the server protects data: who is logged in, and who may see or change what.",
+     "make": "logins and access rules that work: a second test user cannot see the first user's data, and the server checks everything the browser sends.",
+     "builds": "tutorial 5; District 3, tutorial 3 (client and server); District 3, tutorial 5 (exposure tests).",
+     "returns": "tutorial 8 (security review); District 5, tutorial 1 (model keys stay on the server).",
+     "href": null,
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Explain the trust boundary between browser and server, and check every input on the server",
+        "Control who can see and change which data (authorization, row-level security)",
+        "Use a login service, and know how logins and sessions work (authentication)",
+        "Store uploaded files safely (file storage)"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "Why the server must check everything the browser sends",
+       "How to control who can see and change which data",
+       "How logins and sessions work, and why you should use a login service"
+      ],
+      "terms": [
+       "trust boundary",
+       "input validation",
+       "authorization",
+       "row-level security",
+       "login service"
+      ],
+      "make": "Logins and access rules, tested with a second user who cannot see the first user’s data"
+     }
+    },
+    {
+     "id": "D4.7",
+     "title": "Payments",
+     "question": "How do I accept payments in my app?",
+     "topics": [
+      {
+       "text": "Take a payment in test mode (checkout)",
+       "depth": null
+      },
+      {
+       "text": "Choose a payment provider, and know who handles sales tax",
+       "depth": null
+      },
+      {
+       "text": "Handle the provider's payment notices (payment webhooks)",
+       "depth": null
+      },
+      {
+       "text": "Sell subscriptions and give refunds, with a stated refund policy",
+       "depth": null
+      },
+      {
+       "text": "Send a receipt by email",
+       "depth": null
       }
      ],
      "questions": [
@@ -1928,86 +2496,127 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I test payments without real money?",
       "How do subscriptions and refunds work?"
      ],
+     "can": "add checkout and subscriptions to an app, and test them without real money.",
+     "make": "a checkout, a subscription and a refund that work in test mode.",
+     "builds": "tutorial 6; District 2, tutorial 6 (webhooks).",
+     "returns": "tutorial 9 (live payments).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Test mode, checkout, subscriptions, payment webhooks, refunds"
+        "Take a payment in test mode (checkout)",
+        "Choose a payment provider, and know who handles sales tax",
+        "Handle the provider's payment notices (payment webhooks)",
+        "Sell subscriptions and give refunds, with a stated refund policy",
+        "Send a receipt by email"
        ]
       }
      ],
-     "keytopics": [
-      "Accepting payments with checkout",
-      "Testing payments without real money",
-      "Subscriptions and refunds",
-      "Payment webhooks: payment notices"
-     ]
+     "card": {
+      "learn": [
+       "How to set up a checkout and test it without real money",
+       "How to choose a payment provider, and who handles sales tax",
+       "How subscriptions, refunds and the provider’s payment notices work"
+      ],
+      "terms": [
+       "checkout",
+       "payment provider",
+       "merchant of record",
+       "subscription",
+       "refund policy"
+      ],
+      "make": "A checkout, a subscription and a refund that work in your app before you take real money"
+     }
     },
     {
-     "id": "S4.8",
+     "id": "D4.8",
      "title": "Application security",
+     "question": "How do I get AI to review my app's security?",
      "topics": [
       {
-       "text": "OWASP Top 10",
-       "depth": "Judge"
+       "text": "Have an agent attack your own app, and fix what it finds (adversarial testing)",
+       "depth": null
       },
       {
-       "text": "Security headers",
-       "depth": "Vocabulary"
+       "text": "Review the app against the most common attacks (the OWASP Top 10, a public list of them)",
+       "depth": null
       },
       {
-       "text": "Dependency scanning",
-       "depth": "Judge"
+       "text": "Check the packages the app depends on (dependency scanning)",
+       "depth": null
       },
       {
-       "text": "Adversarial testing",
-       "depth": "Core"
+       "text": "Limit how often one user can call the app (rate limiting)",
+       "depth": null
+      },
+      {
+       "text": "Know what security headers are",
+       "depth": null
       }
      ],
      "questions": [
-      "What are the most common ways apps get hacked?",
       "How do I get AI to review my app's security?",
+      "What are the most common ways apps get hacked?",
       "How do I check the packages my app depends on?"
      ],
+     "can": "run a security review of your app with AI and fix what it finds, before real customers and money arrive.",
+     "make": "a security review record: the findings, the fixes and a rerun of the hostile tests. Payments stay in test mode.",
+     "builds": "tutorials 3, 6 and 7; District 2, tutorial 3 (trust in what you install); District 3, tutorial 5.",
+     "returns": "District 5, tutorial 5 (attacks on an AI feature).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "OWASP Top 10",
-        "Security headers",
-        "Dependency scanning",
-        "Adversarial testing"
+        "Have an agent attack your own app, and fix what it finds (adversarial testing)",
+        "Review the app against the most common attacks (the OWASP Top 10, a public list of them)",
+        "Check the packages the app depends on (dependency scanning)",
+        "Limit how often one user can call the app (rate limiting)",
+        "Know what security headers are"
        ]
       }
      ],
-     "keytopics": [
-      "The most common ways apps get hacked",
-      "Security headers: browser safety settings",
-      "Checking the packages your app uses",
-      "Having AI attack your app to test it"
-     ]
+     "card": {
+      "learn": [
+       "How to have an agent attack your own app, and fix what it finds",
+       "How to check your app against the most common attacks",
+       "How to check the packages your app depends on"
+      ],
+      "terms": [
+       "adversarial testing",
+       "OWASP Top 10",
+       "dependency scanning",
+       "rate limiting",
+       "security headers"
+      ],
+      "make": "A security review record: the findings, your fixes and a rerun of the attack tests"
+     }
     },
     {
-     "id": "S4.9",
+     "id": "D4.9",
      "title": "Operations",
+     "question": "How do I know when my app breaks?",
      "topics": [
       {
-       "text": "Monitoring and alerting",
-       "depth": "Judge"
+       "text": "Know what hosting costs as you grow, and set a spend limit",
+       "depth": null
       },
       {
-       "text": "Rollback",
-       "depth": "Judge"
+       "text": "Get an alert when the app breaks (monitoring and alerting)",
+       "depth": null
       },
       {
-       "text": "Hosting costs",
-       "depth": "Core"
+       "text": "Roll back a bad release",
+       "depth": null
       },
       {
-       "text": "Privacy and data-protection obligations",
-       "depth": "Judge"
+       "text": "Meet your privacy and data-protection duties for users' data",
+       "depth": null
+      },
+      {
+       "text": "See what users do in the app (usage analytics)",
+       "depth": null
       }
      ],
      "questions": [
@@ -2015,28 +2624,41 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I roll back a bad release?",
       "What will hosting cost as I grow, and what privacy rules apply to my users' data?"
      ],
+     "can": "run a live app: know when it breaks, go back to a good release, control its cost and meet your privacy duties.",
+     "make": "monitoring with an alert, one rollback tried, a monthly cost estimate with a spend limit, and a privacy notice. Then you switch payments to live. The app is live with its first users and live payments. This is the district outcome.",
+     "builds": "tutorials 3, 5, 7 and 8; District 2, tutorial 5 (rollback); District 2, tutorial 8 (spend limits).",
+     "returns": "District 5, tutorial 2 (tracing).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Monitoring and alerting",
-        "Rollback",
-        "Hosting costs",
-        "Privacy and data-protection obligations"
+        "Know what hosting costs as you grow, and set a spend limit",
+        "Get an alert when the app breaks (monitoring and alerting)",
+        "Roll back a bad release",
+        "Meet your privacy and data-protection duties for users' data",
+        "See what users do in the app (usage analytics)"
        ]
       }
      ],
-     "keytopics": [
-      "Monitoring and alerts when the app breaks",
-      "Rolling back a bad release",
-      "Hosting costs as you grow",
-      "Privacy rules for users' data"
-     ]
+     "card": {
+      "learn": [
+       "How to set up alerts, and go back to the last good release",
+       "What hosting costs as you grow, and how to cap it with a spend limit",
+       "Which privacy duties you have for your users’ data"
+      ],
+      "terms": [
+       "monitoring",
+       "alerting",
+       "privacy notice",
+       "usage analytics"
+      ],
+      "make": "Your app live, with its first users and real payments switched on"
+     }
     }
    ],
    "status": "committed",
-   "district": "The Busy Market"
+   "place": "The Busy Market"
   },
   {
    "n": 5,
@@ -2044,20 +2666,29 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
    "goal": "an AI feature in production with evals, tracing and cost limits.",
    "tutorials": [
     {
-     "id": "S5.1",
+     "id": "D5.1",
      "title": "LLM API integration",
+     "question": "How do I add AI features to my own app?",
      "topics": [
       {
-       "text": "Structured output",
-       "depth": "Judge"
+       "text": "Choose a model and a provider, and call the model from your app's server with the key kept there",
+       "depth": null
       },
       {
-       "text": "Tool calling",
-       "depth": "Judge"
+       "text": "Limit the cost per user, and set a budget with the model provider",
+       "depth": null
       },
       {
-       "text": "Per-user cost",
-       "depth": "Core"
+       "text": "Get output in a fixed format (structured output)",
+       "depth": null
+      },
+      {
+       "text": "Let the model call your app's functions (tool calling)",
+       "depth": null
+      },
+      {
+       "text": "Design the feature's screen: waiting, answers that appear word by word (streaming), and wrong answers",
+       "depth": null
       }
      ],
      "questions": [
@@ -2065,98 +2696,239 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "How do I get structured, reliable output instead of free text?",
       "How much will AI calls cost per user?"
      ],
+     "can": "add a feature that calls a model, get output the app can rely on, and limit what each user costs.",
+     "make": "one AI feature in the test copy of the app, with output in a fixed format and a cost limit per user.",
+     "builds": "District 1, tutorial 1 (models); District 2, tutorial 6 (APIs); District 2, tutorial 8 (cost); District 4, tutorial 6 (secret keys on the server).",
+     "returns": "tutorial 4 (tools for an agent).",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Structured output",
-        "Tool calling",
-        "Per-user cost"
+        "Choose a model and a provider, and call the model from your app's server with the key kept there",
+        "Limit the cost per user, and set a budget with the model provider",
+        "Get output in a fixed format (structured output)",
+        "Let the model call your app's functions (tool calling)",
+        "Design the feature's screen: waiting, answers that appear word by word (streaming), and wrong answers"
        ]
       }
      ],
-     "keytopics": [
-      "Adding AI features to your own app",
-      "Structured output: reliable, predictable answers",
-      "Tool calling: letting the AI use functions",
-      "AI cost per user"
-     ]
+     "card": {
+      "learn": [
+       "How to call a model from your app’s server, with the key kept there",
+       "How to limit what each user costs, and set a budget with the provider",
+       "How to get answers in a fixed format that your app can use"
+      ],
+      "terms": [
+       "model provider",
+       "structured output",
+       "tool calling",
+       "streaming"
+      ],
+      "make": "One AI feature working in the test copy of your app"
+     }
     },
     {
-     "id": "S5.2",
+     "id": "D5.2",
      "title": "Evals and observability",
-     "topics": [],
+     "question": "How do I measure whether my AI feature works well?",
+     "topics": [
+      {
+       "text": "Build a set of test cases with answers you have checked (evals)",
+       "depth": null
+      },
+      {
+       "text": "Use a model to grade answers, and check the grader",
+       "depth": null
+      },
+      {
+       "text": "See each step the AI took (tracing)",
+       "depth": null
+      },
+      {
+       "text": "Rerun the evals after every change, and add real failures to the set",
+       "depth": null
+      }
+     ],
      "questions": [
       "How do I measure whether my AI feature works well?",
       "How do I see what the AI did when something goes wrong?",
       "How do I catch quality drops after a change?"
      ],
+     "can": "score an AI feature, see what it did when it failed, and catch a drop in quality after a change.",
+     "make": "an eval set for the feature with a first score, and the trace of one bad answer read from start to end.",
+     "builds": "tutorial 1; District 1, tutorial 4; District 2, tutorial 4 (test set); District 4, tutorial 3 (tests).",
+     "returns": "tutorials 3, 4 and 5 (each scored with the eval set).",
      "href": null,
-     "outline": [],
-     "keytopics": [
-      "Measuring whether an AI feature works",
-      "Seeing what the AI did when it failed",
-      "Catching quality drops after changes"
-     ]
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Build a set of test cases with answers you have checked (evals)",
+        "Use a model to grade answers, and check the grader",
+        "See each step the AI took (tracing)",
+        "Rerun the evals after every change, and add real failures to the set"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "How to build a set of test questions with answers you have checked",
+       "How to use a model to grade answers, and check that the grader is right",
+       "How to see each step the AI took when an answer goes wrong"
+      ],
+      "terms": [
+       "eval",
+       "eval set",
+       "LLM-as-a-judge",
+       "tracing",
+       "observability"
+      ],
+      "make": "A first score for your feature, and the full trace of one bad answer"
+     }
     },
     {
-     "id": "S5.3",
+     "id": "D5.3",
      "title": "Context engineering and retrieval-augmented generation (RAG)",
-     "topics": [],
+     "question": "How do I make AI answer from my own documents?",
+     "topics": [
+      {
+       "text": "Decide what the model must see for each request (context engineering)",
+       "depth": null
+      },
+      {
+       "text": "Decide whether the feature needs retrieval, or can pass the documents whole (retrieval-augmented generation)",
+       "depth": null
+      },
+      {
+       "text": "Test retrieval with questions whose source you know",
+       "depth": null
+      },
+      {
+       "text": "Know the parts of retrieval: chunks, embeddings and a vector store",
+       "depth": null
+      },
+      {
+       "text": "Know why you rarely need to train your own model (fine-tuning)",
+       "depth": null
+      }
+     ],
      "questions": [
       "How do I make AI answer from my own documents?",
       "What is RAG, and when do I need it?",
       "How do I stop the AI from making things up about my data?"
      ],
+     "can": "decide what a model must see to answer well, and add retrieval only when the feature needs it.",
+     "make": "the feature answering from a set of your documents with its sources shown, and the eval score before and after.",
+     "builds": "tutorial 2; District 1, tutorial 1 (context window, grounding); District 1, tutorial 7 (context for an assistant).",
+     "returns": "none.",
      "href": null,
-     "outline": [],
-     "keytopics": [
-      "Making AI answer from your documents",
-      "RAG: AI looks things up first",
-      "Stopping AI making things up about your data"
-     ]
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Decide what the model must see for each request (context engineering)",
+        "Decide whether the feature needs retrieval, or can pass the documents whole (retrieval-augmented generation)",
+        "Test retrieval with questions whose source you know",
+        "Know the parts of retrieval: chunks, embeddings and a vector store",
+        "Know why you rarely need to train your own model (fine-tuning)"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "How to decide what the model must see to answer each request well",
+       "When the feature needs retrieval, and when it can read your documents whole",
+       "How to test retrieval with questions whose source you already know"
+      ],
+      "terms": [
+       "context engineering",
+       "RAG (retrieval-augmented generation)",
+       "chunk",
+       "embedding",
+       "vector store",
+       "fine-tuning"
+      ],
+      "make": "Your feature answering from your own documents, with its sources shown and its score before and after"
+     }
     },
     {
-     "id": "S5.4",
+     "id": "D5.4",
      "title": "Agent workflows and agent SDKs",
-     "topics": [],
+     "question": "When should I build an agent instead of a simple workflow?",
+     "topics": [
+      {
+       "text": "Choose a fixed workflow or an agent for a job (workflow patterns)",
+       "depth": null
+      },
+      {
+       "text": "Keep an agent on track: limits on steps, cost and tools",
+       "depth": null
+      },
+      {
+       "text": "Use an agent SDK (a ready-made toolkit for agents) instead of building the agent yourself",
+       "depth": null
+      }
+     ],
      "questions": [
       "When should I build an agent instead of a simple workflow?",
       "What is an agent SDK, and which one should I use?",
       "How do I keep an agent from going off track?"
      ],
+     "can": "choose a fixed workflow or an agent for a job, and keep an agent within limits.",
+     "make": "one multi-step feature built as a workflow or as an agent, with a limit on steps and cost, scored with the eval set.",
+     "builds": "tutorial 1 (tool calling); tutorial 2; District 1, tutorial 1 (how an agent works); District 2, tutorial 7 (limits).",
+     "returns": "tutorial 5 (approval gates).",
      "href": null,
-     "outline": [],
-     "keytopics": [
-      "Agent or simple workflow: which to build",
-      "Agent SDKs: toolkits for building agents",
-      "Keeping an agent on track"
-     ]
+     "outline": [
+      {
+       "part": null,
+       "items": [
+        "Choose a fixed workflow or an agent for a job (workflow patterns)",
+        "Keep an agent on track: limits on steps, cost and tools",
+        "Use an agent SDK (a ready-made toolkit for agents) instead of building the agent yourself"
+       ]
+      }
+     ],
+     "card": {
+      "learn": [
+       "How a fixed workflow differs from an agent that picks its own steps",
+       "How to keep an agent on track with limits on steps, cost and tools",
+       "When to use a ready-made agent toolkit instead of building the agent yourself"
+      ],
+      "terms": [
+       "workflow pattern",
+       "prompt chaining",
+       "agent loop",
+       "agent SDK (software development kit)"
+      ],
+      "make": "One multi-step feature, built as a workflow or an agent and scored with your eval set"
+     }
     },
     {
-     "id": "S5.5",
+     "id": "D5.5",
      "title": "AI safety controls",
+     "question": "What is prompt injection, and how do I defend against it?",
      "topics": [
       {
-       "text": "Prompt injection",
-       "depth": "Core"
+       "text": "Defend against prompt injection",
+       "depth": null
       },
       {
-       "text": "Guardrails",
-       "depth": "Judge"
+       "text": "Put a human approval before any action that cannot be undone (approval gates)",
+       "depth": null
       },
       {
-       "text": "Approval gates",
-       "depth": "Core"
+       "text": "Filter what goes into and comes out of the model (guardrails)",
+       "depth": null
       },
       {
-       "text": "AI disclosure",
-       "depth": "Judge"
+       "text": "Tell users they are dealing with AI (AI disclosure)",
+       "depth": null
       },
       {
-       "text": "Model deprecation fallbacks",
-       "depth": "Judge"
+       "text": "Keep the feature working when a model is retired (fallbacks)",
+       "depth": null
       }
      ],
      "questions": [
@@ -2164,29 +2936,41 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "When should a human approve what the AI does?",
       "What happens to my app when a model is retired, and must I tell users it's AI?"
      ],
+     "can": "protect an AI feature against hostile input, keep a human in control of risky actions, and keep the feature working when a model is retired.",
+     "make": "an injection test run against the feature with its fixes, one approval gate and a fallback model. The feature goes live with evals, tracing and cost limits. This is the district outcome.",
+     "builds": "tutorials 2 and 4; District 1, tutorial 8 (the data-theft risk); District 2, tutorial 7; District 4, tutorial 8.",
+     "returns": "none.",
      "href": null,
      "outline": [
       {
        "part": null,
        "items": [
-        "Prompt injection",
-        "Guardrails",
-        "Approval gates",
-        "AI disclosure",
-        "Model deprecation fallbacks"
+        "Defend against prompt injection",
+        "Put a human approval before any action that cannot be undone (approval gates)",
+        "Filter what goes into and comes out of the model (guardrails)",
+        "Tell users they are dealing with AI (AI disclosure)",
+        "Keep the feature working when a model is retired (fallbacks)"
        ]
       }
      ],
-     "keytopics": [
-      "Prompt injection: tricking AI with hidden text",
-      "Guardrails and human approval steps",
-      "Telling users it is AI",
-      "What happens when a model is retired"
-     ]
+     "card": {
+      "learn": [
+       "How to defend your feature against hidden instructions in documents and web pages",
+       "When a human must approve an action before the AI takes it",
+       "How to keep your feature working when its model is retired"
+      ],
+      "terms": [
+       "prompt injection",
+       "approval gate",
+       "guardrails",
+       "fallback model"
+      ],
+      "make": "Your AI feature live, with its evals, tracing and cost limits in place"
+     }
     }
    ],
    "status": "planned",
-   "district": "The Lab on the Hill"
+   "place": "The Lab on the Hill"
   }
  ],
  "links": {
@@ -2197,7 +2981,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
 <script>
 /* The Long Build · Technical series — course map (home page).
    Reads the roadmap JSON in the page, draws the town, builds the 36 stops and the card.
-   Done state: localStorage 'tlb-done' = JSON array of ids ("S1.1"). Test hook: ?done=S0.1,S1.1 fills it; ?done= clears it. */
+   Done state: localStorage 'tlb-done' = JSON array of ids ("D1.1"); ids stored with the earlier letter S are converted to D on load. Test hook: ?done=D1.1,D1.2 fills it; ?done= clears it. */
 (function(){
 'use strict';
 var errs=[];window.addEventListener('error',function(e){errs.push(e.message);document.documentElement.setAttribute('data-probe','errors='+errs.length+' '+errs.join(' | '));});
@@ -2216,13 +3000,16 @@ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'
   if(mq.addEventListener)mq.addEventListener('change',follow);else if(mq.addListener)mq.addListener(follow);
 })();
 
-var data=JSON.parse($('#roadmap').textContent), seasons=data.seasons, links=data.links||{};
+var data=JSON.parse($('#roadmap').textContent), districts=data.districts, links=data.links||{};
 var map=$('#map'), card=$('#card'), byId={};
-seasons.forEach(function(s){s.tutorials.forEach(function(t){byId[t.id]={t:t,s:s};});});
+districts.forEach(function(s){s.tutorials.forEach(function(t){byId[t.id]={t:t,s:s};});});
 
 /* ---------- done state ---------- */
 var KEY='tlb-done', mem=null;
 function readDone(){if(mem)return mem;try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+/* ids began with the letter S before districts were named; keep the reader's stamps under the new ids, which begin with D */
+(function(){var a=readDone(),b=a.map(function(x){return typeof x==='string'?x.replace(/^S(?=\d+\.\d+$)/,'D'):x;}).filter(function(x,i,all){return all.indexOf(x)===i;});
+  if(JSON.stringify(a)!==JSON.stringify(b)){try{localStorage.setItem(KEY,JSON.stringify(b));}catch(e){mem=b;}}})();
 (function(){var m=/[?&]done=([^&]*)/.exec(location.search);if(!m)return;
   var ids=decodeURIComponent(m[1]).split(',').map(function(x){return x.trim();}).filter(function(x){return byId[x];});
   try{localStorage.setItem(KEY,JSON.stringify(ids));}catch(e){mem=ids;}})();
@@ -2418,7 +3205,7 @@ function row(n,x0,y0,dx,dy){var a=[],i;for(i=0;i<n;i++)a.push([x0+dx*i,y0+dy*i])
 var D=[
   {key:'workshop',lab:[1100,38,200], lead:[[1160,170],[1160,262]],            stops:row(8,200,0,54,0)},
   {key:'factory', lab:[1078,744,230],lead:[[1088,738],[1040,702],[1040,600]], stops:row(4,640,124,0,54).concat(row(4,586,M,-54,0))},
-  {key:'shop',    lab:[622,146,204], lead:[[700,292],[700,356]],              stops:row(5,316,M,-54,0)},
+  {key:'shop',    lab:[622,146,204], lead:[[700,292],[700,356]],              stops:row(6,316,M,-52,0)},
   {key:'busy',    lab:[70,800,240],  lead:[[306,794],[388,770],[388,684]],    stops:row(4,0,410,0,54).concat(row(5,54,2*M,54,0))},
   {key:'lab',     lab:[826,796,200], lead:[[822,808],[800,808],[778,760]],    stops:row(5,378,2*M,54,0)}
 ];
@@ -2489,11 +3276,11 @@ function pct(v,of){return (v/of*100).toFixed(2)+'%';}
 function build(){
   var ref=Pen(OX,OY), h='<svg class="map-svg scene" viewBox="0 0 '+W+' '+H+'" aria-hidden="true" focusable="false">'+sceneSvg()+'</svg>'+lifeHtml(ref),
       out='';
-  seasons.forEach(function(s,i){
+  districts.forEach(function(s,i){
     var d=D[i], fog=s.status==='planned';
     out+='<section class="district'+(fog?' fog':'')+'" aria-labelledby="d'+s.n+'" style="--lx:'+pct(d.lab[0],W)+';--ly:'+pct(d.lab[1],H)+';--lw:'+pct(d.lab[2],W)+'">'
       +'<header class="d-label"><p class="d-kick"><span class="d-flag" aria-hidden="true">'+s.n+'</span>District '+s.n+(fog?'<span class="tag-plan">Planned</span>':'')+'</p>'
-      +'<h2 class="d-title" id="d'+s.n+'">'+esc(s.district||s.title)+'</h2>'
+      +'<h2 class="d-title" id="d'+s.n+'">'+esc(s.place||s.title)+'</h2>'
       +'<p class="d-sub">'+esc(s.title)+'</p>'
       +(s.goal?'<p class="d-goal"><b>Goal:</b> '+esc(s.goal)+'</p>':'')+'</header>'
       +artSvg(d.key,fog)
@@ -2501,8 +3288,8 @@ function build(){
     s.tutorials.forEach(function(t,j){
       var w=d.stops[j], q=ref.P(w[0],w[1],0), pub=!!t.href, tag=pub?'a':'button';
       out+='<li><'+tag+(pub?' href="'+esc(t.href)+'"':' type="button"')+' class="stop '+(pub?'is-pub':fog?'is-plan':'is-soon')+(q[0]>W*.7?' tip-r':q[0]<W*.22?' tip-l':'')+(w[0]===0||w[0]===640?' fr':'')+'" data-id="'+t.id+'" aria-haspopup="dialog" style="--x:'+pct(q[0],W)+';--y:'+pct(q[1],H)+'">'
-        +'<span class="s-mark"><span class="s-num"><span class="vh">Tutorial S</span>'+t.id.slice(1)+'</span></span>'
-        +'<span class="s-text"><span class="s-title">'+esc(t.title)+'</span> <span class="s-state"></span></span></'+tag+'></li>';
+        +'<span class="s-mark"><span class="s-num"><span class="vh">Tutorial </span>'+t.id.slice(1)+'</span></span>'
+        +'<span class="s-text"><span class="s-title">'+esc(t.question||t.title)+'</span> <span class="s-topic">'+esc(t.title)+'</span> <span class="s-state"></span></span></'+tag+'></li>';
     });
     out+='</ol></div></section>';
   });
@@ -2545,21 +3332,45 @@ function drawTrails(){
   });
 }
 
-/* ---------- the card: a modal <dialog>; Escape closes it and focus returns to the stop ---------- */
+/* ---------- the card: a modal <dialog>; Escape closes it and focus returns to the stop ----------
+   It shows the district line, the main reader question, three things you will learn, the key terms, what you will make, one action.
+   The text comes from site/cards.json (t.card); the headings count in its 100-word limit (CARD_LABELS in roadmap_data.py). The card opens where it leaves its stop in view. */
 var opener=null;
 function openCard(el){
-  var e=byId[el.getAttribute('data-id')], t=e.t, s=e.s, done=el.classList.contains('is-done'), fog=s.status==='planned', tp=t.topics||[], qs=t.questions||[], h='';
-  function li(x){return '<li>'+esc(x)+'</li>';}
-  h+='<p class="card-kick">District '+s.n+' · '+esc(s.district||s.title)+'</p>'
-    +'<h2 class="card-title" id="card-title"><span class="card-id">'+t.id+'</span> '+esc(t.title)+'</h2>';
-  if(done)h+='<p class="card-done">'+STAMP+'Done</p>';
-  if(tp.length)h+='<h3 class="card-h">What it covers</h3><ul class="card-topics">'+tp.map(function(x){return li(x.text);}).join('')+'</ul>';
-  if(qs.length)h+='<h3 class="card-h">You\u2019ll be able to answer</h3><ul class="card-qs">'+qs.map(li).join('')+'</ul>';
-  h+='<p class="card-foot">'+(t.href?'<a class="btn start" href="'+esc(t.href)+'">'+(done?'Open the tutorial again':'Start the tutorial')+' <span aria-hidden="true">\u2192</span></a>'
+  var e=byId[el.getAttribute('data-id')], t=e.t, s=e.s, c=t.card||{learn:[],terms:[],make:''}, done=el.classList.contains('is-done'), fog=s.status==='planned', h='', b;
+  h+='<p class="card-kick">District '+s.n+' · '+esc(s.place||s.title)+'\u00a0·\u00a0'+t.id.slice(1)+'</p>'
+    +'<h2 class="card-title" id="card-title">'+esc(t.question||t.title)+'</h2>'
+    +'<h3 class="card-h">You will learn</h3><ul class="card-learn">'+c.learn.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+    +'<h3 class="card-h">Words you will pick up</h3><ul class="card-terms">'+(c.terms||[]).map(function(x){return '<li class="term"><strong>'+esc(x)+'</strong></li>';}).join('')+'</ul>'
+    +'<h3 class="card-h">You will make</h3><p class="card-make">'+esc(c.make)+'</p>';
+  h+='<p class="card-foot">'+(done?'<span class="card-done">'+STAMP+'Done</span>':'')
+    +(t.href?'<a class="btn start" href="'+esc(t.href)+'">'+(done?'Open the tutorial again':'Start the tutorial')+' <span aria-hidden="true">\u2192</span></a>'
       :'<span class="card-wait">'+(fog?'Planned':'Coming soon')+'</span>'+(links.subscribe?'<a class="card-sub" href="'+esc(links.subscribe)+'">Subscribe to get it by email</a>':''))+'</p>';
   $('#card-body').innerHTML=h;
+  /* wide map: the card takes the half of the screen without the stop; narrow screens: the top or bottom edge away from it */
+  b=el.getBoundingClientRect();
+  card.classList.toggle('on-left',b.left+b.width/2>window.innerWidth/2);
+  card.classList.toggle('at-top',b.top+b.height/2>window.innerHeight/2);
   opener=el;
   if(card.showModal){card.showModal();card.scrollTop=0;}else card.setAttribute('open','');
+  keepInView(el);
+}
+/* narrow screens: if the card still covers its stop, scroll the page so the stop shows beside the card; if the page cannot scroll that far, move the card to the other edge.
+   The stop's round marker must show, not its whole row: on a phone a tall card leaves too little room for the row's text.
+   The 12 px gap also covers the 10 px the card still moves while it rises into place. */
+function keepInView(el){
+  if(window.innerWidth>=1080)return;
+  var mark=$('.s-mark',el)||el, i,r,b,top,clear=function(){b=mark.getBoundingClientRect();return b.bottom<=r.top-12||b.top>=r.bottom+12;};
+  for(i=0;i<2;i++){
+    r=card.getBoundingClientRect();
+    if(clear())return;
+    top=card.classList.contains('at-top');
+    document.documentElement.style.scrollBehavior='auto';   /* jump, not glide, so the next measure is right */
+    window.scrollBy(0,top?b.top-r.bottom-16:b.bottom-r.top+16);
+    document.documentElement.style.scrollBehavior='';
+    if(clear())return;
+    card.classList.toggle('at-top',!top);
+  }
 }
 function closeCard(){if(card.close)card.close();else{card.removeAttribute('open');if(opener)opener.focus();opener=null;}}
 card.addEventListener('close',function(){if(opener){opener.focus();opener=null;}});
