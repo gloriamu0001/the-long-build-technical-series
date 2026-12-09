@@ -57,7 +57,7 @@ a:hover{text-decoration-thickness:2px}
 .map{grid-area:map;margin:0;min-width:0;max-width:600px;width:100%;justify-self:center;container:map/inline-size}
 .mv{position:relative;container-type:inline-size}
 .mv-wide{display:none}
-.mv-narrow{max-width:520px;margin:0 auto}
+.mv-narrow{max-width:520px;margin:0 clamp(-14px,(100vw - 390px)/2,0px)}   /* under 390 px the drawing takes up to 14 px of each page margin, so the 10 px labels keep their room */
 @container map (min-width:440px){.mv-wide{display:block}.mv-narrow{display:none}}
 .bands{display:grid;align-items:end;grid-template-columns:48.7% 1fr;row-gap:6px;max-width:520px;margin:0 auto 6px}
 .bands p{margin:0}
@@ -119,6 +119,7 @@ main li{margin:0 0 .45em}
 .you p{margin:0 0 .5em;font-size:16px;line-height:1.5}
 .you p:last-child{margin:0}
 .you ol{margin:.3em 0 0;padding-left:1.4em;font-size:16px}
+.you ul{margin:.3em 0 .6em;padding-left:1.3em;font-size:16px;line-height:1.5}   /* list text in a message is the size of its paragraphs */
 .doc-chip{display:inline-flex;align-items:center;gap:6px;font:500 13.5px/1.3 var(--mono);border:1px solid var(--ink);background:var(--paper);padding:5px 9px;margin:2px 0;text-decoration:none}
 .doc-chip::before{content:"";width:10px;height:13px;border:1.5px solid var(--ink);border-radius:1px;flex:none}
 
@@ -134,10 +135,15 @@ main li{margin:0 0 .45em}
 .ai .status{font:400 12.5px/1.4 var(--mono);color:var(--grey)}
 .ai figcaption{margin:2px 0 6px}
 
-/* 11 · why it works */
+/* 11 · why it works: collapsed by default; the label opens it */
 .why{font:inherit;font-style:normal;color:inherit;margin:0 0 16px}
-.why .box-label{display:inline;margin-right:.4em}
-.why .box-label::after{content:":"}
+.why>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:2px 0}
+.why>summary::-webkit-details-marker{display:none}
+.why>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg);transition:transform .15s}
+.why[open]>summary::before{transform:rotate(45deg)}
+.why>summary:hover .box-label{text-decoration:underline;text-underline-offset:.18em}
+.why .box-label{display:inline;margin:0}
+.why>p{margin:4px 0 0}
 
 /* 12 · caption */
 figcaption,.caption{font:400 13.5px/1.45 var(--sans);color:var(--grey);margin-top:8px}
@@ -436,6 +442,132 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
  .rtable:not(.ttable):not(.wtable) thead th:first-child,.rtable:not(.ttable):not(.wtable) tbody th{min-width:11em;white-space:nowrap}
 }
 
+/* ---- figures added for D1.2 (guiding AI) ---- */
+/* a name in code font inside text, such as a skill's name */
+main :not(pre)>code{font:400 .88em/1 var(--mono);letter-spacing:-.01em}
+/* credit line directly under an artefact (element 12) */
+.artefact+.art-credit{margin:-18px 0 14px}
+
+/* headline collage (element 13, typed): clippings on a desk, each card a link to its story */
+.hl{position:relative;background:var(--ground);border:1px solid var(--hair);padding:26px 14px 24px;overflow:hidden}
+.hl::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--hair) 1px,transparent 1.3px) 0 0/14px 14px;pointer-events:none}
+.hl-cards{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+.hl-card{margin:0;transform:rotate(calc(var(--r) * .6));transition:transform .25s var(--ease)}
+.hl-card a{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:0 10px 10px;background:var(--paper);border:1px solid var(--hair);color:var(--ink);text-decoration:none;box-shadow:0 10px 18px -14px rgba(0,0,0,.55)}
+.hl-card a::before{content:"";position:absolute;top:-8px;left:50%;width:54px;height:15px;margin-left:-27px;background:var(--yel);opacity:.9;transform:rotate(calc(var(--r) * -2))}
+.hl-src{align-self:flex-start;max-width:calc(100% + 10px);margin:0 0 2px -10px;padding:5px 7px;background:var(--ink);color:var(--paper);font:400 10.5px/1.35 var(--mono);letter-spacing:.03em}
+.hl-src b{font-weight:500}
+.hl-head{font:700 14.5px/1.22 var(--serif);letter-spacing:-.005em;overflow-wrap:break-word}
+.hl-q{margin-top:auto;padding-top:7px;border-top:1px solid var(--hair);font:400 12px/1.4 var(--sans);color:var(--grey)}
+.hl-card:hover,.hl-card:focus-within{transform:rotate(0) translateY(-2px);z-index:2}
+.hl-card a:hover .hl-head,.hl-card a:focus-visible .hl-head{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+@media(min-width:760px){
+ .hl{padding:42px 46px 46px}
+ .hl-cards{gap:16px 0}
+ .hl-card{transform:rotate(var(--r))}
+ .hl-card:nth-child(2){margin:24px 0 0 -10px}
+ .hl-card:nth-child(3){margin:0 8px 0 22px}
+ .hl-card:nth-child(4){margin:14px 0 0 -12px}
+ .hl-card a{gap:10px;padding:0 20px 16px}
+ .hl-card a::before{width:70px;height:18px;margin-left:-35px;top:-10px}
+ .hl-src{margin-left:-20px;max-width:calc(100% + 20px);font-size:11.5px;padding:6px 9px}
+ .hl-head{font-size:21px;line-height:1.2;letter-spacing:-.012em}
+ .hl-q{font-size:13px}
+}
+
+/* flip cards with a guess (keep, drop or change): element 18 states on the front, the answer on the back */
+.fc-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fc{margin:0;perspective:1000px}
+.fc-inner{display:grid;height:100%}
+.fc-face{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--hair);background:var(--paper);min-width:0}
+.fc-habit{margin:0 0 auto;font:500 14.5px/1.4 var(--mono);overflow-wrap:break-word}
+.fc-btns{display:grid;gap:6px}
+.fc-btns .btn{width:100%;text-align:center;padding:8px 6px}
+.fc-back{border:1.5px solid var(--ink)}
+.fc-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;font:700 17px/1.3 var(--sans)}
+.fc-pick{font:500 12.5px/1 var(--mono);padding:5px 7px;border:1.5px solid var(--ink)}
+.fc-pick:empty{display:none}
+.fc-pick.right{background:var(--mint)}.fc-pick.wrong{background:var(--pink)}
+.fc-reason{margin:0;font-size:15px;line-height:1.45}
+.fc-turn{align-self:flex-end;margin-top:auto;padding:6px 12px;font-size:18px;text-align:center}
+.fc-cards.js .fc-inner{transition:transform .5s var(--ease);transform-style:preserve-3d}
+.fc-cards.js .fc-face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fc-cards.js .fc-back{transform:rotateY(180deg)}
+.fc-cards.js .fc.on .fc-inner{transform:rotateY(180deg)}
+.fc-end{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:16px}
+.fc-end[hidden]{display:none}
+.fc-end .fig-end{margin:0}
+@media(min-width:760px){.fc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.fc-face{padding:14px}}
+@media(max-width:400px){.fc-cards{gap:8px}.fc-face{padding:10px 9px}.fc-habit{font-size:14px}.fc-reason{font-size:14.5px}.fc-verdict{font-size:16px}}
+
+/* decode the delusion: a typed post, then request rows with two highlights and their labels */
+.dd-post{max-width:560px;margin:0 0 16px;padding:14px 16px 12px;border:1px solid var(--hair);border-radius:14px}
+.dd-who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;font:400 14.5px/1.3 var(--sans)}
+.dd-av{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px/1 var(--sans)}
+.dd-name b{font-weight:700}
+.dd-handle{color:var(--grey)}
+.dd-date{margin-left:auto;font:400 12.5px/1.3 var(--mono);color:var(--grey)}
+.dd-text-post{margin:0 0 8px;font:600 21px/1.3 var(--sans);letter-spacing:-.012em}
+.dd-link{margin:0;font:400 13.5px/1.4 var(--sans)}
+.dd-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dd-rows[hidden]{display:none}
+.dd-rows li{margin:0}
+.dd-row{display:block;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:500 15px/1.9 var(--mono);text-align:left;transition:background .15s}
+button.dd-row{cursor:pointer}
+button.dd-row:hover{background:var(--hover)}
+div.dd-row{border:1px solid var(--hair)}
+.dd-text{display:block}
+.dd-hl{--hlc:var(--yel);padding:.05em .12em;margin:0 -.04em;background:linear-gradient(var(--hlc),var(--hlc)) no-repeat 0 60%/0% 1.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s var(--ease)}
+.dd-c{--hlc:var(--mint)}
+.dd-row.on .dd-hl,.dd-hl.on{background-size:100% 1.05em}
+.dd-row.on .dd-hl::after{content:attr(data-label);display:inline-block;margin:0 2px 0 6px;padding:0 5px;border:1px solid var(--ink);background:var(--hlc);font:500 10.5px/1.55 var(--mono);letter-spacing:.05em;text-transform:uppercase;vertical-align:1px;white-space:nowrap}
+.dd-note{display:none;width:fit-content;max-width:100%;margin:4px 0 2px;padding:0 6px;border:1px solid var(--ink);background:var(--mint);font:500 12.5px/1.6 var(--mono)}
+.dd-row.on .dd-note{display:block}
+.dd-small{display:block;margin:2px 0 0;font:400 13px/1.4 var(--sans);color:var(--grey)}
+.dd-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font:500 12.5px/1.6 var(--mono)}
+.dd-switch{display:inline-flex}
+.dd-switch .btn+.btn{margin-left:-1.5px}
+
+/* altitude ladder: a stepper drawn as rungs between two rails */
+.ld{display:grid;gap:18px;align-items:start}
+.ld-rungs{list-style:none;display:flex;flex-direction:column-reverse;gap:12px;width:100%;max-width:300px;margin:0;padding:16px 0;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.ld-rung{margin:0;padding:9px 10px 8px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--paper);font:500 13px/1.3 var(--mono);text-align:center;color:var(--grey);transition:background .2s}
+.ld-rung.past{color:var(--ink)}
+.ld-rung.on{background:var(--ink);color:var(--paper)}
+.ld-panel[hidden]{display:none}
+.ld-panel .you{margin-left:0}
+@media(min-width:760px){.ld{grid-template-columns:220px minmax(0,1fr);column-gap:28px}}
+
+/* your setup: two rows of options drive three lists */
+.su-row{margin:0 0 14px}
+.su-label{margin:0 0 6px;font:400 12px/1.3 var(--mono);color:var(--grey)}
+.su-opts{display:grid;gap:8px}
+.su-opt{display:flex;flex-direction:column;gap:4px;width:100%}
+.su-o{font:500 14px/1.3 var(--mono)}
+.su-s{font:400 13px/1.35 var(--sans);color:var(--grey)}
+.su-opt[aria-pressed=true] .su-s{color:inherit}
+.su-set[hidden]{display:none}
+.su-panels{display:grid;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid var(--hair)}
+.su-panel{padding:10px 12px;border:1px solid var(--hair)}
+.su-panel h4{margin:0 0 6px;font:700 17px/1.25 var(--sans);letter-spacing:-.01em}
+.su-panel ul{margin:0;padding-left:1.1em}
+.su-panel li{margin:0 0 .35em;font-size:15px;line-height:1.45}
+.su-line{margin:12px 0 0;font:700 16px/1.35 var(--sans)}
+@media(min-width:600px){.su-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.su-panels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* same task, two briefs: the attached notes open from their chip; Claude's document as a card in its answer */
+details.doc-more{margin:2px 0 10px}
+details.doc-more>summary{flex-wrap:wrap;gap:6px 10px;text-decoration:none}
+details.doc-more>summary::before{order:1}
+.doc-more-l{order:2;text-decoration:underline;text-underline-offset:.18em}
+.doc-more pre.plain{margin:6px 0 4px;padding:12px 14px;background:var(--paper);border:1px solid var(--hair);border-radius:4px;font:400 13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.doc-card{margin:4px 0 12px;padding:12px 16px 4px;background:var(--paper);border:1px solid var(--hair);border-radius:6px}
+.doc-title{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--hair);font:700 17px/1.25 var(--sans);letter-spacing:-.01em}
+.doc-card details.more{margin:0 0 10px}
+.ai li.todo{list-style:none;position:relative}
+.ai li.todo::before{content:"";position:absolute;left:-1.3em;top:.32em;width:.75em;height:.75em;border:1.5px solid var(--grey);border-radius:2px}
+
 /* ---- dark mode: [data-theme=dark] on <html>, set by the head script (device setting or the reader's choice) ---- */
 :root{color-scheme:light;--mark-ink:#111111}
 :root[data-theme=dark]{color-scheme:dark;--ink:#ECECEA;--grey:#A6A6A2;--hair:#3B3B39;--hair2:#2B2B29;--ground:#202020;--paper:#161616;--hover:#2A2A28;--ink2:#D2D2CF;--mute:#73736F;--obj-hover:#4D4521;--pinkf:#B9798F;--scrim:rgba(0,0,0,.6);
@@ -465,6 +597,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
 [data-theme=dark] .menu-img{border-color:#2E2E2C;border-radius:4px}
 [data-theme=dark] img.logo{border-radius:3px}
 [data-theme=dark] img.logo.ink{filter:invert(1)}
+/* D1.2 figures: highlights and marks as tints with light text, as everywhere else */
+[data-theme=dark] .fc-pick.right,[data-theme=dark] .dd-c.dd-hl::after,[data-theme=dark] .dd-note,[data-theme=dark] .dd-row.on .dd-c,[data-theme=dark] .dd-legend .dd-c{color:var(--t-mint)}
+[data-theme=dark] .fc-pick.wrong{color:var(--t-pink)}
+[data-theme=dark] .dd-s.dd-hl::after,[data-theme=dark] .dd-row.on .dd-s,[data-theme=dark] .dd-legend .dd-s{color:var(--t-yel)}
+[data-theme=dark] .hl-card a{box-shadow:0 10px 18px -12px rgba(0,0,0,.9)}
+[data-theme=dark] .ld-rung.on{background:#66665F;color:#FFFFFF}
+[data-theme=dark] .ld-next:disabled{background:var(--paper);color:var(--mute);border-color:var(--hair);box-shadow:none}
 /* fixed-colour drawing in the assistant-parts figure */
 [data-theme=dark] .part.core svg g{fill:var(--paper);stroke:var(--ink)}
 [data-theme=dark] .part.core svg [fill="#FFC9DB"]{fill:var(--pinkf)}
@@ -916,79 +1055,129 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
      ],
      "card": {
       "learn": [
-       "How much text a model can hold at once, and where its knowledge ends",
-       "How to check an answer against a source, so you catch invented facts",
-       "How to choose a model, an assistant and a plan that fit your task"
+       "How a model writes an answer, and why long chats and confident errors happen",
+       "How to catch a wrong answer by checking it against a source",
+       "Which model, assistant and plan fit your task, including images, voice and local models"
       ],
       "terms": [
-       "token",
-       "context window",
+       "LLM",
+       "tokenisation",
+       "context rot",
        "hallucination",
-       "knowledge cutoff",
        "grounding",
-       "agent mode"
+       "agent mode",
+       "effort",
+       "multimodal",
+       "open-weight model"
       ],
       "make": "Your own choice of assistant, model and plan, and four prompts you can reuse in any chat."
      }
     },
     {
      "id": "D1.2",
-     "title": "Task specification and delegation",
-     "question": "How do I tell AI exactly what I want, so I don't have to redo the work?",
+     "title": "Guiding AI",
+     "question": "How do I get AI to deliver work I can actually use?",
      "topics": [
       {
-       "text": "Write acceptance criteria (\"done\" lines) that two people would check the same way",
+       "text": "Drop the old prompting advice that no longer helps, and keep what still works",
        "depth": null
       },
       {
-       "text": "Set the level of guidance: what to specify and what to leave to the AI",
+       "text": "Ask for more than feels reasonable, learn the expert words, and stay within what you can check",
        "depth": null
       },
       {
-       "text": "Have the AI ask its questions before it starts",
+       "text": "Give the background only you have, and keep it in standing instructions",
        "depth": null
       },
       {
-       "text": "Drop prompting practices that no longer help",
+       "text": "Set the few rules that must hold, and keep the final action yourself",
+       "depth": null
+      },
+      {
+       "text": "Write \"done\" lines and give examples, then check the work in a new chat",
+       "depth": null
+      },
+      {
+       "text": "Have the AI ask its questions, interview you and disagree before it starts",
+       "depth": null
+      },
+      {
+       "text": "Match the level of guidance to your model and the stakes",
+       "depth": null
+      },
+      {
+       "text": "Turn each correction into a standing instruction",
        "depth": null
       }
      ],
      "questions": [
-      "How do I tell AI exactly what I want, so I don't have to redo the work?",
       "How much detail should I give, and when should I let it decide?",
       "How do I get the AI to ask me questions before it starts?",
-      "Which prompting habits I learned are now outdated?"
+      "Which prompting habits are now outdated?",
+      "Why does AI output sound generic, like AI?",
+      "How do I get it to work the way I would?",
+      "Isn't it faster to just do it myself?"
      ],
-     "can": "write a brief that says what \"done\" means and how much the AI decides.",
-     "make": "a brief for your task with checkable \"done\" lines.",
-     "builds": "tutorial 1 (model, context window).",
-     "returns": "District 2, tutorial 3 (the brief as a skill); District 4, tutorial 2 (a specification for a whole product).",
-     "href": null,
+     "can": "set AI up like a capable new hire (background, rules, what done looks like, its questions first, room to work) and match how much you spell out to your model and the stakes.",
+     "make": "a brief for a real piece of your work, with \"done\" lines and the questions the AI asked you first, and a set of standing instructions that a new chat reads.",
+     "builds": "tutorial 1 (model, reasoning effort, context window, memory).",
+     "returns": "tutorial 4 (checking), tutorial 7 (standing context), District 2, tutorial 3 (the brief as a skill); District 4, tutorial 2 (a specification for a whole product).",
+     "href": "d1-2-guiding-ai/",
      "outline": [
       {
-       "part": null,
-       "items": [
-        "Write acceptance criteria (\"done\" lines) that two people would check the same way",
-        "Set the level of guidance: what to specify and what to leave to the AI",
-        "Have the AI ask its questions before it starts",
-        "Drop prompting practices that no longer help"
-       ]
+       "part": "Why the old prompting advice stops working",
+       "items": []
+      },
+      {
+       "part": "Ask for more than feels reasonable",
+       "items": []
+      },
+      {
+       "part": "Give the AI the background only you have",
+       "items": []
+      },
+      {
+       "part": "Set the few rules that must hold",
+       "items": []
+      },
+      {
+       "part": "Show what \"done\" looks like, then check against it",
+       "items": []
+      },
+      {
+       "part": "Let the AI question you before it starts",
+       "items": []
+      },
+      {
+       "part": "How much to spell out, and how much to leave to the AI",
+       "items": []
+      },
+      {
+       "part": "Turn each correction into a standing instruction",
+       "items": []
+      },
+      {
+       "part": "Mistakes people make when they guide AI",
+       "items": []
       }
      ],
      "card": {
       "learn": [
-       "How to write “done” lines that two people would check the same way",
-       "How much to spell out in a brief, and what to leave to the AI",
-       "How to get the AI to ask its questions before it starts"
+       "Which old prompting advice to drop, and how to ask for more ambitious work",
+       "How to give background, rules and “done” lines, then check the work",
+       "How much to spell out for your model, and how to invite its questions"
       ],
       "terms": [
-       "brief",
+       "task brief",
+       "standing instructions",
        "acceptance criteria",
+       "sycophancy",
+       "goal setting",
        "level of guidance",
-       "requirements elicitation",
-       "delegation"
+       "requirements elicitation"
       ],
-      "make": "A brief for your own task that an AI can work from without guessing"
+      "make": "A brief for a real piece of your work, and standing instructions that every new chat reads"
      }
     },
     {
@@ -1102,7 +1291,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
       "terms": [
        "verification",
        "behavioural testing",
-       "sycophancy",
+       "independent check",
        "spot check"
       ],
       "make": "A check record for your agent’s run: each “done” line, how you checked it and the result"

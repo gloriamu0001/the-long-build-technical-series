@@ -54,7 +54,7 @@ a:hover{text-decoration-thickness:2px}
 .map{grid-area:map;margin:0;min-width:0;max-width:600px;width:100%;justify-self:center;container:map/inline-size}
 .mv{position:relative;container-type:inline-size}
 .mv-wide{display:none}
-.mv-narrow{max-width:520px;margin:0 auto}
+.mv-narrow{max-width:520px;margin:0 clamp(-14px,(100vw - 390px)/2,0px)}   /* under 390 px the drawing takes up to 14 px of each page margin, so the 10 px labels keep their room */
 @container map (min-width:440px){.mv-wide{display:block}.mv-narrow{display:none}}
 .bands{display:grid;align-items:end;grid-template-columns:48.7% 1fr;row-gap:6px;max-width:520px;margin:0 auto 6px}
 .bands p{margin:0}
@@ -116,6 +116,7 @@ main li{margin:0 0 .45em}
 .you p{margin:0 0 .5em;font-size:16px;line-height:1.5}
 .you p:last-child{margin:0}
 .you ol{margin:.3em 0 0;padding-left:1.4em;font-size:16px}
+.you ul{margin:.3em 0 .6em;padding-left:1.3em;font-size:16px;line-height:1.5}   /* list text in a message is the size of its paragraphs */
 .doc-chip{display:inline-flex;align-items:center;gap:6px;font:500 13.5px/1.3 var(--mono);border:1px solid var(--ink);background:var(--paper);padding:5px 9px;margin:2px 0;text-decoration:none}
 .doc-chip::before{content:"";width:10px;height:13px;border:1.5px solid var(--ink);border-radius:1px;flex:none}
 
@@ -131,10 +132,15 @@ main li{margin:0 0 .45em}
 .ai .status{font:400 12.5px/1.4 var(--mono);color:var(--grey)}
 .ai figcaption{margin:2px 0 6px}
 
-/* 11 · why it works */
+/* 11 · why it works: collapsed by default; the label opens it */
 .why{font:inherit;font-style:normal;color:inherit;margin:0 0 16px}
-.why .box-label{display:inline;margin-right:.4em}
-.why .box-label::after{content:":"}
+.why>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:2px 0}
+.why>summary::-webkit-details-marker{display:none}
+.why>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg);transition:transform .15s}
+.why[open]>summary::before{transform:rotate(45deg)}
+.why>summary:hover .box-label{text-decoration:underline;text-underline-offset:.18em}
+.why .box-label{display:inline;margin:0}
+.why>p{margin:4px 0 0}
 
 /* 12 · caption */
 figcaption,.caption{font:400 13.5px/1.45 var(--sans);color:var(--grey);margin-top:8px}
@@ -452,6 +458,132 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
  .rtable:not(.ttable):not(.wtable) thead th:first-child,.rtable:not(.ttable):not(.wtable) tbody th{min-width:11em;white-space:nowrap}
 }
 
+/* ---- figures added for D1.2 (guiding AI) ---- */
+/* a name in code font inside text, such as a skill's name */
+main :not(pre)>code{font:400 .88em/1 var(--mono);letter-spacing:-.01em}
+/* credit line directly under an artefact (element 12) */
+.artefact+.art-credit{margin:-18px 0 14px}
+
+/* headline collage (element 13, typed): clippings on a desk, each card a link to its story */
+.hl{position:relative;background:var(--ground);border:1px solid var(--hair);padding:26px 14px 24px;overflow:hidden}
+.hl::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--hair) 1px,transparent 1.3px) 0 0/14px 14px;pointer-events:none}
+.hl-cards{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+.hl-card{margin:0;transform:rotate(calc(var(--r) * .6));transition:transform .25s var(--ease)}
+.hl-card a{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:0 10px 10px;background:var(--paper);border:1px solid var(--hair);color:var(--ink);text-decoration:none;box-shadow:0 10px 18px -14px rgba(0,0,0,.55)}
+.hl-card a::before{content:"";position:absolute;top:-8px;left:50%;width:54px;height:15px;margin-left:-27px;background:var(--yel);opacity:.9;transform:rotate(calc(var(--r) * -2))}
+.hl-src{align-self:flex-start;max-width:calc(100% + 10px);margin:0 0 2px -10px;padding:5px 7px;background:var(--ink);color:var(--paper);font:400 10.5px/1.35 var(--mono);letter-spacing:.03em}
+.hl-src b{font-weight:500}
+.hl-head{font:700 14.5px/1.22 var(--serif);letter-spacing:-.005em;overflow-wrap:break-word}
+.hl-q{margin-top:auto;padding-top:7px;border-top:1px solid var(--hair);font:400 12px/1.4 var(--sans);color:var(--grey)}
+.hl-card:hover,.hl-card:focus-within{transform:rotate(0) translateY(-2px);z-index:2}
+.hl-card a:hover .hl-head,.hl-card a:focus-visible .hl-head{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+@media(min-width:760px){
+ .hl{padding:42px 46px 46px}
+ .hl-cards{gap:16px 0}
+ .hl-card{transform:rotate(var(--r))}
+ .hl-card:nth-child(2){margin:24px 0 0 -10px}
+ .hl-card:nth-child(3){margin:0 8px 0 22px}
+ .hl-card:nth-child(4){margin:14px 0 0 -12px}
+ .hl-card a{gap:10px;padding:0 20px 16px}
+ .hl-card a::before{width:70px;height:18px;margin-left:-35px;top:-10px}
+ .hl-src{margin-left:-20px;max-width:calc(100% + 20px);font-size:11.5px;padding:6px 9px}
+ .hl-head{font-size:21px;line-height:1.2;letter-spacing:-.012em}
+ .hl-q{font-size:13px}
+}
+
+/* flip cards with a guess (keep, drop or change): element 18 states on the front, the answer on the back */
+.fc-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fc{margin:0;perspective:1000px}
+.fc-inner{display:grid;height:100%}
+.fc-face{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--hair);background:var(--paper);min-width:0}
+.fc-habit{margin:0 0 auto;font:500 14.5px/1.4 var(--mono);overflow-wrap:break-word}
+.fc-btns{display:grid;gap:6px}
+.fc-btns .btn{width:100%;text-align:center;padding:8px 6px}
+.fc-back{border:1.5px solid var(--ink)}
+.fc-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;font:700 17px/1.3 var(--sans)}
+.fc-pick{font:500 12.5px/1 var(--mono);padding:5px 7px;border:1.5px solid var(--ink)}
+.fc-pick:empty{display:none}
+.fc-pick.right{background:var(--mint)}.fc-pick.wrong{background:var(--pink)}
+.fc-reason{margin:0;font-size:15px;line-height:1.45}
+.fc-turn{align-self:flex-end;margin-top:auto;padding:6px 12px;font-size:18px;text-align:center}
+.fc-cards.js .fc-inner{transition:transform .5s var(--ease);transform-style:preserve-3d}
+.fc-cards.js .fc-face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fc-cards.js .fc-back{transform:rotateY(180deg)}
+.fc-cards.js .fc.on .fc-inner{transform:rotateY(180deg)}
+.fc-end{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:16px}
+.fc-end[hidden]{display:none}
+.fc-end .fig-end{margin:0}
+@media(min-width:760px){.fc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.fc-face{padding:14px}}
+@media(max-width:400px){.fc-cards{gap:8px}.fc-face{padding:10px 9px}.fc-habit{font-size:14px}.fc-reason{font-size:14.5px}.fc-verdict{font-size:16px}}
+
+/* decode the delusion: a typed post, then request rows with two highlights and their labels */
+.dd-post{max-width:560px;margin:0 0 16px;padding:14px 16px 12px;border:1px solid var(--hair);border-radius:14px}
+.dd-who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;font:400 14.5px/1.3 var(--sans)}
+.dd-av{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px/1 var(--sans)}
+.dd-name b{font-weight:700}
+.dd-handle{color:var(--grey)}
+.dd-date{margin-left:auto;font:400 12.5px/1.3 var(--mono);color:var(--grey)}
+.dd-text-post{margin:0 0 8px;font:600 21px/1.3 var(--sans);letter-spacing:-.012em}
+.dd-link{margin:0;font:400 13.5px/1.4 var(--sans)}
+.dd-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dd-rows[hidden]{display:none}
+.dd-rows li{margin:0}
+.dd-row{display:block;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:500 15px/1.9 var(--mono);text-align:left;transition:background .15s}
+button.dd-row{cursor:pointer}
+button.dd-row:hover{background:var(--hover)}
+div.dd-row{border:1px solid var(--hair)}
+.dd-text{display:block}
+.dd-hl{--hlc:var(--yel);padding:.05em .12em;margin:0 -.04em;background:linear-gradient(var(--hlc),var(--hlc)) no-repeat 0 60%/0% 1.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s var(--ease)}
+.dd-c{--hlc:var(--mint)}
+.dd-row.on .dd-hl,.dd-hl.on{background-size:100% 1.05em}
+.dd-row.on .dd-hl::after{content:attr(data-label);display:inline-block;margin:0 2px 0 6px;padding:0 5px;border:1px solid var(--ink);background:var(--hlc);font:500 10.5px/1.55 var(--mono);letter-spacing:.05em;text-transform:uppercase;vertical-align:1px;white-space:nowrap}
+.dd-note{display:none;width:fit-content;max-width:100%;margin:4px 0 2px;padding:0 6px;border:1px solid var(--ink);background:var(--mint);font:500 12.5px/1.6 var(--mono)}
+.dd-row.on .dd-note{display:block}
+.dd-small{display:block;margin:2px 0 0;font:400 13px/1.4 var(--sans);color:var(--grey)}
+.dd-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font:500 12.5px/1.6 var(--mono)}
+.dd-switch{display:inline-flex}
+.dd-switch .btn+.btn{margin-left:-1.5px}
+
+/* altitude ladder: a stepper drawn as rungs between two rails */
+.ld{display:grid;gap:18px;align-items:start}
+.ld-rungs{list-style:none;display:flex;flex-direction:column-reverse;gap:12px;width:100%;max-width:300px;margin:0;padding:16px 0;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.ld-rung{margin:0;padding:9px 10px 8px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--paper);font:500 13px/1.3 var(--mono);text-align:center;color:var(--grey);transition:background .2s}
+.ld-rung.past{color:var(--ink)}
+.ld-rung.on{background:var(--ink);color:var(--paper)}
+.ld-panel[hidden]{display:none}
+.ld-panel .you{margin-left:0}
+@media(min-width:760px){.ld{grid-template-columns:220px minmax(0,1fr);column-gap:28px}}
+
+/* your setup: two rows of options drive three lists */
+.su-row{margin:0 0 14px}
+.su-label{margin:0 0 6px;font:400 12px/1.3 var(--mono);color:var(--grey)}
+.su-opts{display:grid;gap:8px}
+.su-opt{display:flex;flex-direction:column;gap:4px;width:100%}
+.su-o{font:500 14px/1.3 var(--mono)}
+.su-s{font:400 13px/1.35 var(--sans);color:var(--grey)}
+.su-opt[aria-pressed=true] .su-s{color:inherit}
+.su-set[hidden]{display:none}
+.su-panels{display:grid;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid var(--hair)}
+.su-panel{padding:10px 12px;border:1px solid var(--hair)}
+.su-panel h4{margin:0 0 6px;font:700 17px/1.25 var(--sans);letter-spacing:-.01em}
+.su-panel ul{margin:0;padding-left:1.1em}
+.su-panel li{margin:0 0 .35em;font-size:15px;line-height:1.45}
+.su-line{margin:12px 0 0;font:700 16px/1.35 var(--sans)}
+@media(min-width:600px){.su-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.su-panels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* same task, two briefs: the attached notes open from their chip; Claude's document as a card in its answer */
+details.doc-more{margin:2px 0 10px}
+details.doc-more>summary{flex-wrap:wrap;gap:6px 10px;text-decoration:none}
+details.doc-more>summary::before{order:1}
+.doc-more-l{order:2;text-decoration:underline;text-underline-offset:.18em}
+.doc-more pre.plain{margin:6px 0 4px;padding:12px 14px;background:var(--paper);border:1px solid var(--hair);border-radius:4px;font:400 13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.doc-card{margin:4px 0 12px;padding:12px 16px 4px;background:var(--paper);border:1px solid var(--hair);border-radius:6px}
+.doc-title{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--hair);font:700 17px/1.25 var(--sans);letter-spacing:-.01em}
+.doc-card details.more{margin:0 0 10px}
+.ai li.todo{list-style:none;position:relative}
+.ai li.todo::before{content:"";position:absolute;left:-1.3em;top:.32em;width:.75em;height:.75em;border:1.5px solid var(--grey);border-radius:2px}
+
 /* ---- dark mode: [data-theme=dark] on <html>, set by the head script (device setting or the reader's choice) ---- */
 :root{color-scheme:light;--mark-ink:#111111}
 :root[data-theme=dark]{color-scheme:dark;--ink:#ECECEA;--grey:#A6A6A2;--hair:#3B3B39;--hair2:#2B2B29;--ground:#202020;--paper:#161616;--hover:#2A2A28;--ink2:#D2D2CF;--mute:#73736F;--obj-hover:#4D4521;--pinkf:#B9798F;--scrim:rgba(0,0,0,.6);
@@ -481,6 +613,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
 [data-theme=dark] .menu-img{border-color:#2E2E2C;border-radius:4px}
 [data-theme=dark] img.logo{border-radius:3px}
 [data-theme=dark] img.logo.ink{filter:invert(1)}
+/* D1.2 figures: highlights and marks as tints with light text, as everywhere else */
+[data-theme=dark] .fc-pick.right,[data-theme=dark] .dd-c.dd-hl::after,[data-theme=dark] .dd-note,[data-theme=dark] .dd-row.on .dd-c,[data-theme=dark] .dd-legend .dd-c{color:var(--t-mint)}
+[data-theme=dark] .fc-pick.wrong{color:var(--t-pink)}
+[data-theme=dark] .dd-s.dd-hl::after,[data-theme=dark] .dd-row.on .dd-s,[data-theme=dark] .dd-legend .dd-s{color:var(--t-yel)}
+[data-theme=dark] .hl-card a{box-shadow:0 10px 18px -12px rgba(0,0,0,.9)}
+[data-theme=dark] .ld-rung.on{background:#66665F;color:#FFFFFF}
+[data-theme=dark] .ld-next:disabled{background:var(--paper);color:var(--mute);border-color:var(--hair);box-shadow:none}
 /* fixed-colour drawing in the assistant-parts figure */
 [data-theme=dark] .part.core svg g{fill:var(--paper);stroke:var(--ink)}
 [data-theme=dark] .part.core svg [fill="#FFC9DB"]{fill:var(--pinkf)}
@@ -718,7 +857,7 @@ Leave out discarded ideas and old drafts.</code></pre></div>
 </div>
 <div class="tabpanel" role="tabpanel" id="gt-panel-2" aria-labelledby="gt-tab-2">
 <div class="you"><span class="box-label">YOU</span><p>I am writing a weekly competitor report. Use only the press release between the &lt;document&gt; tags. Do not use your general knowledge.</p><p>&lt;document&gt;</p><p><a class="doc-chip" href="https://www.morningstar.com/news/business-wire/20261104002061/hubspot-reports-q3-2026-results" target="_blank" rel="noopener">HubSpot's Q3 2026 press release, 5,206 words</a></p><p>&lt;/document&gt;</p><p>Answer each question in one sentence. After each answer, give the exact quote from the document that supports it. If the document does not contain the answer, write "Not in the document" and do not guess.</p><ol><li>What was total revenue in the quarter, and how fast did it grow?</li><li>How many customers does HubSpot have, and how fast did that number grow?</li><li>What revenue does HubSpot expect next quarter?</li><li>How many employees does the October 2026 restructuring affect?</li><li>Which new products did HubSpot launch in the quarter?</li></ol></div>
-<p class="why"><span class="box-label">Why it works</span>The two &lt;document&gt; tags, typed as shown, mark where the source starts and ends. "The exact quote" gives you something to check. "Not in the document" gives the model a way out that is not a guess.</p>
+<details class="why"><summary><span class="box-label">Why it works</span></summary><p>The two &lt;document&gt; tags, typed as shown, mark where the source starts and ends. "The exact quote" gives you something to check. "Not in the document" gives the model a way out that is not a guess.</p></details>
 <div class="ai"><span class="box-label">CLAUDE OPUS 5.5</span><p>1. Total revenue was $947.6 million in Q3 2026, up 17% year over year on both an as-reported and constant-currency basis.</p><blockquote>"Total revenue was $947.6 million, up 17% on an as-reported basis and in constant currency."</blockquote><p>2. HubSpot had 311,704 customers as of September 30, 2026, up 12% year over year.</p><blockquote>"Grew Customers to 311,704 as of September 30, 2026, up 12%."</blockquote><p>3. HubSpot expects Q4 2026 total revenue of $945.0 million to $947.0 million, up 12% year over year on both an as-reported and constant-currency basis.</p><blockquote>"Total revenue is expected to be in the range of $945.0 million to $947.0 million, up 12% year over year on an as-reported basis and in constant currency."</blockquote><p>4. Not in the document. It mentions a "reduction in force" and expected charges of $65–75 million for the 2026 Restructuring Plan, but it gives no number of affected employees.</p><p>5. Not in the document. It describes HubSpot's AI-driven transformation in general terms but names no specific products launched in the quarter.</p></div>
 <p class="caption">Each quote is in the release word for word; questions 4 and 5 have no answer there. Source: <a href="https://www.morningstar.com/news/business-wire/20261104002061/hubspot-reports-q3-2026-results" target="_blank" rel="noopener">HubSpot's release</a>.</p>
 </div>
@@ -923,7 +1062,7 @@ Do not add new claims.</code></pre></div>
 <div class="quest-head"><span class="q-mark" aria-hidden="true">1.1</span><div><h2 class="quest-title" id="quest-title">Quest complete</h2><p class="quest-line">You reached the end of this stop. Stamp it to mark it done on the map.</p></div></div>
 <p class="quest-actions"><button class="btn quest-stamp" type="button" hidden><span class="qs-off">Stamp this stop as done</span><span class="qs-on">Stamped as done</span></button><a class="quest-map" href="../">Back to the map</a></p>
 <p class="quest-note" role="status" hidden>Saved in this browser. Press the button again to remove the stamp.</p>
-<p class="quest-next"><a href="../">Next stop: Task specification and delegation — coming soon</a></p>
+<p class="quest-next"><a href="../d1-2-guiding-ai/">Next stop: Guiding AI <span aria-hidden="true">→</span></a></p>
 </section>
 <div style="height:80px"></div>
 </div>
@@ -1102,9 +1241,8 @@ $$('.artefact').forEach(function(box){
   update();
 })();
 
-/* ---------- grounding: two tabs ---------- */
-(function(){
-  var f=$('#grounding-test'); if(!f)return;
+/* ---------- two tabs: grounding (D1.1), two briefs (D1.2) ---------- */
+$$('#grounding-test, #two-briefs').forEach(function(f){
   var tabs=$$('[role=tab]',f), panels=$$('[role=tabpanel]',f);
   function sel(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});if(focus)tabs[i].focus();}
   tabs.forEach(function(t,i){
@@ -1112,7 +1250,7 @@ $$('.artefact').forEach(function(box){
     t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight')j=(i+1)%tabs.length;if(k==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(k==='Home')j=0;if(k==='End')j=tabs.length-1;if(j!==null){e.preventDefault();sel(j,true);}});
   });
   sel(0,false);
-})();
+});
 
 /* ---------- chat and agent loops ---------- */
 (function(){
@@ -1193,6 +1331,93 @@ $$('.artefact').forEach(function(box){
   }
   picks.forEach(function(p){p.addEventListener('click',function(){show(p.dataset.t);});});
   show(picks[0].dataset.t);
+})();
+
+/* ---------- keep, drop or change: flip cards with a guess ---------- */
+(function(){
+  var f=$('#keep-drop-change'); if(!f)return;
+  var list=$('.fc-cards',f), cards=$$('.fc',f), end=$('.fc-end',f), score=$('.fc-score',f), again=$('.fc-again',f), tpl=score.dataset.template;
+  list.classList.add('js');
+  function face(c,back){   // the face turned away is hidden from keyboard and screen readers
+    c.classList.toggle('on',back);
+    [$('.fc-front',c),$('.fc-back',c)].forEach(function(x,i){var hide=(i===0)===back;x.setAttribute('aria-hidden',hide?'true':'false');if(hide)x.setAttribute('inert','');else x.removeAttribute('inert');});
+  }
+  function check(){
+    var done=cards.filter(function(c){return c.hasAttribute('data-got');});
+    if(done.length<cards.length)return;
+    score.textContent=tpl.replace('[n]',done.filter(function(c){return c.getAttribute('data-got')==='1';}).length);
+    end.hidden=false;
+  }
+  function reset(){
+    cards.forEach(function(c){
+      c.removeAttribute('data-got');
+      $$('.fc-btns .btn',c).forEach(function(b){b.classList.remove('right','wrong');b.disabled=false;});
+      var p=$('.fc-pick',c); p.textContent=''; p.className='fc-pick';
+      face(c,false);
+    });
+    score.textContent=''; end.hidden=true;
+  }
+  cards.forEach(function(c){
+    var btns=$$('.fc-btns .btn',c);
+    btns.forEach(function(b){b.addEventListener('click',function(){
+      if(!c.hasAttribute('data-got')){   // the first guess counts; the right answer shows mint, a wrong guess pink
+        var ok=b.hasAttribute('data-correct'); c.setAttribute('data-got',ok?'1':'0');
+        btns.forEach(function(x){if(x.hasAttribute('data-correct'))x.classList.add('right');else if(x!==b)x.disabled=true;});
+        if(!ok)b.classList.add('wrong');
+        var p=$('.fc-pick',c); p.textContent=b.dataset.g; p.classList.add(ok?'right':'wrong');
+        check();
+      }
+      face(c,true); $('.fc-turn',c).focus({preventScroll:true});
+    });});
+    $('.fc-turn',c).addEventListener('click',function(){face(c,false);var t=$('.fc-btns .btn.wrong',c)||$('.fc-btns .btn.right',c);if(t)t.focus({preventScroll:true});});
+  });
+  again.addEventListener('click',function(){reset();$('.fc-btns .btn',cards[0]).focus({preventScroll:true});});
+  reset();
+})();
+
+/* ---------- decode the delusion: rows decode into a stretch goal and a built-in check ---------- */
+(function(){
+  var f=$('#decode-the-delusion'); if(!f)return;
+  var rows=$$('button.dd-row',f), all=$('.dd-all',f), sets=$$('.dd-rows',f), sw=$$('.dd-switch .btn',f), timers=[];
+  function set(r,on){r.classList.toggle('on',on);r.setAttribute('aria-pressed',on?'true':'false');}
+  rows.forEach(function(r){r.addEventListener('click',function(){set(r,!r.classList.contains('on'));});});
+  all.addEventListener('click',function(){
+    timers.forEach(clearTimeout); timers=[];
+    rows.forEach(function(r,i){if(reduce)set(r,true);else timers.push(setTimeout(function(){set(r,true);},i*260));});
+  });
+  sw.forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.set;
+    sw.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    sets.forEach(function(s){s.hidden=s.dataset.set!==k;});
+    all.disabled=k!=='her';   // the rows for your job come decoded
+  });});
+})();
+
+/* ---------- the altitude ladder: Back and Next stop at the ends ---------- */
+(function(){
+  var f=$('#altitude-ladder'); if(!f)return;
+  var rungs=$$('.ld-rung',f), panels=$$('.ld-panel',f), back=$('.ld-back',f), next=$('.ld-next',f), i=0;
+  function show(k){
+    i=k;
+    rungs.forEach(function(r,j){r.classList.toggle('on',j===i);r.classList.toggle('past',j<i);if(j===i)r.setAttribute('aria-current','step');else r.removeAttribute('aria-current');});
+    panels.forEach(function(p,j){p.hidden=j!==i;});
+    back.disabled=i===0; next.disabled=i===rungs.length-1;
+  }
+  back.addEventListener('click',function(){if(i>0){show(i-1);if(back.disabled)next.focus();}});
+  next.addEventListener('click',function(){if(i<rungs.length-1){show(i+1);if(next.disabled)back.focus();}});
+  show(0);
+})();
+
+/* ---------- your setup: two option rows set three lists ---------- */
+(function(){
+  var f=$('#your-setup'); if(!f)return;
+  var opts=$$('.su-opt',f), sets=$$('.su-set',f), st={m:'A',s:'1'};
+  function show(){
+    opts.forEach(function(o){o.setAttribute('aria-pressed',st[o.dataset.k]===o.dataset.v?'true':'false');});
+    sets.forEach(function(s){s.hidden=s.dataset.c!==st.m+st.s;});
+  }
+  opts.forEach(function(o){o.addEventListener('click',function(){st[o.dataset.k]=o.dataset.v;show();});});
+  show();
 })();
 
 /* ---------- side contents: scroll-spy, progress, slide-in panel ---------- */

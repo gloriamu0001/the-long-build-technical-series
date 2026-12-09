@@ -67,8 +67,9 @@ Also on Substack: [How AI models work](https://gloriamu.substack.com/p/how-ai-mo
 | Tutorial | Published |
 | --- | --- |
 | [1.1 LLM fundamentals and tool selection](https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/) | 8 December 2026 |
+| [1.2 Guiding AI](https://gloriamu0001.github.io/the-long-build-technical-series/d1-2-guiding-ai/) | 10 December 2026 |
 
-Next: 1.2 Task specification and delegation. To get each new tutorial by email, [subscribe on Substack](https://gloriamu.substack.com/subscribe).
+Next: 1.3 Desktop agents for knowledge work. To get each new tutorial by email, [subscribe on Substack](https://gloriamu.substack.com/subscribe).
 
 ## How to follow it
 
