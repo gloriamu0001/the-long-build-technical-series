@@ -10,7 +10,7 @@ A free course of 36 planned tutorials on one illustrated course map, published o
 
 [Open the course map](https://gloriamu0001.github.io/the-long-build-technical-series/) · [Start with tutorial 1.1](https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/) · [Get each new tutorial by email](https://gloriamu.substack.com/subscribe)
 
-<img src="docs/social-preview.png" alt="The Long Build · Technical Series: from simple AI tasks to an app with paying users. A free course for professionals with no coding background. Beside the text, an illustrated town with four buildings, a dashed fifth building that is planned, and a numbered route through them." width="100%">
+<img src="docs/readme-images/social-preview.png" alt="The Long Build · Technical Series: from simple AI tasks to an app with paying users. A free course for professionals with no coding background. Beside the text, an illustrated town with four buildings, a dashed fifth building that is planned, and a numbered route through them." width="100%">
 
 </div>
 
@@ -29,7 +29,7 @@ Most guides to building with AI are out of date. Today's models are very capable
 
 **A course map.** The home page is an illustrated town. Each district is a building, and each tutorial is a numbered stop on the road through it. A yellow stop is published, a white stop is coming soon, and a dashed stop is planned. When you finish a tutorial, you can stamp it "Done" on your map.
 
-<img src="docs/course-map.png" alt="The course map: an illustrated town with the Apprentice Workshop, the Night-Shift Factory, the Corner Shop, the Busy Market and a planned Lab on the Hill, joined by a road of numbered stops from 1.1 to 5.5. A pink 'You are here' sign marks stop 1.1." width="100%">
+<img src="docs/readme-images/course-map.png" alt="The course map: an illustrated town with the Apprentice Workshop, the Night-Shift Factory, the Corner Shop, the Busy Market and a planned Lab on the Hill, joined by a road of numbered stops from 1.1 to 5.5. A pink 'You are here' sign marks stop 1.1." width="100%">
 
 **Interactive tutorials.** Each tutorial answers the questions a newcomer asks, in plain words and drawings. It gives you prompts to copy, the common mistakes and the fix for each, and vetted further resources.
 
@@ -49,7 +49,7 @@ Districts 1 to 4 will be written. District 5 is planned.
 
 [**How an AI model works, and how to choose your model, assistant and plan**](https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/)
 
-<a href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/"><img src="docs/tutorial-1-1.png" alt="The top of tutorial 1.1: the title, a contents list, and a drawing of an office that stands for an AI model, labeled with the questions the tutorial answers." width="100%"></a>
+<a href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/"><img src="docs/readme-images/tutorial-1-1.png" alt="The top of tutorial 1.1: the title, a contents list, and a drawing of an office that stands for an AI model, labeled with the questions the tutorial answers." width="100%"></a>
 
 Picture the AI behind Claude, ChatGPT or Gemini as a new colleague. It has read a vast library, and it works only from what is on its desk. The tutorial explains how that colleague reads, writes and goes wrong. Then it walks you through six choices, from which model to use to whether to pay.
 
@@ -97,3 +97,9 @@ Text and drawings: [CC BY-NC-SA 4.0](LICENSE). You may share and adapt the cours
 ## Feedback
 
 Found something wrong or out of date? [Report it](https://github.com/gloriamu0001/the-long-build-technical-series/issues/new?template=wrong-or-outdated.yml). Have a question you want a tutorial to answer? [Suggest it](https://github.com/gloriamu0001/the-long-build-technical-series/issues/new?template=suggest-a-question.yml). For anything else, start a [discussion](https://github.com/gloriamu0001/the-long-build-technical-series/discussions). See [CONTRIBUTING](CONTRIBUTING.md).
+
+## What's in this repo
+
+- `docs/`: the course website that GitHub Pages serves. One folder per tutorial (`d1-1-…` is District 1, tutorial 1), the course map as `index.html`, and `readme-images/` for this page.
+- `docs/s1-1-…`: a forwarding page, so older links to tutorial 1.1 still work.
+- `.github/`: the issue forms.
