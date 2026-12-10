@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you run a model on your own computer? · Checkpoint 10 of 11 · LLM fundamentals and tool selection</title>
+<meta name="description" content="Why AI assistants forget, make things up and run out of usage, and how to choose a model, an assistant and a plan: Claude, ChatGPT or Gemini, free or $20.">
+<link rel="canonical" href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/10-can-you-run-a-model-on-your-own-computer/">
+<meta property="og:url" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/10-can-you-run-a-model-on-your-own-computer/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can you run a model on your own computer? · Checkpoint 10 of 11 · LLM fundamentals and tool selection">
+<meta property="og:description" content="Why AI assistants forget, make things up and run out of usage. Then six choices: the model, chat or agent, Claude, ChatGPT or Gemini, the plan and more.">
+<meta property="og:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/visual/cover-og-c.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Can you run a model on your own computer? · Checkpoint 10 of 11 · LLM fundamentals and tool selection">
+<meta name="twitter:description" content="Why AI assistants forget, make things up and run out of usage. Then six choices: the model, chat or agent, Claude, ChatGPT or Gemini, the plan and more.">
+<meta name="twitter:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/visual/cover-og-c.png">
+<script>(function(){var s=null;try{s=localStorage.getItem('tlb-theme');}catch(e){}var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</script>
+<link rel="stylesheet" href="../../fonts.css">
+<style>
+
+/* ===== Base: design direction C ("Marked up"); element system: design/element-styles.md ===== */
+:root{--ink:#111111;--paper:#ffffff;--hover:#ECECEA;--you:#FFF0F5;--ink2:#333333;--mute:#8A8A8A;--hair2:#E4E4E4;--obj-hover:#FFF6B8;--pinkf:#FFC9DB;--scrim:rgba(17,17,17,.28);--grey:#5A5A5A;--hair:#D9D9D9;--yel:#FFE44D;--mint:#BDF0CB;--pink:#FFC9DB;--ground:#E9E9E5;
+--sans:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;--serif:'Source Serif 4',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+--ease:cubic-bezier(.2,.7,.2,1)}
+@property --mk{syntax:'<color>';inherits:false;initial-value:transparent}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--serif);-webkit-font-smoothing:antialiased}
+.wrap{max-width:946px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+strong{font-weight:600}
+[id]{scroll-margin-top:20px}
+
+/* 20 · link */
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+a:hover{text-decoration-thickness:2px}
+
+/* site bar */
+.bar{padding:14px 0 12px;border-bottom:1px solid var(--hair);font:400 12.5px/1.3 var(--mono)}
+
+/* ---- hero (direction C) ---- */
+.hero-grid{display:grid;grid-template-areas:"disp" "map";gap:22px;padding:28px 0 0}
+.display{grid-area:disp;font:900 40px/1 var(--sans);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.tok{white-space:pre-wrap;--mk:var(--rest);background:linear-gradient(var(--mk),var(--mk)) no-repeat 0 var(--mp,62%)/100% var(--mh,.72em);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tok.y{--full:#FFE44D;--rest:#FFEB78}.tok.p{--full:#FFC9DB;--rest:#FFD6E4}.tok.m{--full:#BDF0CB;--rest:#CBF3D6}
+.display .tok{animation:swipe .95s var(--ease) both;animation-delay:calc(var(--i)*85ms + 250ms)}
+@keyframes swipe{0%{background-size:0% var(--mh,.72em);--mk:var(--full)}32%{background-size:100% var(--mh,.72em);--mk:var(--full)}70%{background-size:100% var(--mh,.72em);--mk:var(--full)}100%{background-size:100% var(--mh,.72em);--mk:var(--rest)}}
+.map{grid-area:map;margin:0;min-width:0;max-width:600px;width:100%;justify-self:center;container:map/inline-size}
+.mv{position:relative;container-type:inline-size}
+.mv-wide{display:none}
+.mv-narrow{max-width:520px;margin:0 clamp(-14px,(100vw - 390px)/2,0px)}   /* under 390 px the drawing takes up to 14 px of each page margin, so the 10 px labels keep their room */
+@container map (min-width:440px){.mv-wide{display:block}.mv-narrow{display:none}}
+.bands{display:grid;align-items:end;grid-template-columns:48.7% 1fr;row-gap:6px;max-width:520px;margin:0 auto 6px}
+.bands p{margin:0}
+.band{font:800 15px/1.2 var(--sans);letter-spacing:-.01em;padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
+.band-l{margin-right:4px}.band-r{text-align:right;margin-left:4px}
+.band-arrow{grid-column:1/3;grid-row:2;font:400 12px/1.3 var(--mono);color:var(--grey);text-align:center;position:relative;padding:0 40px 9px}
+.band-arrow::after{content:"";position:absolute;left:40px;right:46px;bottom:3px;border-bottom:1px solid var(--ink)}
+.band-arrow::before{content:"";position:absolute;right:38px;bottom:-1px;border:4.5px solid transparent;border-left:8px solid var(--ink);border-right:0}
+@container map (min-width:440px){
+ .bands{max-width:none;grid-template-columns:calc(48.98% - 118px) 236px 1fr;row-gap:0}
+ .band-l,.band-r{margin:0}
+ .band-arrow{grid-column:auto;grid-row:auto;padding:0 0 9px}
+ .band-arrow::after{left:10px;right:16px}.band-arrow::before{right:8px}
+}
+.ql{position:absolute;font:500 max(10px,calc(11.5/508*100cqw))/1.3 var(--mono);color:var(--ink);text-decoration:none;white-space:nowrap;padding:0 3px;margin:0 -3px}
+.mv-narrow .ql{font-size:max(10px,calc(11/350*100cqw))}   /* never below 10 px on small phones */
+.ql:hover,.ql:focus-visible{background:var(--yel)}
+.ql:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lede{font-size:19px;line-height:1.55;margin:26px 0 0}
+.subline{margin:18px 0 0;font:800 17px/1.25 var(--sans);letter-spacing:-.01em}
+.tested{margin:4px 0 0;font:400 12.5px/1.5 var(--mono);color:var(--grey)}
+.intro{margin-top:34px}
+
+/* 2, 3 · headings */
+.sec{margin-top:64px;padding-top:34px;border-top:1.5px solid var(--ink)}
+.sec>h2,.sec>h1.cp-h1{font:900 34px/1.02 var(--sans);letter-spacing:-.032em;margin:0 0 20px;text-wrap:balance}
+.sub{margin-top:52px}
+.sub>h3{font:800 25px/1.1 var(--sans);letter-spacing:-.022em;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 1em}
+main ol,main ul{margin:0 0 1em;padding-left:1.3em}
+main li{margin:0 0 .45em}
+
+/* 4 · new term · 5 · key point: hand-drawn highlighter */
+.key{padding:.04em .18em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:.35em .7em .45em .8em/.6em .4em .7em .5em;background:linear-gradient(98deg,rgba(255,228,77,0) 0,rgba(255,228,77,.9) .4em,rgba(255,228,77,.95) 50%,rgba(255,228,77,.8) calc(100% - .3em),rgba(255,228,77,0) 100%) no-repeat 0 60%/100% .95em}
+.term strong{font-weight:700;padding:.04em .18em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:.35em .7em .45em .8em/.6em .4em .7em .5em;background:linear-gradient(100deg,rgba(189,240,203,0) 0,rgba(189,240,203,.85) .4em,rgba(189,240,203,.95) 55%,rgba(189,240,203,.75) calc(100% - .3em),rgba(189,240,203,0) 100%) no-repeat 0 58%/100% .98em}
+
+/* 6 · tip · 7 · caution */
+.tip,.caution{border-left:3px solid var(--ink);background:var(--paper);padding:2px 0 2px 16px;margin:22px 0 24px}
+.box-label{display:block;font:500 12px/1.3 var(--mono);letter-spacing:.06em;margin:0 0 4px}
+.tip p,.caution p{margin:0 0 .6em}
+.tip p:last-child,.caution p:last-child{margin-bottom:0}
+.caution .box-label::before{content:"\26A0\FE0E\00a0"}
+.tip .box-label,.caution .box-label,.why .box-label{font:700 1em/1.5 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.tip .box-label,.caution .box-label{display:inline-block;margin:0 0 2px}
+.tip .box-label{padding:.04em .18em;border-radius:.35em .7em .45em .8em/.6em .4em .7em .5em;background:linear-gradient(98deg,rgba(255,228,77,0) 0,rgba(255,228,77,.9) .4em,rgba(255,228,77,.95) 50%,rgba(255,228,77,.8) calc(100% - .3em),rgba(255,228,77,0) 100%) no-repeat 0 60%/100% .95em}
+.tip .box-label+p,.caution .box-label+p{margin-top:0}
+
+/* 8 · artefact to copy */
+.artefact{border:1.5px solid var(--ink);margin:18px 0 26px;background:rgba(255,228,77,.14)}
+.art-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--hair)}
+.art-label{font:500 12px/1.3 var(--mono);letter-spacing:.06em}
+.art-label b{font-weight:500;color:var(--grey);letter-spacing:0;margin-left:8px}
+.artefact pre{margin:0;padding:14px 16px 16px;font:400 14.5px/1.6 var(--mono);white-space:pre-wrap;word-wrap:break-word}
+.ph{background:var(--pink);padding:0 2px;border-radius:2px}
+
+/* 9 · your message */
+.you{background:var(--you);border:1px solid var(--pink);border-radius:14px 14px 4px 14px;padding:10px 14px 12px;margin:0 0 14px 8%}
+.you .box-label{color:var(--ink)}
+.you p{margin:0 0 .5em;font-size:16px;line-height:1.5}
+.you p:last-child{margin:0}
+.you ol{margin:.3em 0 0;padding-left:1.4em;font-size:16px}
+.you ul{margin:.3em 0 .6em;padding-left:1.3em;font-size:16px;line-height:1.5}   /* list text in a message is the size of its paragraphs */
+.doc-chip{display:inline-flex;align-items:center;gap:6px;font:500 13.5px/1.3 var(--mono);border:1px solid var(--ink);background:var(--paper);padding:5px 9px;margin:2px 0;text-decoration:none}
+.doc-chip::before{content:"";width:10px;height:13px;border:1.5px solid var(--ink);border-radius:1px;flex:none}
+
+/* 10 · AI response */
+.ai{background:var(--ground);padding:10px 16px 6px;margin:0 0 14px;border-radius:4px 14px 14px 14px}
+.ai .box-label{color:var(--grey)}
+.ai p,.ai li{font-size:16px;line-height:1.5}
+.ai p{margin:0 0 .7em}
+.ai ul,.ai ol{padding-left:1.3em;margin:0 0 .7em}
+.ai blockquote{margin:2px 0 10px 0;padding:0 0 0 12px;border-left:2px solid var(--grey);font-size:15.5px;color:var(--ink2)}
+.ai table{margin:4px 0 12px}
+.ai table,.ai .rtable{background:transparent}
+.ai .status{font:400 12.5px/1.4 var(--mono);color:var(--grey)}
+.ai figcaption{margin:2px 0 6px}
+
+/* 11 · why it works: collapsed by default; the label opens it */
+.why{font:inherit;font-style:normal;color:inherit;margin:0 0 16px}
+.why>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:2px 0}
+.why>summary::-webkit-details-marker{display:none}
+.why>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg);transition:transform .15s}
+.why[open]>summary::before{transform:rotate(45deg)}
+.why>summary:hover .box-label{text-decoration:underline;text-underline-offset:.18em}
+.why .box-label{display:inline;margin:0}
+.why>p{margin:4px 0 0}
+
+/* 12 · caption */
+figcaption,.caption{font:400 13.5px/1.45 var(--sans);color:var(--grey);margin-top:8px}
+
+/* 13 · news image · 14 · product screenshot */
+.fig{margin:26px 0 28px}
+.shot{position:relative;border:1px solid var(--hair);background:var(--paper)}
+.shot img{width:100%}
+.date-tag{position:absolute;z-index:1;left:0;top:0;font:500 11.5px/1 var(--mono);letter-spacing:.06em;background:var(--ink);color:var(--paper);padding:6px 8px}
+a.shot-link{display:block;text-decoration:none}
+.menu-img{width:312px;border:1px solid var(--hair)}
+.credit{font:400 13.5px/1.45 var(--sans);color:var(--grey);margin:6px 0 0}
+
+/* 15 · comparison table */
+.tbl{margin:22px 0 28px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:400 15.5px/1.4 var(--serif)}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 10px 0;border-bottom:1px solid var(--hair)}
+thead th{font:400 12px/1.3 var(--mono);color:var(--grey);border-bottom:1px solid var(--ink);padding:6px 14px 7px 0}
+tbody th{font:600 15.5px/1.35 var(--sans);letter-spacing:-.005em}
+tr.grp th{font:500 12px/1.3 var(--mono);color:var(--ink);padding-top:16px;letter-spacing:.02em}
+.logo{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-right:7px;object-fit:contain}
+.pbar{display:block;height:4px;background:var(--hair);margin-top:5px;max-width:120px}
+.pbar i{display:block;height:4px;background:var(--grey)}
+
+/* 16 · product card */
+.cards{display:grid;gap:12px;margin:20px 0 28px}
+.card{border:1px solid var(--hair);padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.card h4{display:flex;align-items:center;gap:8px;font:700 17px/1.25 var(--sans);letter-spacing:-.01em;margin:0}
+.card h4 .logo{width:22px;height:22px;margin:0}
+.card p{margin:0;font-size:15.5px;line-height:1.5}
+.card .plan{font:400 13px/1.4 var(--sans);color:var(--grey);margin-top:auto}
+.card .plan b{font-weight:600;color:var(--ink)}
+.group-label{font:700 17px/1.3 var(--sans);letter-spacing:0;margin:26px 0 10px}
+
+/* 17 · interactive figure */
+.figure{margin:28px 0 30px}
+.frame{border:1px solid var(--hair);padding:16px 16px 14px;background:var(--paper)}
+.fig-title{font:500 12.5px/1.3 var(--mono);letter-spacing:.04em;margin:0 0 14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+
+/* 18 · buttons */
+.btn{font:500 14px/1.2 var(--mono);min-height:44px;min-width:44px;padding:8px 15px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:0;cursor:pointer;text-align:left;transition:background .15s}
+.btn:hover{background:var(--hover)}
+.btn[aria-pressed=true],.btn.sel,.btn[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.btn.right{background:var(--mint);color:var(--ink)}
+.btn.wrong{background:var(--pink);color:var(--ink)}
+.btn:disabled{border-color:var(--hair);color:var(--mute);background:var(--paper);cursor:default}
+
+/* 19 · expandable detail */
+details.more{margin:4px 0 8px}
+details.more>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:500 13.5px/1.3 var(--mono);list-style:none;padding:6px 0;text-decoration:underline;text-underline-offset:.18em}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg);transition:transform .15s}
+details.more[open]>summary::before{transform:rotate(45deg)}
+details.more>div{padding-top:6px}
+
+/* 21 · further resources */
+.resources ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.resources li{padding:12px 0 13px;border-bottom:1px solid var(--hair);margin:0}
+.res-title{display:block;font-weight:700}
+.res-src{display:block;font:400 13.5px/1.45 var(--sans);color:var(--grey);margin:2px 0 3px}
+.res-why{display:block}
+
+/* token splitter */
+.ts-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ts-row{border-top:1px solid var(--hair);padding:14px 0 4px}
+.ts-sentence{font:500 15px/1.4 var(--mono);margin:0 0 10px}
+.ts-guess{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ts-guess .btn{min-width:56px;text-align:center;font-size:16px}
+.ts-guess .lab{font:400 12px/1.3 var(--mono);color:var(--grey);margin-right:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 8px}
+.chip{display:inline-block;white-space:pre;font:500 15px/1.2 var(--mono);padding:4px 7px;border:1px solid var(--ink);background:var(--paper)}
+.chip:nth-child(even){background:var(--hover)}
+.ts-result{font:700 16px/1.3 var(--sans);margin:0}
+.ts-verdict{font:500 14px/1.3 var(--mono);margin:6px 0 0;min-height:1.3em}
+
+/* one answer */
+.oa{display:grid;gap:16px}
+.oa-panel{min-width:0}
+.oa-title{font:600 15px/1.3 var(--sans);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--hair)}
+.oa-msg{font:400 15.5px/1.6 var(--mono);margin:0}
+.oa-reply{font:800 28px/1.15 var(--sans);letter-spacing:-.025em;margin:2px 0 12px;min-height:1.2em}
+.oa-reply .t{border-bottom:2px solid var(--ink)}
+.oa .lab{font:400 12px/1.3 var(--mono);color:var(--grey);margin:0 0 4px}
+.cands{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.cands li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 0;border-bottom:1px solid var(--hair);margin:0}
+.cand{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:4px 6px;font:500 14px/1.2 var(--mono)}
+.cand .chip{font-size:14px;padding:2px 5px}
+.cand.picked{background:var(--hover);outline:1.5px solid var(--ink);outline-offset:-1.5px}
+.cand .pk{font:400 12px/1 var(--mono)}
+.oa-end{font:700 17px/1.3 var(--sans);margin:12px 0 0}
+.oa.js .cands li{display:none}.oa.js .cands li.on{display:grid}
+.oa.js .cand .pk{visibility:hidden}.oa.js .cand.picked .pk{visibility:visible}
+.oa.js .cand.picked.wait{background:none;outline:0}
+
+/* desk */
+.dk{display:grid;gap:16px}
+.dk-draw{position:relative;min-width:0}
+.dk-draw svg{display:block;width:100%;height:auto}
+.dl{position:absolute;font:400 13px/1.25 var(--mono);padding:1px 4px;transform:translateX(-100%);white-space:nowrap}
+.dl.narrow{white-space:normal;max-width:9.5em;text-align:right}
+.dl.plain.narrow{max-width:11em}
+.dl[data-l=hand]{white-space:nowrap;max-width:none}
+.dl.pink{background:var(--pink)}.dl.ink{background:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}.dl.plain{background:var(--paper);transform:translateX(-100%)}
+.dk-ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 12.5px/1.3 var(--mono)}
+.dk-ctl output{font:800 26px/1 var(--sans);letter-spacing:-.03em;min-width:1.4em;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:2px 0 0;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;margin-top:-14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:0}
+input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--paper);border:1.5px solid var(--ink);border-radius:0}
+.dk-read,.fig-read{margin:0;display:grid;border-top:1px solid var(--hair)}
+.dk-read div,.fig-read div{padding:7px 0 8px;border-bottom:1px solid var(--hair)}
+.dk-read dt,.fig-read dt{font:400 12px/1.3 var(--mono);color:var(--grey);margin-bottom:2px}
+.dk-read dd,.fig-read dd{margin:0;font-size:16px;line-height:1.45}
+
+/* grounding tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabpanel>.caption{margin:-4px 0 4px}
+
+/* chat and agent loops */
+.ca{display:grid;gap:22px;--bw:15rem}
+.ca h4{font:700 17px/1.25 var(--sans);letter-spacing:-.01em;margin:0 0 12px}
+.ca-loop,.ca-inner{list-style:none;margin:0;padding:0;display:grid;gap:22px;position:relative}
+.ca-loop li,.ca-inner li{margin:0}
+.ca-wrap{position:relative}
+.ca-box{position:relative;border:1.5px solid var(--ink);padding:9px 12px;font:500 14.5px/1.3 var(--mono);background:var(--paper);width:var(--bw);max-width:calc(100% - 40px);transition:background .2s}
+.ca-box.yours{background:var(--you)}
+.ca-box.on{background:var(--ink);color:var(--paper)}
+.ca-loop>li:not(:last-child) .ca-box::after,.ca-inner>li:not(:last-child) .ca-box::after{content:"";position:absolute;left:22px;top:100%;height:22px;border-left:1.5px solid var(--ink)}
+.ca-loop>li:not(:last-child) .ca-box::before,.ca-inner>li:not(:last-child) .ca-box::before{content:"";position:absolute;left:18px;top:calc(100% + 14px);border:4.5px solid transparent;border-top:8px solid var(--ink);border-bottom:0;z-index:1}
+.ca-back{position:absolute;left:min(var(--bw),calc(100% - 40px));top:20px;bottom:20px;width:24px;border:1.5px solid var(--ink);border-left:0;pointer-events:none}
+.ca-back::after{content:"";position:absolute;left:-1px;top:-5.5px;border:4.5px solid transparent;border-right:8px solid var(--ink);border-left:0}
+.ca-lines p{margin:6px 0 0;font:600 15.5px/1.4 var(--sans)}
+
+/* assistant parts */
+.parts{display:grid;gap:10px}
+.part{border:1px solid var(--hair);padding:10px 12px}
+.part h4{font:700 17px/1.25 var(--sans);letter-spacing:-.01em;margin:0 0 4px}
+.part p{margin:0;font-size:15px;line-height:1.45}
+.part.core{border:1.5px solid var(--ink);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.part.core svg{width:120px;height:auto}
+
+/* effort */
+.effort{display:grid;gap:18px;align-items:start}
+.effort dl{margin:0;border-top:1px solid var(--hair)}
+.effort dl div{padding:8px 0 9px;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:7.5em 1fr;gap:10px}
+.effort dt{font:500 13px/1.45 var(--mono)}
+.effort dd{margin:0;font-size:15.5px;line-height:1.45}
+
+/* worked example stepper */
+.we-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.we-dots{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.we-dots li{width:12px;height:12px;border:1.5px solid var(--ink);margin:0}
+.we-dots li.on{background:var(--ink)}
+.we-steps{list-style:none;margin:0;padding:0}
+.we-step{padding:14px 0 6px;margin:0;border-top:1px solid var(--hair)}
+.we-step:first-child{border-top:0}
+.we-step>h3{font:800 21px/1.15 var(--sans);letter-spacing:-.018em;margin:0 0 12px;text-wrap:balance}
+.we-step>p{font-size:16.5px}
+.we.js .we-step{display:none;border-top:0}.we.js .we-step.on{display:block}
+
+/* can you check it: predict, then reveal (shares the token splitter's row, sentence and answer buttons) */
+.ck .we-top{margin-bottom:10px}
+.ck .we-top .fig-title{margin:0}
+.ck-item[hidden],.xt-panel[hidden]{display:none}
+.ck-reveal{margin:12px 0 0;font-size:16px;line-height:1.5}
+.ck-v{font:700 16px/1.3 var(--sans)}
+.fig-end{font:700 17px/1.3 var(--sans);margin:14px 0 0}
+
+/* big or small, clear or vague: a two-by-two grid with two axes */
+.g4{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"y grid" ". x";column-gap:10px;row-gap:8px}
+.g4-grid{grid-area:grid;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g4 .part{display:flex;flex-direction:column;gap:6px}
+.g4 .part.mark{border:1.5px solid var(--ink)}
+.g4 .part .g4-ex{font:400 14px/1.45 var(--mono)}
+.g4-x,.g4-y{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font:400 12px/1.3 var(--mono);color:var(--grey);position:relative}
+.g4-name{color:var(--ink);font-weight:500}
+.g4-x{grid-area:x;border-top:1px solid var(--ink);padding-top:6px}
+.g4-x::after{content:"";position:absolute;right:-1px;top:-5px;border:4.5px solid transparent;border-left:8px solid var(--ink);border-right:0}
+.g4-y{grid-area:y;writing-mode:vertical-rl;transform:rotate(180deg);border-left:1px solid var(--ink);padding-left:6px}
+.g4-y::after{content:"";position:absolute;left:-5px;bottom:-1px;border:4.5px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+
+/* Claude's Markdown inside an AI response ([VERBATIM] blocks) */
+.ai h4,.ai h5{font:700 17px/1.25 var(--sans);letter-spacing:-.01em;margin:16px 0 6px}
+.ai hr{border:0;border-top:1px solid var(--hair);margin:14px 0}
+.ai .tbl{margin:4px 0 14px}
+.ai pre.plain{margin:4px 0 12px;padding:12px 14px;background:var(--paper);border:1px solid var(--hair);border-radius:4px;font:400 13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.ai details.more>div>pre.plain:first-child{margin-top:0}
+
+/* mistakes */
+.mistakes{display:grid;gap:22px;grid-template-columns:1fr}
+.mistakes .fig{margin:0;order:-1}
+.mistake>p{margin:0 0 .3em}
+.mistake .tip{margin:6px 0 20px}
+.mistake .fig{margin:14px 0 12px}
+
+/* side contents */
+.toc{font:400 13px/1.35 var(--mono)}
+.toc-title{font:500 12px/1.3 var(--mono);color:var(--grey);margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc-list{position:relative;padding-left:12px;border-left:1px solid var(--hair)}
+.toc ol ol{margin:4px 0 6px;padding-left:10px}
+.toc li{margin:0}
+.toc a{display:block;padding:4px 0;text-decoration:none;color:var(--grey)}
+.toc li.h2>a{color:var(--ink);font-weight:500;margin-top:6px}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink)}
+.toc a.on span{background:linear-gradient(var(--yel),var(--yel)) no-repeat 0 55%/100% 1.15em;padding:0 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.toc-fill{position:absolute;left:-1px;top:0;width:2px;height:var(--p,0%);background:var(--ink)}
+.toc-btn{position:fixed;left:14px;bottom:14px;z-index:30;box-shadow:0 0 0 3px var(--paper);overflow:hidden;background:var(--paper)}
+.toc-btn::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:var(--ink)}
+.toc{position:fixed;z-index:40;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--paper);border-right:1.5px solid var(--ink);padding:22px 20px 24px;overflow-y:auto;transform:translateX(-100%);visibility:hidden;transition:transform .25s var(--ease),visibility 0s linear .25s}
+.toc.open{transform:none;visibility:visible;transition:transform .25s var(--ease)}
+.toc-scrim{position:fixed;inset:0;z-index:35;background:var(--scrim)}
+
+@media(max-width:759px){
+ .rtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .rtable,.rtable tbody,.rtable tr,.rtable th,.rtable td{display:block;width:100%}
+ .rtable tr{border-bottom:1px solid var(--ink);padding:8px 0 4px}
+ .rtable tr.grp{border-bottom:0}
+ .rtable tbody th,.rtable td{border:0;padding:3px 0 5px}
+ .rtable td::before{content:attr(data-label);display:block;font:400 12px/1.3 var(--mono);color:var(--grey);margin-bottom:1px}
+ .you{margin-left:0}
+}
+@media(min-width:760px){
+ .cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ca{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px}
+ .effort{grid-template-columns:auto minmax(0,1fr);column-gap:32px}
+ .mistakes .fig{order:0}
+ .parts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .part.core{grid-column:2;grid-row:2}
+ .dk-side{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:28px;align-items:start}
+ .dk-side .controls{grid-column:1}
+ .dk-draw{max-width:640px}
+ .oa{grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:32px}
+ .oa .p3{grid-column:2;grid-row:1/span 3;border-left:1px solid var(--hair);padding-left:28px}
+}
+@media(min-width:900px){
+ body{font-size:18.5px}
+ .wrap{max-width:1018px;padding:0 56px}
+ .hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"disp map";column-gap:36px;align-items:start;padding:56px 0 8px}
+ .display{font-size:clamp(40px,4.8vw,58px)}
+ .map{max-width:none;margin-top:72px}
+ .lede{font-size:21px}
+ .sec{margin-top:96px;padding-top:48px}
+ .sec>h2,.sec>h1.cp-h1{font-size:52px;margin-bottom:26px}
+ .sub{margin-top:72px}
+ .sub>h3{font-size:32px;margin-bottom:20px}
+ .frame{padding:24px 26px 18px}
+ .oa-reply{font-size:36px}
+}
+@media(min-width:1400px){
+ .toc-btn,.toc-scrim{display:none!important}
+ .toc{position:fixed;top:72px;bottom:auto;left:max(16px,calc((100vw - 1018px)/2 + 56px - 192px));width:160px;max-height:calc(100vh - 96px);padding:0;border:0;background:none;transform:none;visibility:visible;transition:none;z-index:5}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* room drawing (direction C) */
+.map-svg{display:block;width:100%;height:auto;overflow:visible}
+.map-svg .f{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.map-svg .b{stroke-width:1}
+.map-svg .cap{fill:var(--ink);stroke:var(--ink);stroke-width:1;stroke-linejoin:round}
+.map-svg .d{fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.map-svg .k{stroke-width:1.5}
+.map-svg .ink{fill:var(--ink);stroke:none}
+.map-svg .g{stroke:var(--hair2)}
+.map-svg .to{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.map-svg .ti{fill:none;stroke:var(--paper);stroke-linecap:round;stroke-linejoin:round}
+.map-svg .pinkf{fill:var(--pinkf)}
+.map-svg .sign{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-weight:500;fill:var(--ink)}
+.map-svg .bt{font-family:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;font-weight:800;fill:var(--ink);letter-spacing:-.01em}
+.map-svg .at{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-weight:400;fill:var(--grey)}
+.map-svg .lt{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-weight:500;fill:var(--ink)}
+.map-svg .mk{fill:var(--paper)}
+.map-svg .ld{fill:none;stroke:var(--ink);stroke-width:1}
+.map-svg .dot{fill:var(--ink)}
+.map-svg .ol{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4;opacity:0}
+.map-svg a.part{cursor:pointer;outline:none}
+.map-svg a.part:hover .ol,.map-svg a.part:focus-visible .ol{opacity:1}
+.map-svg a.part:hover .mk,.map-svg a.part:focus-visible .mk{fill:#FFE44D}
+.map-svg a.part:hover .obj .f,.map-svg a.part:focus-visible .obj .f{fill:var(--obj-hover)}
+
+.map-svg .qm{font-family:'Source Serif 4',Georgia,serif;font-weight:600;fill:var(--ink)}
+
+.map:has(.ql[href="#how-a-model-writes-an-answer"]:is(:hover,:focus-visible)) .map-svg a[href="#how-a-model-writes-an-answer"] .ol{opacity:1}
+.map:has(.map-svg a[href="#how-a-model-writes-an-answer"]:hover) .ql[href="#how-a-model-writes-an-answer"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#why-a-long-chat-gets-worse"]:is(:hover,:focus-visible)) .map-svg a[href="#why-a-long-chat-gets-worse"] .ol{opacity:1}
+.map:has(.map-svg a[href="#why-a-long-chat-gets-worse"]:hover) .ql[href="#why-a-long-chat-gets-worse"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#why-ai-states-wrong-things-so-confidently"]:is(:hover,:focus-visible)) .map-svg a[href="#why-ai-states-wrong-things-so-confidently"] .ol{opacity:1}
+.map:has(.map-svg a[href="#why-ai-states-wrong-things-so-confidently"]:hover) .ql[href="#why-ai-states-wrong-things-so-confidently"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#how-to-catch-a-wrong-answer"]:is(:hover,:focus-visible)) .map-svg a[href="#how-to-catch-a-wrong-answer"] .ol{opacity:1}
+.map:has(.map-svg a[href="#how-to-catch-a-wrong-answer"]:hover) .ql[href="#how-to-catch-a-wrong-answer"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#which-model-to-use-and-how-hard-it-should-think"]:is(:hover,:focus-visible)) .map-svg a[href="#which-model-to-use-and-how-hard-it-should-think"] .ol{opacity:1}
+.map:has(.map-svg a[href="#which-model-to-use-and-how-hard-it-should-think"]:hover) .ql[href="#which-model-to-use-and-how-hard-it-should-think"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#when-to-let-the-assistant-carry-out-a-whole-task"]:is(:hover,:focus-visible)) .map-svg a[href="#when-to-let-the-assistant-carry-out-a-whole-task"] .ol{opacity:1}
+.map:has(.map-svg a[href="#when-to-let-the-assistant-carry-out-a-whole-task"]:hover) .ql[href="#when-to-let-the-assistant-carry-out-a-whole-task"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#does-it-matter-which-assistant-you-use"]:is(:hover,:focus-visible)) .map-svg a[href="#does-it-matter-which-assistant-you-use"] .ol{opacity:1}
+.map:has(.map-svg a[href="#does-it-matter-which-assistant-you-use"]:hover) .ql[href="#does-it-matter-which-assistant-you-use"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#do-you-need-a-paid-plan"]:is(:hover,:focus-visible)) .map-svg a[href="#do-you-need-a-paid-plan"] .ol{opacity:1}
+.map:has(.map-svg a[href="#do-you-need-a-paid-plan"]:hover) .ql[href="#do-you-need-a-paid-plan"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#when-you-need-images-video-or-voice"]:is(:hover,:focus-visible)) .map-svg a[href="#when-you-need-images-video-or-voice"] .ol{opacity:1}
+.map:has(.map-svg a[href="#when-you-need-images-video-or-voice"]:hover) .ql[href="#when-you-need-images-video-or-voice"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#can-you-run-a-model-on-your-own-computer"]:is(:hover,:focus-visible)) .map-svg a[href="#can-you-run-a-model-on-your-own-computer"] .ol{opacity:1}
+.map:has(.map-svg a[href="#can-you-run-a-model-on-your-own-computer"]:hover) .ql[href="#can-you-run-a-model-on-your-own-computer"]{background:var(--yel);color:var(--mark-ink)}
+
+/* table first columns on wide screens (D1.1's plan and product tables) */
+@media (min-width:700px){
+ #sec-do-you-need-a-paid-plan .rtable thead th:first-child,#sec-do-you-need-a-paid-plan .rtable tbody th,#sec-when-you-need-images-video-or-voice .rtable thead th:first-child,#sec-when-you-need-images-video-or-voice .rtable tbody th{width:24%;min-width:11em;white-space:nowrap}
+ .ttable tbody th{width:22%}
+ .rtable:not(.ttable):not(.wtable) thead th:first-child,.rtable:not(.ttable):not(.wtable) tbody th{min-width:11em;white-space:nowrap}
+}
+
+/* ---- figures added for D1.2 (guiding AI) ---- */
+/* a name in code font inside text, such as a skill's name */
+main :not(pre)>code{font:400 .88em/1 var(--mono);letter-spacing:-.01em}
+/* credit line directly under an artefact (element 12) */
+.artefact+.art-credit{margin:-18px 0 14px}
+
+/* headline collage (element 13, typed): clippings on a desk, each card a link to its story */
+.hl{position:relative;background:var(--ground);border:1px solid var(--hair);padding:26px 14px 24px;overflow:hidden}
+.hl::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--hair) 1px,transparent 1.3px) 0 0/14px 14px;pointer-events:none}
+.hl-cards{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+.hl-card{margin:0;transform:rotate(calc(var(--r) * .6));transition:transform .25s var(--ease)}
+.hl-card a{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:0 10px 10px;background:var(--paper);border:1px solid var(--hair);color:var(--ink);text-decoration:none;box-shadow:0 10px 18px -14px rgba(0,0,0,.55)}
+.hl-card a::before{content:"";position:absolute;top:-8px;left:50%;width:54px;height:15px;margin-left:-27px;background:var(--yel);opacity:.9;transform:rotate(calc(var(--r) * -2))}
+.hl-src{align-self:flex-start;max-width:calc(100% + 10px);margin:0 0 2px -10px;padding:5px 7px;background:var(--ink);color:var(--paper);font:400 10.5px/1.35 var(--mono);letter-spacing:.03em}
+.hl-src b{font-weight:500}
+.hl-head{font:700 14.5px/1.22 var(--serif);letter-spacing:-.005em;overflow-wrap:break-word}
+.hl-q{margin-top:auto;padding-top:7px;border-top:1px solid var(--hair);font:400 12px/1.4 var(--sans);color:var(--grey)}
+.hl-card:hover,.hl-card:focus-within{transform:rotate(0) translateY(-2px);z-index:2}
+.hl-card a:hover .hl-head,.hl-card a:focus-visible .hl-head{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+@media(min-width:760px){
+ .hl{padding:42px 46px 46px}
+ .hl-cards{gap:16px 0}
+ .hl-card{transform:rotate(var(--r))}
+ .hl-card:nth-child(2){margin:24px 0 0 -10px}
+ .hl-card:nth-child(3){margin:0 8px 0 22px}
+ .hl-card:nth-child(4){margin:14px 0 0 -12px}
+ .hl-card a{gap:10px;padding:0 20px 16px}
+ .hl-card a::before{width:70px;height:18px;margin-left:-35px;top:-10px}
+ .hl-src{margin-left:-20px;max-width:calc(100% + 20px);font-size:11.5px;padding:6px 9px}
+ .hl-head{font-size:21px;line-height:1.2;letter-spacing:-.012em}
+ .hl-q{font-size:13px}
+}
+
+/* flip cards with a guess (keep, drop or change): element 18 states on the front, the answer on the back */
+.fc-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fc{margin:0;perspective:1000px}
+.fc-inner{display:grid;height:100%}
+.fc-face{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--hair);background:var(--paper);min-width:0}
+.fc-habit{margin:0 0 auto;font:500 14.5px/1.4 var(--mono);overflow-wrap:break-word}
+.fc-btns{display:grid;gap:6px}
+.fc-btns .btn{width:100%;text-align:center;padding:8px 6px}
+.fc-back{border:1.5px solid var(--ink)}
+.fc-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;font:700 17px/1.3 var(--sans)}
+.fc-pick{font:500 12.5px/1 var(--mono);padding:5px 7px;border:1.5px solid var(--ink)}
+.fc-pick:empty{display:none}
+.fc-pick.right{background:var(--mint)}.fc-pick.wrong{background:var(--pink)}
+.fc-reason{margin:0;font-size:15px;line-height:1.45}
+.fc-turn{align-self:flex-end;margin-top:auto;padding:6px 12px;font-size:18px;text-align:center}
+.fc-cards.js .fc-inner{transition:transform .5s var(--ease);transform-style:preserve-3d}
+.fc-cards.js .fc-face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fc-cards.js .fc-back{transform:rotateY(180deg)}
+.fc-cards.js .fc.on .fc-inner{transform:rotateY(180deg)}
+.fc-end{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:16px}
+.fc-end[hidden]{display:none}
+.fc-end .fig-end{margin:0}
+@media(min-width:760px){.fc-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.fc-face{padding:14px}}
+@media(max-width:400px){.fc-cards{gap:8px}.fc-face{padding:10px 9px}.fc-habit{font-size:14px}.fc-reason{font-size:14.5px}.fc-verdict{font-size:16px}}
+
+/* decode the delusion: a typed post, then request rows with two highlights and their labels */
+.dd-post{max-width:560px;margin:0 0 16px;padding:14px 16px 12px;border:1px solid var(--hair);border-radius:14px}
+.dd-who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;font:400 14.5px/1.3 var(--sans)}
+.dd-av{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 13px/1 var(--sans)}
+.dd-name b{font-weight:700}
+.dd-handle{color:var(--grey)}
+.dd-date{margin-left:auto;font:400 12.5px/1.3 var(--mono);color:var(--grey)}
+.dd-text-post{margin:0 0 8px;font:600 21px/1.3 var(--sans);letter-spacing:-.012em}
+.dd-link{margin:0;font:400 13.5px/1.4 var(--sans)}
+.dd-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dd-rows[hidden]{display:none}
+.dd-rows li{margin:0}
+.dd-row{display:block;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:500 15px/1.9 var(--mono);text-align:left;transition:background .15s}
+button.dd-row{cursor:pointer}
+button.dd-row:hover{background:var(--hover)}
+div.dd-row{border:1px solid var(--hair)}
+.dd-text{display:block}
+.dd-hl{--hlc:var(--yel);padding:.05em .12em;margin:0 -.04em;background:linear-gradient(var(--hlc),var(--hlc)) no-repeat 0 60%/0% 1.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s var(--ease)}
+.dd-c{--hlc:var(--mint)}
+.dd-row.on .dd-hl,.dd-hl.on{background-size:100% 1.05em}
+.dd-row.on .dd-hl::after{content:attr(data-label);display:inline-block;margin:0 2px 0 6px;padding:0 5px;border:1px solid var(--ink);background:var(--hlc);font:500 10.5px/1.55 var(--mono);letter-spacing:.05em;text-transform:uppercase;vertical-align:1px;white-space:nowrap}
+.dd-note{display:none;width:fit-content;max-width:100%;margin:4px 0 2px;padding:0 6px;border:1px solid var(--ink);background:var(--mint);font:500 12.5px/1.6 var(--mono)}
+.dd-row.on .dd-note{display:block}
+.dd-small{display:block;margin:2px 0 0;font:400 13px/1.4 var(--sans);color:var(--grey)}
+.dd-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font:500 12.5px/1.6 var(--mono)}
+.dd-switch{display:inline-flex}
+.dd-switch .btn+.btn{margin-left:-1.5px}
+
+/* altitude ladder: a stepper drawn as rungs between two rails */
+.ld{display:grid;gap:18px;align-items:start}
+.ld-rungs{list-style:none;display:flex;flex-direction:column-reverse;gap:12px;width:100%;max-width:300px;margin:0;padding:16px 0;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.ld-rung{margin:0;padding:9px 10px 8px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--paper);font:500 13px/1.3 var(--mono);text-align:center;color:var(--grey);transition:background .2s}
+.ld-rung.past{color:var(--ink)}
+.ld-rung.on{background:var(--ink);color:var(--paper)}
+.ld-panel[hidden]{display:none}
+.ld-panel .you{margin-left:0}
+@media(min-width:760px){.ld{grid-template-columns:220px minmax(0,1fr);column-gap:28px}}
+
+/* your setup: two rows of options drive three lists */
+.su-row{margin:0 0 14px}
+.su-label{margin:0 0 6px;font:400 12px/1.3 var(--mono);color:var(--grey)}
+.su-opts{display:grid;gap:8px}
+.su-opt{display:flex;flex-direction:column;gap:4px;width:100%}
+.su-o{font:500 14px/1.3 var(--mono)}
+.su-s{font:400 13px/1.35 var(--sans);color:var(--grey)}
+.su-opt[aria-pressed=true] .su-s{color:inherit}
+.su-set[hidden]{display:none}
+.su-panels{display:grid;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid var(--hair)}
+.su-panel{padding:10px 12px;border:1px solid var(--hair)}
+.su-panel h4{margin:0 0 6px;font:700 17px/1.25 var(--sans);letter-spacing:-.01em}
+.su-panel ul{margin:0;padding-left:1.1em}
+.su-panel li{margin:0 0 .35em;font-size:15px;line-height:1.45}
+.su-line{margin:12px 0 0;font:700 16px/1.35 var(--sans)}
+@media(min-width:600px){.su-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.su-panels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* same task, two briefs: the attached notes open from their chip; Claude's document as a card in its answer */
+details.doc-more{margin:2px 0 10px}
+details.doc-more>summary{flex-wrap:wrap;gap:6px 10px;text-decoration:none}
+details.doc-more>summary::before{order:1}
+.doc-more-l{order:2;text-decoration:underline;text-underline-offset:.18em}
+.doc-more pre.plain{margin:6px 0 4px;padding:12px 14px;background:var(--paper);border:1px solid var(--hair);border-radius:4px;font:400 13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.doc-card{margin:4px 0 12px;padding:12px 16px 4px;background:var(--paper);border:1px solid var(--hair);border-radius:6px}
+.doc-title{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--hair);font:700 17px/1.25 var(--sans);letter-spacing:-.01em}
+.doc-card details.more{margin:0 0 10px}
+.ai li.todo{list-style:none;position:relative}
+.ai li.todo::before{content:"";position:absolute;left:-1.3em;top:.32em;width:.75em;height:.75em;border:1.5px solid var(--grey);border-radius:2px}
+
+/* ---- dark mode: [data-theme=dark] on <html>, set by the head script (device setting or the reader's choice) ---- */
+:root{color-scheme:light;--mark-ink:#111111}
+:root[data-theme=dark]{color-scheme:dark;--ink:#ECECEA;--grey:#A6A6A2;--hair:#3B3B39;--hair2:#2B2B29;--ground:#202020;--paper:#161616;--hover:#2A2A28;--ink2:#D2D2CF;--mute:#73736F;--obj-hover:#4D4521;--pinkf:#B9798F;--scrim:rgba(0,0,0,.6);
+  /* the highlighter colours become soft tints on the dark ground; the text on them stays light */
+  --yel:rgba(255,228,77,.16);--pink:rgba(255,150,190,.18);--mint:rgba(120,225,155,.16);--you:rgba(255,150,190,.07);--mark-ink:#FFE77A;
+  --t-yel:#FFE77A;--t-pink:#FFB8D1;--t-mint:#A8EDBE}
+[data-theme=dark] .tok.y{--full:rgba(255,228,77,.32);--rest:rgba(255,228,77,.16);color:var(--t-yel)}
+[data-theme=dark] .tok.p{--full:rgba(255,150,190,.32);--rest:rgba(255,150,190,.17);color:var(--t-pink)}
+[data-theme=dark] .tok.m{--full:rgba(120,225,155,.3);--rest:rgba(120,225,155,.15);color:var(--t-mint)}
+[data-theme=dark] .key,[data-theme=dark] .tip .box-label{background:linear-gradient(98deg,rgba(255,228,77,0) 0,rgba(255,228,77,.15) .4em,rgba(255,228,77,.17) 50%,rgba(255,228,77,.14) calc(100% - .3em),rgba(255,228,77,0) 100%) no-repeat 0 60%/100% .95em;color:var(--t-yel)}
+[data-theme=dark] .term strong{background:linear-gradient(100deg,rgba(120,225,155,0) 0,rgba(120,225,155,.14) .4em,rgba(120,225,155,.16) 55%,rgba(120,225,155,.13) calc(100% - .3em),rgba(120,225,155,0) 100%) no-repeat 0 58%/100% .98em;color:var(--t-mint)}
+[data-theme=dark] .ph{color:var(--t-pink)}
+[data-theme=dark] .toc a.on span{color:var(--t-yel)}
+[data-theme=dark] .btn.right{color:var(--t-mint)}[data-theme=dark] .btn.wrong{color:var(--t-pink)}
+/* blocks: the same families as tinted surfaces with a thin edge */
+[data-theme=dark] .artefact{background:rgba(255,228,77,.045);border-color:rgba(255,228,77,.38)}
+[data-theme=dark] .artefact .art-bar{border-bottom-color:rgba(255,228,77,.2)}
+[data-theme=dark] .you,[data-theme=dark] .ca-box.yours{border-color:rgba(255,150,190,.45)}
+[data-theme=dark] .ai{box-shadow:inset 0 0 0 1px #2E2E2C}
+[data-theme=dark] .btn[aria-pressed=true],[data-theme=dark] .btn.sel,[data-theme=dark] .btn[aria-selected=true],[data-theme=dark] .ca-box.on{background:#66665F;color:#FFFFFF;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+/* screenshots: light ones dimmed, every one in a dark frame; black one-colour logos turn white */
+[data-theme=dark] main img:not(.logo){filter:brightness(.92)}
+[data-theme=dark] main img.light{filter:brightness(.8) contrast(.94)}
+[data-theme=dark] .shot{background:#232322;border-color:#2E2E2C;padding:6px;border-radius:6px}
+[data-theme=dark] .shot img{border-radius:3px}
+[data-theme=dark] .shot .date-tag{left:6px;top:6px;border-radius:3px 0 3px 0}
+[data-theme=dark] .menu-img{border-color:#2E2E2C;border-radius:4px}
+[data-theme=dark] img.logo{border-radius:3px}
+[data-theme=dark] img.logo.ink{filter:invert(1)}
+/* D1.2 figures: highlights and marks as tints with light text, as everywhere else */
+[data-theme=dark] .fc-pick.right,[data-theme=dark] .dd-c.dd-hl::after,[data-theme=dark] .dd-note,[data-theme=dark] .dd-row.on .dd-c,[data-theme=dark] .dd-legend .dd-c{color:var(--t-mint)}
+[data-theme=dark] .fc-pick.wrong{color:var(--t-pink)}
+[data-theme=dark] .dd-s.dd-hl::after,[data-theme=dark] .dd-row.on .dd-s,[data-theme=dark] .dd-legend .dd-s{color:var(--t-yel)}
+[data-theme=dark] .hl-card a{box-shadow:0 10px 18px -12px rgba(0,0,0,.9)}
+[data-theme=dark] .ld-rung.on{background:#66665F;color:#FFFFFF}
+[data-theme=dark] .ld-next:disabled{background:var(--paper);color:var(--mute);border-color:var(--hair);box-shadow:none}
+/* fixed-colour drawing in the assistant-parts figure */
+[data-theme=dark] .part.core svg g{fill:var(--paper);stroke:var(--ink)}
+[data-theme=dark] .part.core svg [fill="#FFC9DB"]{fill:var(--pinkf)}
+
+/* dark-mode switch in the top bar */
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.theme-switch{display:inline-flex;align-items:center;gap:8px;flex:none;margin:-6px -4px;padding:4px;font:inherit;white-space:nowrap;color:var(--ink);background:none;border:0;cursor:pointer}
+.ts-track{position:relative;width:34px;height:18px;border-radius:999px;background:var(--hair);box-shadow:inset 0 0 0 1px var(--grey);transition:background .2s}
+.ts-knob{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s var(--ease)}
+.theme-switch[aria-checked=true] .ts-track{background:#FFE44D;box-shadow:none}
+.theme-switch[aria-checked=true] .ts-knob{transform:translateX(16px);background:#111111}
+.theme-switch:hover .ts-track{box-shadow:inset 0 0 0 1px var(--ink)}
+.theme-switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){.ts-track,.ts-knob{transition:none}}
+@media (max-width:440px){.ts-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* site bar links, shared with the course map: back to the map, series name, district, Substack, Subscribe */
+.wide{max-width:1368px}
+@media(min-width:900px){.wide{padding:0 24px}}
+.bar-links{display:flex;align-items:center;gap:16px;margin-left:auto}
+.bar-links a{color:var(--ink);text-decoration:none;padding:2px 0;border-bottom:1px solid var(--hair)}
+.bar-links a:hover{border-bottom-color:var(--ink)}
+.bar-links .bar-sub{padding:3px 8px;border:1px solid var(--ink)}
+.bar-links .bar-sub:hover{background:var(--hover)}
+.bar .theme-switch{margin-left:6px}
+.bar-place{display:flex;flex:none;align-items:center;gap:12px;white-space:nowrap}
+.bar-back{color:var(--ink);text-decoration:none;padding:2px 0;border-bottom:1px solid var(--hair)}
+.bar-back:hover{text-decoration:none;border-bottom-color:var(--ink)}
+.bar-place .bar-title,.bar-district{padding-left:12px;border-left:1px solid var(--hair)}
+.bar-district{color:var(--grey)}
+@media(max-width:1023px){.bar-stack{display:none}}
+@media(max-width:879px){.bt-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(max-width:759px){.bd-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(max-width:520px){.bar-place .bar-title{display:none}}
+@media(max-width:360px){.bar-place .bar-district{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}}
+
+/* quest complete: the panel after Further resources; the stop marker and its stamp copy the course map's (map.css) */
+.quest{margin:96px 0 0;padding:26px 28px 28px;border:1.5px solid var(--ink)}
+.quest-head{display:flex;align-items:center;gap:20px}
+.q-mark{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;background:#FFE44D;color:#111;box-shadow:0 2px 0 var(--ink);font:500 14px/1 var(--mono);letter-spacing:-.02em}
+.quest.is-done .q-mark{background:linear-gradient(var(--mint),var(--mint)),var(--paper);color:var(--t-mint,var(--ink))}
+.quest .stamp{position:absolute;right:-13px;top:-14px;width:28px;height:28px;transform:rotate(-14deg);color:var(--t-mint,var(--ink));overflow:visible}
+.quest .st-bg{fill:var(--paper)}
+.quest .st-ring{fill:var(--mint);stroke:currentColor;stroke-width:1.6}
+.quest .st-in{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:1.6 2}
+.quest .st-tick{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.quest .stamp.land{animation:stamp-land .5s var(--ease) both}
+@keyframes stamp-land{0%{opacity:0;transform:rotate(-34deg) scale(2)}55%{opacity:1;transform:rotate(-14deg) scale(.86)}100%{transform:rotate(-14deg) scale(1)}}
+.quest-title{margin:0;font:800 25px/1.15 var(--sans);letter-spacing:-.02em}
+.quest-line{margin:6px 0 0;font:400 17px/1.5 var(--serif)}
+.quest-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:24px 0 0}
+.quest-stamp .qs-on,.quest.is-done .qs-off{display:none}
+.quest.is-done .qs-on{display:inline}
+.quest.is-done .btn.quest-stamp{background:var(--mint);color:var(--ink)}
+[data-theme=dark] .quest.is-done .btn.quest-stamp{background:var(--mint);color:var(--t-mint);border-color:var(--ink);box-shadow:none}
+.quest-map,.quest-next{font:500 14px/1.4 var(--mono)}
+.quest-note{margin:12px 0 0;font:400 12.5px/1.4 var(--mono);color:var(--grey)}
+.quest-next{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--hair)}
+@media(max-width:520px){.quest{padding:22px 18px 24px}.quest-head{gap:16px}.quest-title{font-size:22px}}
+
+/* checkpoints (course website): the start page lists them; each checkpoint page ends with a panel to mark it done (tutorial.js) */
+.cp-kick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:34px 0 0;font:400 12.5px/1.4 var(--mono);color:var(--grey)}
+.cp-kick a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair)}
+.cp-kick a:hover{border-bottom-color:var(--ink)}
+.cp-kick>span{padding-left:14px;border-left:1px solid var(--hair)}
+.cp-kick+.sec{margin-top:16px}
+.cp-sum{margin:0;font-size:17px}
+.cp-progress{display:flex;align-items:center;gap:12px;margin:18px 0 0;font:400 12.5px/1.3 var(--mono);color:var(--grey)}
+.cp-count{white-space:nowrap}
+.cp-track{flex:0 1 260px;height:10px;border:1.5px solid var(--ink);background:var(--paper)}
+.cp-fill{display:block;width:0;height:100%;background:var(--mint);transition:width .45s var(--ease)}
+.cp-list{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--hair)}
+main .cp-list li{margin:0;border-bottom:1px solid var(--hair)}
+.cp-list a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:16px;padding:13px 6px;color:var(--ink);text-decoration:none}
+.cp-list a:hover{background:var(--hover)}
+.cp-n{display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);font:500 13px/1 var(--mono)}
+.cp-list li.done .cp-n{background:var(--mint);color:var(--t-mint,var(--ink));font-size:0}
+.cp-list li.done .cp-n::before{content:"✓";font-size:16px;font-weight:700}
+.cp-t{font:700 17px/1.3 var(--sans);letter-spacing:-.01em}
+.cp-min{font:400 12.5px/1.3 var(--mono);color:var(--grey);white-space:nowrap}
+.cp-go{margin:26px 0 0}
+.btn.cp-start{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;background:#FFE44D;color:#111;border-color:#111;box-shadow:0 3px 0 var(--ink);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.cp-start:hover{background:#FFE44D;transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+.toc .cp-tn{display:inline-block;min-width:1.4em;color:var(--grey)}
+.toc li.done>a .cp-tn{color:var(--t-mint,var(--ink))}
+.toc li.done>a .cp-tn::before{content:"✓";display:inline-block;width:0;margin-left:-1.05em;margin-right:1.05em}
+.cp-end .cl{display:none}
+.cp-end[data-state=todo] .cl-todo,.cp-end[data-state=done] .cl-done,.cp-end[data-state=open] .cl-open,.cp-end[data-state=all] .cl-all{display:inline}
+.cp-end:not([data-state]) .cl-todo{display:inline}
+.cp-prev{margin:22px 0 0;font:500 14px/1.4 var(--mono)}
+.cp-prev+.quest-next{margin-top:10px}
+.cp-actions{margin-top:14px}
+.cp-end:not([data-state=all]) .cp-actions{display:none}
+@media(max-width:520px){.cp-list a{grid-template-columns:30px 1fr;gap:4px 12px}.cp-min{grid-column:2}.cp-n{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.cp-fill,.btn.cp-start{transition:none}.btn.cp-start:hover{transform:none}}
+
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap wide"><span class="bar-place"><a class="bar-back" href="../../"><span aria-hidden="true">←</span> Map</a><span class="bar-title">The Long Build<span class="bt-long"> · Technical Series</span></span><span class="bar-district">District 1<span class="bd-long"> · The Apprentice Workshop</span></span></span><nav class="bar-links" aria-label="The Long Build on Substack"><a class="bar-stack" href="https://gloriamu.substack.com/">Substack</a><a class="bar-sub" href="https://gloriamu.substack.com/subscribe">Subscribe</a></nav><button class="theme-switch" type="button" role="switch" aria-checked="false"><span class="ts-label">Dark<span class="ts-long"> mode</span></span><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span></span></button></div></header>
+<div class="wrap">
+<button class="btn toc-btn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+<nav class="toc" id="toc" aria-label="Contents"><p class="toc-title">Checkpoints</p><div class="toc-list"><span class="toc-fill" aria-hidden="true"></span><ol>
+<li class="h2 cp-home"><a href="../"><span>Start: LLM fundamentals and tool selection</span></a></li>
+<li class="h2" data-cp="how-a-model-writes-an-answer"><a href="../1-how-a-model-writes-an-answer/"><span><span class="cp-tn">1</span> How a model writes an answer</span></a></li>
+<li class="h2" data-cp="why-a-long-chat-gets-worse"><a href="../2-why-a-long-chat-gets-worse/"><span><span class="cp-tn">2</span> Why a long chat gets worse</span></a></li>
+<li class="h2" data-cp="why-ai-states-wrong-things-so-confidently"><a href="../3-why-ai-states-wrong-things-so-confidently/"><span><span class="cp-tn">3</span> Why AI states wrong things so confidently</span></a></li>
+<li class="h2" data-cp="how-to-catch-a-wrong-answer"><a href="../4-how-to-catch-a-wrong-answer/"><span><span class="cp-tn">4</span> How to catch a wrong answer</span></a></li>
+<li class="h2" data-cp="when-to-let-the-assistant-carry-out-a-whole-task"><a href="../5-when-to-let-the-assistant-carry-out-a-whole-task/"><span><span class="cp-tn">5</span> When to let the assistant carry out a whole task</span></a></li>
+<li class="h2" data-cp="which-model-to-use-and-how-hard-it-should-think"><a href="../6-which-model-to-use-and-how-hard-it-should-think/"><span><span class="cp-tn">6</span> Which model to use, and how hard it should think</span></a></li>
+<li class="h2" data-cp="does-it-matter-which-assistant-you-use"><a href="../7-does-it-matter-which-assistant-you-use/"><span><span class="cp-tn">7</span> Does it matter which assistant you use?</span></a></li>
+<li class="h2" data-cp="do-you-need-a-paid-plan"><a href="../8-do-you-need-a-paid-plan/"><span><span class="cp-tn">8</span> Do you need a paid plan?</span></a></li>
+<li class="h2" data-cp="when-you-need-images-video-or-voice"><a href="../9-when-you-need-images-video-or-voice/"><span><span class="cp-tn">9</span> When you need images, video or voice</span></a></li>
+<li class="h2" data-cp="can-you-run-a-model-on-your-own-computer"><a href="#can-you-run-a-model-on-your-own-computer"><span><span class="cp-tn">10</span> Can you run a model on your own computer?</span></a></li>
+<li class="h2" data-cp="mistakes-to-avoid-with-ai-assistants"><a href="../11-mistakes-to-avoid-with-ai-assistants/"><span><span class="cp-tn">11</span> Mistakes to avoid with AI assistants</span></a></li>
+</ol></div></nav>
+<div class="toc-scrim" hidden></div>
+<main class="cp-page" data-tid="D1.1" data-cps="[[&quot;how-a-model-writes-an-answer&quot;,&quot;../1-how-a-model-writes-an-answer/&quot;],[&quot;why-a-long-chat-gets-worse&quot;,&quot;../2-why-a-long-chat-gets-worse/&quot;],[&quot;why-ai-states-wrong-things-so-confidently&quot;,&quot;../3-why-ai-states-wrong-things-so-confidently/&quot;],[&quot;how-to-catch-a-wrong-answer&quot;,&quot;../4-how-to-catch-a-wrong-answer/&quot;],[&quot;when-to-let-the-assistant-carry-out-a-whole-task&quot;,&quot;../5-when-to-let-the-assistant-carry-out-a-whole-task/&quot;],[&quot;which-model-to-use-and-how-hard-it-should-think&quot;,&quot;../6-which-model-to-use-and-how-hard-it-should-think/&quot;],[&quot;does-it-matter-which-assistant-you-use&quot;,&quot;../7-does-it-matter-which-assistant-you-use/&quot;],[&quot;do-you-need-a-paid-plan&quot;,&quot;../8-do-you-need-a-paid-plan/&quot;],[&quot;when-you-need-images-video-or-voice&quot;,&quot;../9-when-you-need-images-video-or-voice/&quot;],[&quot;can-you-run-a-model-on-your-own-computer&quot;,&quot;../10-can-you-run-a-model-on-your-own-computer/&quot;],[&quot;mistakes-to-avoid-with-ai-assistants&quot;,&quot;../11-mistakes-to-avoid-with-ai-assistants/&quot;]]" data-cur="can-you-run-a-model-on-your-own-computer">
+<p class="cp-kick"><a href="../"><span aria-hidden="true">←</span> LLM fundamentals and tool selection</a><span>Checkpoint 10 of 11</span><span>about 3 min</span></p>
+<section class="sec" id="sec-can-you-run-a-model-on-your-own-computer" aria-labelledby="can-you-run-a-model-on-your-own-computer"><h1 class="cp-h1" id="can-you-run-a-model-on-your-own-computer">Can you run a model on your own computer?</h1>
+<p>Some AI models are free to download. So why do Claude and ChatGPT charge, and could you use a free model instead?</p>
+<p>A trained model is, in the end, a file documenting its weights. Anthropic, OpenAI and Google keep the weights of their main models to themselves and run the models in their own data centres. <span class="term">That is the <strong>provider's cloud</strong>: the data centres of the company that provides the assistant.</span> <span class="term">An <strong>open-weight model</strong> is a model whose company publishes the weights, so that anyone can download and run it.</span> <span class="term">A model that runs on your own computer is a <strong>local model</strong></span>, and your text stays there.</p>
+<p><span class="term">The catch is <strong>capability</strong>: what a model can do, as the index score measures it.</span> The most capable open-weight model <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">scores 47</a> and needs a data centre. Gemma 4 E4B, a Google model that fits a laptop, scores 5. Sonnet 5.5 on Claude's free plan scores 55, and Gemini 4 Hydrogen on Gemini's scores 54. <span class="key">So the free plans of Claude and Gemini give you a more capable model than any you can download.</span></p>
+<figure class="fig tbl"><table class="rtable ttable">
+<thead><tr><th scope="col"></th><th scope="col">Provider's model</th><th scope="col">Local model</th></tr></thead><tbody>
+<tr><th scope="row">Where your text goes</th><td data-label="Provider&#x27;s model">Over the internet to the provider's cloud</td><td data-label="Local model">It stays on your computer. <a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">Ollama</a>, an app that runs local models: "We don't see your prompts or data when you run locally."</td></tr>
+<tr><th scope="row">Capability (index score)</th><td data-label="Provider&#x27;s model">Up to 65</td><td data-label="Local model">5, for Gemma 4 E4B</td></tr>
+<tr><th scope="row">What comes with the model</th><td data-label="Provider&#x27;s model">The whole product: apps, tools, connectors, agent modes</td><td data-label="Local model">A chat window</td></tr>
+<tr><th scope="row">What you need</th><td data-label="Provider&#x27;s model">A browser or the assistant's app</td><td data-label="Local model">A Mac, a Windows PC or a Linux machine, with <a href="https://lmstudio.ai/docs/app/system-requirements" target="_blank" rel="noopener">16 GB of working memory (RAM) or more recommended</a></td></tr>
+<tr><th scope="row">Price</th><td data-label="Provider&#x27;s model">A free plan or a paid plan</td><td data-label="Local model">Free</td></tr>
+</tbody></table></figure>
+<p>So choose a local model for one reason: the text must not leave your computer.</p>
+<details class="more"><summary>Show how to try a local model</summary><div>
+<p>Open weight is often called open source, and the two are not the same. <span class="term"><strong>Open source</strong>, for an AI model, means that you get everything needed to study, change and rebuild it: <a href="https://opensource.org/ai/open-source-ai-definition" target="_blank" rel="noopener">the weights, the complete code used to train and run it, and detailed information about the training data</a>.</span> An open-weight model usually gives you only the first of the three: you can run it, but you cannot see how it was made. Its licence says what you may do with it, and <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B" target="_blank" rel="noopener">some licences restrict commercial use</a>.</p>
+<p>Whether an open-weight model is useful on your laptop depends on two properties: its capability and its size. <span class="term"><strong>Size</strong> is the number of weights in the model, counted in billions and written "B".</span> More weights can hold more of what training teaches, so the most capable models are very large, although size alone does not make a model capable. The whole model must also fit in your computer's RAM, not only on its disk. A laptop with 16 GB of RAM runs a model of up to about 12B comfortably, and one of 20B with nothing to spare.</p>
+<figure class="fig tbl"><table class="rtable">
+<thead><tr><th scope="col">Model</th><th scope="col">Company</th><th scope="col">Index score</th><th scope="col">Size</th><th scope="col">Fits a laptop with 16 GB of RAM?</th></tr></thead><tbody>
+<tr><th scope="row"><img class="logo" src="../assets/logos/kimi.png" alt="" width="20" height="20"><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro" target="_blank" rel="noopener">Kimi K3.1 Pro</a></th><td data-label="Company">Moonshot AI</td><td data-label="Index score">47</td><td data-label="Size">2,800B</td><td data-label="Fits a laptop with 16 GB of RAM?">No</td></tr>
+<tr><th scope="row"><img class="logo" src="../assets/logos/deepseek.png" alt="" width="20" height="20"><a href="https://ollama.com/search?q=deepseek" target="_blank" rel="noopener">DeepSeek V4.1 Flash</a></th><td data-label="Company">DeepSeek</td><td data-label="Index score">32</td><td data-label="Size">552B</td><td data-label="Fits a laptop with 16 GB of RAM?">No</td></tr>
+<tr><th scope="row"><img class="logo" src="../assets/logos/mistral.svg" alt="" width="20" height="20"><a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B" target="_blank" rel="noopener">Mistral Large 4</a></th><td data-label="Company">Mistral AI</td><td data-label="Index score">26</td><td data-label="Size">1,050B</td><td data-label="Fits a laptop with 16 GB of RAM?">No</td></tr>
+<tr><th scope="row"><img class="logo" src="../assets/logos/qwen.png" alt="" width="20" height="20"><a href="https://ollama.com/library/qwen4" target="_blank" rel="noopener">Qwen4 35B</a></th><td data-label="Company">Alibaba</td><td data-label="Index score">25</td><td data-label="Size">35B</td><td data-label="Fits a laptop with 16 GB of RAM?">No</td></tr>
+<tr><th scope="row"><img class="logo" src="../assets/logos/meta-ai.png" alt="" width="20" height="20"><a href="https://research.meta.ai/blog/muse-spark-open" target="_blank" rel="noopener">Muse Spark Open</a></th><td data-label="Company">Meta</td><td data-label="Index score">25</td><td data-label="Size">816B</td><td data-label="Fits a laptop with 16 GB of RAM?">No</td></tr>
+<tr><th scope="row"><img class="logo" src="../assets/logos/gemma.svg" alt="" width="20" height="20"><a href="https://ollama.com/library/gemma4/tags" target="_blank" rel="noopener">Gemma 4 E4B</a></th><td data-label="Company">Google</td><td data-label="Index score">5</td><td data-label="Size">A 7 to 10 GB file</td><td data-label="Fits a laptop with 16 GB of RAM?">Yes</td></tr>
+<tr><th scope="row"><img class="logo" src="../assets/logos/gemma.svg" alt="" width="20" height="20"><a href="https://ollama.com/library/gemma4/tags" target="_blank" rel="noopener">Gemma 4 31B</a></th><td data-label="Company">Google</td><td data-label="Index score">4</td><td data-label="Size">31B</td><td data-label="Fits a laptop with 16 GB of RAM?">No</td></tr>
+<tr><th scope="row"><img class="logo ink" src="../assets/logos/openai.svg" alt="" width="20" height="20"><a href="https://ollama.com/library/gpt-oss" target="_blank" rel="noopener">gpt-oss-120b</a></th><td data-label="Company">OpenAI</td><td data-label="Index score">4</td><td data-label="Size">120B</td><td data-label="Fits a laptop with 16 GB of RAM?">No</td></tr>
+</tbody></table><figcaption>Google gives no size in billions for Gemma 4 E4B, so the table shows its file size. Scores: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>. Sizes: each company's model page and <a href="https://ollama.com/library" target="_blank" rel="noopener">Ollama</a>.</figcaption></figure>
+<aside class="tip"><span class="box-label">Tip</span><p>To try a local model, install <a href="https://lmstudio.ai/docs/app" target="_blank" rel="noopener">LM Studio</a>, which gives it a chat window, or <a href="https://docs.ollama.com/quickstart" target="_blank" rel="noopener">Ollama</a>. On a Mac, LM Studio needs an Apple M-series chip and macOS 14 or newer. Start with a model that fits in 16 GB of RAM: <a href="https://ollama.com/library/gemma4/tags" target="_blank" rel="noopener">Gemma 4 E4B or Gemma 4 12B</a>, or <a href="https://ollama.com/library/qwen3.5" target="_blank" rel="noopener">Qwen3.5 9B</a>.</p></aside>
+</div></details>
+</section>
+
+</main>
+<section class="quest cp-end" id="quest" aria-labelledby="quest-title" data-id="D1.1" data-cp="can-you-run-a-model-on-your-own-computer">
+<div class="quest-head"><span class="q-mark" aria-hidden="true">10</span><div><h2 class="quest-title" id="quest-title" data-todo="Checkpoint 10 of 11">Checkpoint 10 of 11</h2><p class="quest-line"><span class="cl cl-todo">Finished this checkpoint? Mark it done to keep track of your progress.</span><span class="cl cl-done">Done. On to the next one when you are ready.</span></p></div></div>
+<p class="quest-actions"><button class="btn quest-stamp cp-mark" type="button" hidden><span class="qs-off">Mark checkpoint done</span><span class="qs-on">Checkpoint done</span></button></p>
+<div class="cp-progress"><span class="cp-track" aria-hidden="true"><span class="cp-fill"></span></span><span class="cp-count">0 of 11 checkpoints done</span></div>
+<p class="quest-note" role="status" hidden>Saved in this browser. Press the button again to remove the mark.</p>
+<p class="cp-prev"><a href="../9-when-you-need-images-video-or-voice/"><span aria-hidden="true">←</span> Previous: When you need images, video or voice</a></p>
+<p class="quest-next"><a href="../11-mistakes-to-avoid-with-ai-assistants/">Next checkpoint: Mistakes to avoid with AI assistants <span aria-hidden="true">→</span></a></p>
+</section>
+<div style="height:80px"></div>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- theme toggle (the head script sets data-theme before paint) ---------- */
+(function(){
+  var root=document.documentElement, btn=$('.theme-switch'), mq=window.matchMedia('(prefers-color-scheme: dark)');
+  var stored=function(){try{return localStorage.getItem('tlb-theme');}catch(e){return null;}};
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.setAttribute('aria-checked',t==='dark'?'true':'false');document.dispatchEvent(new Event('themechange'));}
+  apply(root.getAttribute('data-theme')==='dark'?'dark':'light');
+  if(btn)btn.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem('tlb-theme',t);}catch(e){}apply(t);});
+  var follow=function(e){if(!stored())apply(e.matches?'dark':'light');};
+  if(mq.addEventListener)mq.addEventListener('change',follow);else if(mq.addListener)mq.addListener(follow);
+})();
+var cssVar=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();};
+
+/* ---------- copy buttons on artefacts ---------- */
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);return ok;}
+$$('.artefact').forEach(function(box){
+  var b=$('.copy',box),c=$('pre code',box); if(!b||!c)return;
+  b.addEventListener('click',function(){
+    var t=c.textContent,done=function(){b.classList.add('sel');b.setAttribute('aria-label','Copied');clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('sel');b.setAttribute('aria-label','Copy to clipboard');},1600);};
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,function(){if(fallbackCopy(t))done();});else if(fallbackCopy(t))done();
+  });
+});
+
+/* ---------- token splitter: predict, then reveal ---------- */
+(function(){
+  var f=$('#token-splitter'); if(!f)return;
+  var picks=$$('.ts-pick .btn',f), rows=$$('.ts-row',f), verdict=$('.ts-verdict',f);
+  var vr=$('[data-v=right]',verdict), vw=$('[data-v=wrong]',verdict);
+  function reset(row){
+    $$('.ts-guess .btn',row).forEach(function(g){g.classList.remove('right','wrong');g.disabled=false;});
+    $('.chips',row).hidden=true; $('.ts-result',row).hidden=true;
+  }
+  function show(n){
+    picks.forEach(function(p){p.setAttribute('aria-pressed',p.dataset.s===n?'true':'false');});
+    rows.forEach(function(r){r.hidden=r.dataset.s!==n; if(r.dataset.s===n)reset(r);});
+    vr.hidden=true; vw.hidden=true;
+  }
+  picks.forEach(function(p){p.addEventListener('click',function(){show(p.dataset.s);});});
+  rows.forEach(function(r){
+    $$('.ts-guess .btn',r).forEach(function(g){g.addEventListener('click',function(){
+      var ok=g.hasAttribute('data-correct');
+      $$('.ts-guess .btn',r).forEach(function(x){x.disabled=true; if(x.hasAttribute('data-correct'))x.classList.add('right');});
+      if(!ok)g.classList.add('wrong');
+      g.disabled=false; $$('.ts-guess .btn',r).forEach(function(x){if(x.classList.contains('right')||x.classList.contains('wrong'))x.disabled=false;});
+      $('.chips',r).hidden=false; $('.ts-result',r).hidden=false;
+      vr.hidden=!ok; vw.hidden=ok;
+    });});
+  });
+  show('1');
+})();
+
+/* ---------- one answer, token by token ---------- */
+(function(){
+  var f=$('#one-answer'); if(!f)return;
+  var oa=$('.oa',f), btn=$('.oa-play',f), msg=$('.oa-msg',f), chips=$$('.p2 .chip',f), rows=$$('.cands li',f), toks=$$('.oa-reply .t',f), end=$('.oa-end',f);
+  var label0=btn.textContent, again=btn.dataset.again, timers=[], ran=false;
+  var full=msg.textContent;
+  oa.classList.add('js');
+  function clear(){timers.forEach(clearTimeout);timers=[];}
+  function at(ms,fn){timers.push(setTimeout(fn,ms));}
+  function finalState(){
+    msg.textContent=full; chips.forEach(function(c){c.style.visibility='visible';});
+    rows.forEach(function(r){r.classList.add('on');$('.cand.picked',r).classList.remove('wait');});
+    toks.forEach(function(t){t.style.visibility='visible';}); end.hidden=false;
+  }
+  function blank(){
+    msg.textContent=''; chips.forEach(function(c){c.style.visibility='hidden';});
+    rows.forEach(function(r){r.classList.remove('on');$('.cand.picked',r).classList.add('wait');});
+    toks.forEach(function(t){t.style.visibility='hidden';}); end.hidden=true;
+  }
+  function play(){
+    clear(); ran=true; btn.textContent=again;
+    if(reduce){finalState();return;}
+    blank(); var t=200;
+    for(var i=1;i<=full.length;i++){(function(i){at(t+i*28,function(){msg.textContent=full.slice(0,i);});})(i);}
+    t+=full.length*28+400;
+    chips.forEach(function(c,i){at(t+i*140,function(){c.style.visibility='visible';});});
+    t+=chips.length*140+500;
+    rows.forEach(function(r,i){
+      at(t,function(){r.classList.add('on');});
+      at(t+700,function(){$('.cand.picked',r).classList.remove('wait');toks[i].style.visibility='visible';});
+      t+=1250;
+    });
+    at(t,function(){end.hidden=false;});
+  }
+  btn.addEventListener('click',play);
+  btn.textContent=label0;
+  if(reduce){finalState();return;}
+  blank(); msg.textContent=full;
+  chips.forEach(function(c){c.style.visibility='visible';});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();if(!ran)play();}});},{threshold:.5});io.observe(f);}
+  else finalState();
+})();
+
+/* ---------- the desk fills up ---------- */
+(function(){
+  var f=$('#desk'); if(!f)return;
+  var NS='http://www.w3.org/2000/svg', box=$('.dk-draw',f), svg=$('svg',box), range=$('#dk-n'), out=$('#dk-nv');
+  var L={instr:$('[data-l=instr]',box),msg:$('[data-l=msg]',box),pile:$('[data-l=pile]',box),hand:$('[data-l=hand]',box)};
+  var dd=$$('.dk-read dd',f), lab=$('.dk-ctl label',f);
+  var n=+range.value, handoff=false;
+  var C30=Math.cos(Math.PI/6), PAPER, INK, MID, PINK;
+  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+  var rng=function(seed){var s=seed;return function(){s=(s*16807)%2147483647;return s/2147483647;};};
+  var mix=function(a,b,t){var h=function(c){return [1,3,5].map(function(i){return parseInt(c.substr(i,2),16);});};var A=h(a),B=h(b);return '#'+A.map(function(v,i){return Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0');}).join('');};
+  var pstr=function(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');};
+  function el(tag,at){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e;}
+  function place(lb,x,top,show){lb.hidden=!show; if(!show)return; lb.style.left=(x/box.clientWidth*100)+'%'; lb.style.top=top+'px';}
+  function draw(){
+    PAPER=cssVar('--paper');INK=cssVar('--ink');MID=cssVar('--hover');PINK=cssVar('--pinkf');
+    var W=Math.max(260,box.clientWidth); var narrow=W<420;
+    Object.keys(L).forEach(function(k){L[k].classList.toggle('narrow',narrow);});
+    var fs=narrow?12:13; L.instr.style.fontSize=L.msg.style.fontSize=L.pile.style.fontSize=L.hand.style.fontSize=fs+'px';
+    var s=narrow?14:clamp(W/19,18,26), t=narrow?.8:1.25, DX=6.2,DY=4.2,leg=narrow?1.1:1.8;
+    var N=(handoff&&n===1)?3:2*n;
+    var labW=narrow?Math.min(118,W*.36):Math.min(236,W*.4);
+    Object.keys(L).forEach(function(k){L[k].style.maxWidth=narrow&&k!=='pile'&&k!=='hand'?(labW-2)+'px':'';});
+    var ox=labW+DY*C30*s+8;
+    var oy=Math.round(Math.max(N*t,30)+(narrow?50:56)+(n>30&&!handoff?24:0));
+    var H=Math.ceil(oy+(DX+DY)/2*s+leg*s+8);
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var P=function(x,y,z){return [ox+(x-y)*C30*s, oy+(x+y)*.5*s-(z||0)*s];};
+    var face=function(a,fill,stroke,sw){return el('polygon',{points:pstr(a),fill:fill,stroke:stroke||INK,'stroke-width':sw||1.5,'stroke-linejoin':'round'});};
+    var bx=function(x0,y0,z0,x1,y1,z1){face([P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)],PAPER);face([P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)],PAPER);face([P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)],PAPER);};
+    bx(.25,.25,-leg,.42,DY-.25,-.16);bx(DX-.42,.25,-leg,DX-.25,DY-.25,-.16);bx(0,0,-.16,DX,DY,0);
+    var tz=t/s,x0=1.9,x1=4.1,y0=.55,y1=3.65,cx=(x0+x1)/2,cy=(y0+y1)/2,thin=N>14;
+    var fade=handoff?0:clamp((N-60)/80,0,.45), topC=null,botC=null;
+    for(var i=0;i<N;i++){
+      var r=rng(977+i*131);r();var jx=(r()-.5)*.2,jy=(r()-.5)*.2,rot=(r()-.5)*(i===N-1?.14:.1);
+      var c=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(function(p){var X=p[0]-cx,Y=p[1]-cy;return [cx+jx+X*Math.cos(rot)-Y*Math.sin(rot),cy+jy+X*Math.sin(rot)+Y*Math.cos(rot)];});
+      var kind=i===0?'i':(i===N-1?'n':((handoff&&n===1)?'h':(i%2?'m':'a')));
+      var base=kind==='i'?PAPER:kind==='n'?PINK:kind==='h'?PINK:kind==='m'?MID:PAPER;
+      var top=i===N-1, fill=top?base:mix(base,PAPER,fade), stroke=top?INK:mix(INK,PAPER,fade*.9), sw=top?1.5:(thin?.5:1);
+      var z0=i*tz,z1=(i+1)*tz;
+      face([P(c[3][0],c[3][1],z0),P(c[2][0],c[2][1],z0),P(c[2][0],c[2][1],z1),P(c[3][0],c[3][1],z1)],fill,stroke,sw);
+      face([P(c[1][0],c[1][1],z0),P(c[2][0],c[2][1],z0),P(c[2][0],c[2][1],z1),P(c[1][0],c[1][1],z1)],fill,stroke,sw);
+      face(c.map(function(p){return P(p[0],p[1],z1);}),fill,stroke,sw);
+      if(top)topC=c; if(i===0)botC=c;
+    }
+    var sc=box.clientWidth/W, lx=ox-DY*C30*s-8, lh=fs*1.3;
+    var lead=function(pt,ym){el('polyline',{points:pstr([[lx+4,ym],[lx+14,ym],pt]),fill:'none',stroke:INK,'stroke-width':1});el('circle',{cx:pt[0],cy:pt[1],r:2.2,fill:INK});};
+    var bp=P(botC[3][0]+.06,botC[3][1]-.04,tz*.5), tp=P((topC[0][0]+topC[3][0])/2,(topC[0][1]+topC[3][1])/2,N*tz);
+    var hs=handoff&&n===1, by=P(0,DY,0)[1]+fs*1.4, ty=Math.min(tp[1]-6,by-(narrow?(hs?5.4:3.6):(hs?3.4:2.6))*fs);
+    var twoL=narrow?2:1;
+    lead(tp,ty+(twoL*lh)/2-2); place(L.msg,lx,(ty-2)*sc,true);
+    lead(bp,by+(twoL*lh)/2-2); place(L.instr,lx,(by-2)*sc,true);
+    if(hs){var mp=P(cx,cy+1.2,tz*1.5),my=ty+twoL*lh+(narrow?4:lh*.6);lead(mp,my+lh/2-2);place(L.hand,lx,(my-2)*sc,true);} else place(L.hand,0,0,false);
+    if(!handoff&&n>30){
+      var yy=oy-N*t-(narrow?44:34), top2=P((topC[1][0]+topC[2][0])/2,(topC[1][1]+topC[2][1])/2,N*tz);
+      el('polyline',{points:pstr([[W-60,yy+lh*(narrow?2:1)+2],[top2[0],top2[1]-4]]),fill:'none',stroke:INK,'stroke-width':1,'stroke-dasharray':'2 3'});
+      place(L.pile,W-4,yy*sc,true);
+    } else place(L.pile,0,0,false);
+  }
+  function read(){
+    out.textContent=n; range.setAttribute('aria-valuetext',n+'');
+    dd[0].textContent=n===1?dd[0].dataset.at1:dd[0].dataset.above;
+    if(handoff&&n===1)dd[1].textContent=dd[1].dataset.hand;
+    else if(n===1)dd[1].textContent=dd[1].dataset.at1;
+    else dd[1].textContent=dd[1].dataset.above.replace('[2n]',2*n).replace(/\[n−1\]/g,n-1);
+    dd[2].textContent=n<=10?dd[2].dataset.r1:(n<=30?dd[2].dataset.r2:dd[2].dataset.r3);
+  }
+  function update(){draw();read();}
+  range.addEventListener('input',function(){handoff=false;n=+range.value;update();});
+  $('.dk-new',f).addEventListener('click',function(){handoff=true;n=1;range.value=1;update();});
+  var lw=0;window.addEventListener('resize',function(){if(box.clientWidth!==lw){lw=box.clientWidth;draw();}});
+  document.addEventListener('themechange',draw);
+  update();
+})();
+
+/* ---------- two tabs: grounding (D1.1), two briefs (D1.2) ---------- */
+$$('#grounding-test, #two-briefs').forEach(function(f){
+  var tabs=$$('[role=tab]',f), panels=$$('[role=tabpanel]',f);
+  function sel(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;panels[k].hidden=!on;});if(focus)tabs[i].focus();}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(i,false);});
+    t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight')j=(i+1)%tabs.length;if(k==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(k==='Home')j=0;if(k==='End')j=tabs.length-1;if(j!==null){e.preventDefault();sel(j,true);}});
+  });
+  sel(0,false);
+});
+
+/* ---------- chat and agent loops ---------- */
+(function(){
+  var f=$('#chat-or-agent'); if(!f)return;
+  var btn=$('.ca-play',f), before=$('[data-line=before]',f), after=$$('[data-line=after]',f);
+  var chat=$$('[data-loop=chat] .ca-box',f), agent=$$('[data-loop=agent] .ca-box',f);
+  var seqC=[0,1,2,3,0,1,2,3,0,1], seqA=[0,1,2,3,4,1,2,3,4,5], timers=[];
+  var byK=function(list,k){return list.filter(function(b){return +b.dataset.k===k;})[0];};
+  function clear(){timers.forEach(clearTimeout);timers=[];chat.concat(agent).forEach(function(b){b.classList.remove('on');});}
+  function showAfter(on){after.forEach(function(p){p.hidden=!on;});before.hidden=on;}
+  function play(){
+    clear(); showAfter(false);
+    if(reduce){showAfter(true);return;}
+    btn.disabled=true;
+    seqC.forEach(function(c,i){timers.push(setTimeout(function(){
+      chat.concat(agent).forEach(function(b){b.classList.remove('on');});
+      byK(chat,c).classList.add('on'); byK(agent,seqA[i]).classList.add('on');
+    },i*900));});
+    timers.push(setTimeout(function(){chat.concat(agent).forEach(function(b){b.classList.remove('on');});showAfter(true);btn.disabled=false;},seqC.length*900+200));
+  }
+  btn.addEventListener('click',play);
+  showAfter(false);
+})();
+
+/* ---------- worked example stepper ---------- */
+(function(){
+  var f=$('#worked-example'); if(!f)return;
+  var we=$('.we',f), steps=$$('.we-step',f), dots=$$('.we-dots li',f), back=$('.we-back',f), next=$('.we-next',f);
+  var nextLabel=next.textContent, last=next.dataset.last, i=0;
+  we.classList.add('js');
+  function show(k,focus){
+    i=k; steps.forEach(function(s,j){s.classList.toggle('on',j===i);}); dots.forEach(function(d,j){d.classList.toggle('on',j<=i);});
+    back.disabled=i===0; next.textContent=i===steps.length-1?last:nextLabel;
+    if(focus){var h=$('h3',steps[i]);h.setAttribute('tabindex','-1');h.focus({preventScroll:true});f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+  }
+  back.addEventListener('click',function(){if(i>0)show(i-1,true);});
+  next.addEventListener('click',function(){show(i===steps.length-1?0:i+1,true);});
+  show(0,false);
+})();
+
+/* ---------- can you check it: predict, then reveal ---------- */
+(function(){
+  var f=$('#can-you-check-it'); if(!f)return;
+  var items=$$('.ck-item',f), dots=$$('.we-dots li',f), next=$('.ck-next',f), end=$('.ck-end',f);
+  var nextLabel=next.textContent, last=next.dataset.last, i=0;
+  function show(k){
+    i=k;
+    items.forEach(function(it,j){
+      it.hidden=j!==i; if(j!==i)return;
+      $$('.ts-guess .btn',it).forEach(function(g){g.classList.remove('right','wrong');g.disabled=false;});
+      $('.ck-reveal',it).hidden=true; $$('.ck-v',it).forEach(function(v){v.hidden=true;});
+    });
+    dots.forEach(function(d,j){d.classList.toggle('on',j<=i);});
+    end.hidden=true; next.textContent=nextLabel; next.disabled=true;
+  }
+  items.forEach(function(it,j){
+    $$('.ts-guess .btn',it).forEach(function(g){g.addEventListener('click',function(){
+      if(!$('.ck-reveal',it).hidden)return;
+      var ok=g.hasAttribute('data-correct');
+      g.classList.add(ok?'right':'wrong');
+      $$('.ts-guess .btn',it).forEach(function(x){if(x!==g)x.disabled=true;});
+      $('[data-v=right]',it).hidden=!ok; $('[data-v=wrong]',it).hidden=ok; $('.ck-reveal',it).hidden=false;
+      next.disabled=false;
+      if(j===items.length-1){end.hidden=false;next.textContent=last;}
+    });});
+  });
+  next.addEventListener('click',function(){show(i===items.length-1?0:i+1);$('.ts-guess .btn',items[i]).focus();});   // Next is disabled again, so focus moves to the new criterion
+  show(0);
+})();
+
+/* ---------- the same request, with and without the expert term ---------- */
+(function(){
+  var f=$('#expert-terms'); if(!f)return;
+  var picks=$$('.ts-pick .btn',f), panels=$$('.xt-panel',f);
+  function show(t){
+    picks.forEach(function(p){p.setAttribute('aria-pressed',p.dataset.t===t?'true':'false');});
+    panels.forEach(function(p){p.hidden=p.dataset.t!==t;});
+  }
+  picks.forEach(function(p){p.addEventListener('click',function(){show(p.dataset.t);});});
+  show(picks[0].dataset.t);
+})();
+
+/* ---------- keep, drop or change: flip cards with a guess ---------- */
+(function(){
+  var f=$('#keep-drop-change'); if(!f)return;
+  var list=$('.fc-cards',f), cards=$$('.fc',f), end=$('.fc-end',f), score=$('.fc-score',f), again=$('.fc-again',f), tpl=score.dataset.template;
+  list.classList.add('js');
+  function face(c,back){   // the face turned away is hidden from keyboard and screen readers
+    c.classList.toggle('on',back);
+    [$('.fc-front',c),$('.fc-back',c)].forEach(function(x,i){var hide=(i===0)===back;x.setAttribute('aria-hidden',hide?'true':'false');if(hide)x.setAttribute('inert','');else x.removeAttribute('inert');});
+  }
+  function check(){
+    var done=cards.filter(function(c){return c.hasAttribute('data-got');});
+    if(done.length<cards.length)return;
+    score.textContent=tpl.replace('[n]',done.filter(function(c){return c.getAttribute('data-got')==='1';}).length);
+    end.hidden=false;
+  }
+  function reset(){
+    cards.forEach(function(c){
+      c.removeAttribute('data-got');
+      $$('.fc-btns .btn',c).forEach(function(b){b.classList.remove('right','wrong');b.disabled=false;});
+      var p=$('.fc-pick',c); p.textContent=''; p.className='fc-pick';
+      face(c,false);
+    });
+    score.textContent=''; end.hidden=true;
+  }
+  cards.forEach(function(c){
+    var btns=$$('.fc-btns .btn',c);
+    btns.forEach(function(b){b.addEventListener('click',function(){
+      if(!c.hasAttribute('data-got')){   // the first guess counts; the right answer shows mint, a wrong guess pink
+        var ok=b.hasAttribute('data-correct'); c.setAttribute('data-got',ok?'1':'0');
+        btns.forEach(function(x){if(x.hasAttribute('data-correct'))x.classList.add('right');else if(x!==b)x.disabled=true;});
+        if(!ok)b.classList.add('wrong');
+        var p=$('.fc-pick',c); p.textContent=b.dataset.g; p.classList.add(ok?'right':'wrong');
+        check();
+      }
+      face(c,true); $('.fc-turn',c).focus({preventScroll:true});
+    });});
+    $('.fc-turn',c).addEventListener('click',function(){face(c,false);var t=$('.fc-btns .btn.wrong',c)||$('.fc-btns .btn.right',c);if(t)t.focus({preventScroll:true});});
+  });
+  again.addEventListener('click',function(){reset();$('.fc-btns .btn',cards[0]).focus({preventScroll:true});});
+  reset();
+})();
+
+/* ---------- decode the delusion: rows decode into a stretch goal and a built-in check ---------- */
+(function(){
+  var f=$('#decode-the-delusion'); if(!f)return;
+  var rows=$$('button.dd-row',f), all=$('.dd-all',f), sets=$$('.dd-rows',f), sw=$$('.dd-switch .btn',f), timers=[];
+  function set(r,on){r.classList.toggle('on',on);r.setAttribute('aria-pressed',on?'true':'false');}
+  rows.forEach(function(r){r.addEventListener('click',function(){set(r,!r.classList.contains('on'));});});
+  all.addEventListener('click',function(){
+    timers.forEach(clearTimeout); timers=[];
+    rows.forEach(function(r,i){if(reduce)set(r,true);else timers.push(setTimeout(function(){set(r,true);},i*260));});
+  });
+  sw.forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.set;
+    sw.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    sets.forEach(function(s){s.hidden=s.dataset.set!==k;});
+    all.disabled=k!=='her';   // the rows for your job come decoded
+  });});
+})();
+
+/* ---------- the altitude ladder: Back and Next stop at the ends ---------- */
+(function(){
+  var f=$('#altitude-ladder'); if(!f)return;
+  var rungs=$$('.ld-rung',f), panels=$$('.ld-panel',f), back=$('.ld-back',f), next=$('.ld-next',f), i=0;
+  function show(k){
+    i=k;
+    rungs.forEach(function(r,j){r.classList.toggle('on',j===i);r.classList.toggle('past',j<i);if(j===i)r.setAttribute('aria-current','step');else r.removeAttribute('aria-current');});
+    panels.forEach(function(p,j){p.hidden=j!==i;});
+    back.disabled=i===0; next.disabled=i===rungs.length-1;
+  }
+  back.addEventListener('click',function(){if(i>0){show(i-1);if(back.disabled)next.focus();}});
+  next.addEventListener('click',function(){if(i<rungs.length-1){show(i+1);if(next.disabled)back.focus();}});
+  show(0);
+})();
+
+/* ---------- your setup: two option rows set three lists ---------- */
+(function(){
+  var f=$('#your-setup'); if(!f)return;
+  var opts=$$('.su-opt',f), sets=$$('.su-set',f), st={m:'A',s:'1'};
+  function show(){
+    opts.forEach(function(o){o.setAttribute('aria-pressed',st[o.dataset.k]===o.dataset.v?'true':'false');});
+    sets.forEach(function(s){s.hidden=s.dataset.c!==st.m+st.s;});
+  }
+  opts.forEach(function(o){o.addEventListener('click',function(){st[o.dataset.k]=o.dataset.v;show();});});
+  show();
+})();
+
+/* ---------- side contents: scroll-spy, progress, slide-in panel ---------- */
+(function(){
+  var nav=$('#toc'),btn=$('.toc-btn'),scrim=$('.toc-scrim'); if(!nav)return;
+  var links=$$('a[href^="#"]',nav), heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var wide=window.matchMedia('(min-width:1400px)'), last=0, timer=0;
+  function spy(){
+    var y=window.innerHeight*0.3,cur=-1;
+    heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top<=y)cur=i;});
+    links.forEach(function(a,i){var on=i===cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+    var d=document.documentElement,max=d.scrollHeight-window.innerHeight;
+    d.style.setProperty('--p',(max>0?Math.min(100,Math.max(0,window.scrollY/max*100)):0).toFixed(1)+'%');
+  }
+  function onScroll(){var now=Date.now();clearTimeout(timer);if(now-last>80){last=now;spy();}else timer=setTimeout(spy,90);}
+  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); spy();
+  function open(){nav.classList.add('open');btn.setAttribute('aria-expanded','true');scrim.hidden=false;var a=$('a',nav);if(a)a.focus();}
+  function close(back){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');scrim.hidden=true;if(back)btn.focus();}
+  btn.addEventListener('click',function(){nav.classList.contains('open')?close(true):open();});
+  scrim.addEventListener('click',function(){close(true);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open'))close(true);});
+  links.forEach(function(a){a.addEventListener('click',function(){if(!wide.matches)close(false);});});
+  if(wide.addEventListener)wide.addEventListener('change',function(){close(false);});
+})();
+/* ---------- quest complete: stamp this stop as done; the course map reads the same list (localStorage 'tlb-done', JSON array of ids) ---------- */
+(function(){
+  var q=$('#quest'); if(!q||q.classList.contains('cp-end'))return;   /* a checkpoint page has its own panel (below) */
+  var id=q.getAttribute('data-id'), btn=$('.quest-stamp',q), mark=$('.q-mark',q), note=$('.quest-note',q), KEY='tlb-done', mem=null;
+  var STAMP='<svg class="stamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="st-bg" cx="12" cy="12" r="10.6"/><circle class="st-ring" cx="12" cy="12" r="10.6"/><circle class="st-in" cx="12" cy="12" r="7.7"/><path class="st-tick" d="M8 12.4l2.8 2.9 5.4-6.1"/></svg>';
+  function read(){if(mem)return mem;try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+  /* ids began with the letter S before districts were named; keep the reader's stamps under the new ids, which begin with D (the map does the same) */
+  (function(){var a=read(),b=a.map(function(x){return typeof x==='string'?x.replace(/^S(?=\d+\.\d+$)/,'D'):x;}).filter(function(x,i,all){return all.indexOf(x)===i;});
+    if(JSON.stringify(a)!==JSON.stringify(b)){try{localStorage.setItem(KEY,JSON.stringify(b));}catch(e){mem=b;}}})();
+  function show(d,land){
+    var st=$('.stamp',mark);
+    q.classList.toggle('is-done',d); note.hidden=!d;   // the button's label says the state
+    if(d&&!st){mark.insertAdjacentHTML('beforeend',STAMP);if(land&&!reduce)$('.stamp',mark).classList.add('land');}
+    if(!d&&st)st.remove();
+  }
+  btn.hidden=false;
+  btn.addEventListener('click',function(){
+    var d=!q.classList.contains('is-done'), a=read().filter(function(x){return x!==id;});
+    if(d)a.push(id);   // the newest stamp goes last: the map lands it when it opens
+    try{localStorage.setItem(KEY,JSON.stringify(a));mem=null;}catch(e){mem=a;}
+    show(d,true);
+  });
+  show(read().indexOf(id)>=0,false);
+  window.addEventListener('storage',function(e){if(e.key===KEY)show(read().indexOf(id)>=0,false);});
+})();
+/* ---------- checkpoints (course website): the reader marks each checkpoint done.
+   localStorage 'tlb-progress' = {"D1.2": [checkpoint ids]}. When every checkpoint is marked, the stop's id goes into 'tlb-done',
+   which the map reads; when one is unmarked, it comes out again. A stop stamped before checkpoints existed counts as all marked. ---------- */
+(function(){
+  var m=$('main[data-cps]'); if(!m)return;
+  var tid=m.getAttribute('data-tid'), list=JSON.parse(m.getAttribute('data-cps')), ids=list.map(function(x){return x[0];}), N=ids.length;
+  var PK='tlb-progress', DK='tlb-done', memP=null, memD=null, q=$('.cp-end');
+  var STAMP='<svg class="stamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="st-bg" cx="12" cy="12" r="10.6"/><circle class="st-ring" cx="12" cy="12" r="10.6"/><circle class="st-in" cx="12" cy="12" r="7.7"/><path class="st-tick" d="M8 12.4l2.8 2.9 5.4-6.1"/></svg>';
+  function get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+  function readP(){var o=memP||get(PK);return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}
+  function readD(){var a=memD||get(DK);return Array.isArray(a)?a.map(function(x){return typeof x==='string'?x.replace(/^S(?=\d+\.\d+$)/,'D'):x;}):[];}
+  function marked(){
+    var a=readP()[tid];
+    if(!Array.isArray(a))a=readD().indexOf(tid)>=0?ids.slice():[];
+    return ids.filter(function(x){return a.indexOf(x)>=0;});
+  }
+  function save(a){
+    var p=readP(), d=readD(), had=d.indexOf(tid)>=0, all=a.length===N;
+    p[tid]=a; if(put(PK,p))memP=null; else memP=p;
+    if(all&&!had)d.push(tid);   /* the newest stamp goes last: the map lands it when it opens */
+    if(!all&&had)d=d.filter(function(x){return x!==tid;});
+    if(all!==had){if(put(DK,d))memD=null; else memD=d;}
+  }
+  function render(land){
+    var a=marked(), n=a.length, first=-1, i;
+    if((n===N)!==(readD().indexOf(tid)>=0))save(a);   /* marks changed in another tab: keep the map's stamp in step */
+    for(i=0;i<N;i++)if(a.indexOf(ids[i])<0){first=i;break;}
+    $$('li[data-cp]').forEach(function(li){li.classList.toggle('done',a.indexOf(li.getAttribute('data-cp'))>=0);});
+    $$('.cp-fill').forEach(function(f){f.style.width=(n/N*100).toFixed(1)+'%';});
+    $$('.cp-count').forEach(function(c){c.textContent=n+' of '+N+' checkpoints done';});
+    var go=$('.cp-start');
+    if(go){
+      var to=first<0?0:first;
+      go.setAttribute('href',list[to][1]);
+      go.firstChild.nodeValue=(first<0?'Read again from checkpoint 1':n?'Continue with checkpoint '+(first+1):'Start checkpoint 1')+' ';
+    }
+    if(!q)return;
+    var me=q.getAttribute('data-cp'), d=a.indexOf(me)>=0, mark=$('.q-mark',q), st=$('.stamp',mark), last=q.hasAttribute('data-last'), state;
+    q.classList.toggle('is-done',d); $('.quest-note',q).hidden=!d; $('.cp-mark',q).setAttribute('aria-pressed',d?'true':'false');
+    if(d&&!st){mark.insertAdjacentHTML('beforeend',STAMP);if(land&&!reduce)$('.stamp',mark).classList.add('land');}
+    if(!d&&st)st.remove();
+    if(last){
+      state=n===N?'all':d?'open':'todo';
+      var t=$('.quest-title',q); t.textContent=state==='all'?'Quest complete':t.getAttribute('data-todo');
+      var open=$('.cp-open',q);
+      if(open)open.innerHTML=list.map(function(x,j){return a.indexOf(x[0])<0?'<a href="'+x[1]+'">checkpoint '+(j+1)+'</a>':'';}).filter(Boolean).join(', ');
+    }else state=d?'done':'todo';
+    q.setAttribute('data-state',state);
+  }
+  if(q){
+    var btn=$('.cp-mark',q); btn.hidden=false;
+    btn.addEventListener('click',function(){
+      var me=q.getAttribute('data-cp'), a=marked().filter(function(x){return x!==me;});
+      if(!q.classList.contains('is-done'))a.push(me);
+      save(ids.filter(function(x){return a.indexOf(x)>=0;}));
+      render(true);
+    });
+  }
+  render(false);
+  window.addEventListener('storage',function(e){if(e.key===PK||e.key===DK)render(false);});
+  window.addEventListener('pageshow',function(e){if(e.persisted)render(false);});
+})();
+})();
+
+</script>
+</body>
+</html>
