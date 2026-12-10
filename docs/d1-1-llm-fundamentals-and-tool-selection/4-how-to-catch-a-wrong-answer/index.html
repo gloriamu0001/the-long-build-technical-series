@@ -2,28 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to catch a wrong answer · Checkpoint 4 of 11 · LLM fundamentals and tool selection</title>
+<title>4. How to catch a made‑up answer in three steps · LLM fundamentals and tool selection</title>
 <meta name="description" content="Why AI assistants forget, make things up and run out of usage, and how to choose a model, an assistant and a plan: Claude, ChatGPT or Gemini, free or $20.">
 <link rel="canonical" href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/4-how-to-catch-a-wrong-answer/">
 <meta property="og:url" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/4-how-to-catch-a-wrong-answer/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How to catch a wrong answer · Checkpoint 4 of 11 · LLM fundamentals and tool selection">
+<meta property="og:title" content="4. How to catch a made‑up answer in three steps · LLM fundamentals and tool selection">
 <meta property="og:description" content="Why AI assistants forget, make things up and run out of usage. Then six choices: the model, chat or agent, Claude, ChatGPT or Gemini, the plan and more.">
 <meta property="og:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/visual/cover-og-c.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How to catch a wrong answer · Checkpoint 4 of 11 · LLM fundamentals and tool selection">
+<meta name="twitter:title" content="4. How to catch a made‑up answer in three steps · LLM fundamentals and tool selection">
 <meta name="twitter:description" content="Why AI assistants forget, make things up and run out of usage. Then six choices: the model, chat or agent, Claude, ChatGPT or Gemini, the plan and more.">
 <meta name="twitter:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/visual/cover-og-c.png">
 <script>(function(){var s=null;try{s=localStorage.getItem('tlb-theme');}catch(e){}var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</script>
-<link rel="stylesheet" href="../../fonts.css">
+<link rel="prefetch" href="../5-when-to-let-the-assistant-carry-out-a-whole-task/">
+<link rel="preload" href="../../fonts/source-serif-4-normal-400-600.8e38e3fb.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(../../fonts/schibsted-grotesk-normal-400-900.e3b56e90.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400;font-display:swap;src:url(../../fonts/source-serif-4-italic-400.bdd0e2a0.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 600;font-display:swap;src:url(../../fonts/source-serif-4-normal-400-600.8e38e3fb.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/ibm-plex-mono-normal-400.52de7009.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../../fonts/ibm-plex-mono-normal-500.f17f5194.woff2) format('woff2')}
+@font-face{font-family:'TLB Serif Fallback';font-weight:400 500;src:local('Georgia');size-adjust:107.4%}
+@font-face{font-family:'TLB Serif Fallback';font-weight:600 900;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:93.5%}
+@font-face{font-family:'TLB Sans Fallback';font-weight:400 600;src:local('Helvetica Neue'),local('HelveticaNeue'),local('Arial'),local('ArialMT');size-adjust:103.2%}
+@font-face{font-family:'TLB Sans Fallback';font-weight:700;src:local('Helvetica Neue Bold'),local('HelveticaNeue-Bold'),local('Arial Bold'),local('Arial-BoldMT');size-adjust:101.7%}
+@font-face{font-family:'TLB Sans Fallback';font-weight:800;src:local('Helvetica Neue Bold'),local('HelveticaNeue-Bold'),local('Arial Bold'),local('Arial-BoldMT');size-adjust:103.5%}
+@font-face{font-family:'TLB Sans Fallback';font-weight:900;src:local('Helvetica Neue Bold'),local('HelveticaNeue-Bold'),local('Arial Bold'),local('Arial-BoldMT');size-adjust:105.2%}
+
 
 /* ===== Base: design direction C ("Marked up"); element system: design/element-styles.md ===== */
 :root{--ink:#111111;--paper:#ffffff;--hover:#ECECEA;--you:#FFF0F5;--ink2:#333333;--mute:#8A8A8A;--hair2:#E4E4E4;--obj-hover:#FFF6B8;--pinkf:#FFC9DB;--scrim:rgba(17,17,17,.28);--grey:#5A5A5A;--hair:#D9D9D9;--yel:#FFE44D;--mint:#BDF0CB;--pink:#FFC9DB;--ground:#E9E9E5;
---sans:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;--serif:'Source Serif 4',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+--sans:'Schibsted Grotesk','TLB Sans Fallback','Helvetica Neue',Arial,sans-serif;--serif:'Source Serif 4','TLB Serif Fallback',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
 --ease:cubic-bezier(.2,.7,.2,1)}
 @property --mk{syntax:'<color>';inherits:false;initial-value:transparent}
 *{box-sizing:border-box}
@@ -436,10 +450,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
 .map:has(.map-svg a[href="#why-ai-states-wrong-things-so-confidently"]:hover) .ql[href="#why-ai-states-wrong-things-so-confidently"]{background:var(--yel);color:var(--mark-ink)}
 .map:has(.ql[href="#how-to-catch-a-wrong-answer"]:is(:hover,:focus-visible)) .map-svg a[href="#how-to-catch-a-wrong-answer"] .ol{opacity:1}
 .map:has(.map-svg a[href="#how-to-catch-a-wrong-answer"]:hover) .ql[href="#how-to-catch-a-wrong-answer"]{background:var(--yel);color:var(--mark-ink)}
-.map:has(.ql[href="#which-model-to-use-and-how-hard-it-should-think"]:is(:hover,:focus-visible)) .map-svg a[href="#which-model-to-use-and-how-hard-it-should-think"] .ol{opacity:1}
-.map:has(.map-svg a[href="#which-model-to-use-and-how-hard-it-should-think"]:hover) .ql[href="#which-model-to-use-and-how-hard-it-should-think"]{background:var(--yel);color:var(--mark-ink)}
 .map:has(.ql[href="#when-to-let-the-assistant-carry-out-a-whole-task"]:is(:hover,:focus-visible)) .map-svg a[href="#when-to-let-the-assistant-carry-out-a-whole-task"] .ol{opacity:1}
 .map:has(.map-svg a[href="#when-to-let-the-assistant-carry-out-a-whole-task"]:hover) .ql[href="#when-to-let-the-assistant-carry-out-a-whole-task"]{background:var(--yel);color:var(--mark-ink)}
+.map:has(.ql[href="#which-model-to-use-and-how-hard-it-should-think"]:is(:hover,:focus-visible)) .map-svg a[href="#which-model-to-use-and-how-hard-it-should-think"] .ol{opacity:1}
+.map:has(.map-svg a[href="#which-model-to-use-and-how-hard-it-should-think"]:hover) .ql[href="#which-model-to-use-and-how-hard-it-should-think"]{background:var(--yel);color:var(--mark-ink)}
 .map:has(.ql[href="#does-it-matter-which-assistant-you-use"]:is(:hover,:focus-visible)) .map-svg a[href="#does-it-matter-which-assistant-you-use"] .ol{opacity:1}
 .map:has(.map-svg a[href="#does-it-matter-which-assistant-you-use"]:hover) .ql[href="#does-it-matter-which-assistant-you-use"]{background:var(--yel);color:var(--mark-ink)}
 .map:has(.ql[href="#do-you-need-a-paid-plan"]:is(:hover,:focus-visible)) .map-svg a[href="#do-you-need-a-paid-plan"] .ol{opacity:1}
@@ -678,11 +692,13 @@ details.doc-more>summary::before{order:1}
 .quest-next{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--hair)}
 @media(max-width:520px){.quest{padding:22px 18px 24px}.quest-head{gap:16px}.quest-title{font-size:22px}}
 
-/* checkpoints (course website): the start page lists them; each checkpoint page ends with a panel to mark it done (tutorial.js) */
-.cp-kick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:34px 0 0;font:400 12.5px/1.4 var(--mono);color:var(--grey)}
-.cp-kick a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair)}
-.cp-kick a:hover{border-bottom-color:var(--ink)}
-.cp-kick>span{padding-left:14px;border-left:1px solid var(--hair)}
+/* chapters (course website, <body class="site">): the start page lists them; each chapter page ends with a panel to go on (tutorial.js).
+   Class names keep the earlier name "cp". Shared elements (top bar, contents panel, quest box) are changed only under .site, so tutorial.html keeps its look. */
+.cp-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:30px 0 0}
+.cp-meta{margin:0;font:400 12.5px/1.3 var(--mono);color:var(--grey)}
+.cp-all{display:inline-block;padding:12px 0;font:400 15px/20px var(--sans)}
+.cp-kick{margin:34px 0 0;font:400 12.5px/1.4 var(--mono);color:var(--grey)}
+.cp-kick b{font-weight:500;color:var(--ink)}
 .cp-kick+.sec{margin-top:16px}
 .cp-sum{margin:0;font-size:17px}
 .cp-progress{display:flex;align-items:center;gap:12px;margin:18px 0 0;font:400 12.5px/1.3 var(--mono);color:var(--grey)}
@@ -698,46 +714,113 @@ main .cp-list li{margin:0;border-bottom:1px solid var(--hair)}
 .cp-list li.done .cp-n::before{content:"✓";font-size:16px;font-weight:700}
 .cp-t{font:700 17px/1.3 var(--sans);letter-spacing:-.01em}
 .cp-min{font:400 12.5px/1.3 var(--mono);color:var(--grey);white-space:nowrap}
+.cp-list li.next .cp-min::before{content:"Next";margin-right:10px;font-weight:500;color:var(--ink)}
 .cp-go{margin:26px 0 0}
-.btn.cp-start{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;background:#FFE44D;color:#111;border-color:#111;box-shadow:0 3px 0 var(--ink);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
-.btn.cp-start:hover{background:#FFE44D;transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
-.toc .cp-tn{display:inline-block;min-width:1.4em;color:var(--grey)}
-.toc li.done>a .cp-tn{color:var(--t-mint,var(--ink))}
-.toc li.done>a .cp-tn::before{content:"✓";display:inline-block;width:0;margin-left:-1.05em;margin-right:1.05em}
-.cp-end .cl{display:none}
-.cp-end[data-state=todo] .cl-todo,.cp-end[data-state=done] .cl-done,.cp-end[data-state=open] .cl-open,.cp-end[data-state=all] .cl-all{display:inline}
-.cp-end:not([data-state]) .cl-todo{display:inline}
-.cp-prev{margin:22px 0 0;font:500 14px/1.4 var(--mono)}
-.cp-prev+.quest-next{margin-top:10px}
-.cp-actions{margin-top:14px}
-.cp-end:not([data-state=all]) .cp-actions{display:none}
-@media(max-width:520px){.cp-list a{grid-template-columns:30px 1fr;gap:4px 12px}.cp-min{grid-column:2}.cp-n{width:28px;height:28px}}
-@media(prefers-reduced-motion:reduce){.cp-fill,.btn.cp-start{transition:none}.btn.cp-start:hover{transform:none}}
+.btn.cp-start,.btn.cp-next,.btn.cp-mark{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;background:#FFE44D;color:#111;border-color:#111;box-shadow:0 3px 0 var(--ink);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn.cp-start:hover,.btn.cp-next:hover,.btn.cp-mark:hover{background:#FFE44D;transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+/* the end of a chapter: the progress bar, one yellow action, the done line, the previous chapter */
+.cp-end .cp-progress{margin:0}
+.cp-act{margin:22px 0 0}
+.cp-next-t{margin:10px 0 0;font:400 14px/1.4 var(--sans);color:var(--grey)}
+.cp-next-t a{color:var(--ink)}
+.cp-open-line{margin:16px 0 0;font:400 15px/1.4 var(--sans)}
+.cp-done-line{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:14px 0 0;font:500 15px/1.4 var(--sans)}
+.cp-done-line[hidden]{display:none}
+.cp-done-t{padding:2px 8px;background:var(--mint);color:var(--t-mint,var(--ink))}
+.cp-undo{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 13.5px/1.3 var(--mono);text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.cp-complete{margin:24px 0 0}
+.cp-prev{margin:22px 0 0;padding-top:6px;border-top:1px solid var(--hair);font:400 15px/1.35 var(--sans)}
+.cp-prev a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+/* the website top bar: (chapter pages) the Chapters button, "← Map", the tutorial; Subscribe and the dark-mode switch. Every item is 44 px high;
+   on chapter pages the bar stays at the top, so nothing floats over the text */
+.site .bar{padding:3px 0}
+.site.chapter .bar{position:sticky;top:0;z-index:20;background:var(--paper)}
+.site.chapter [id]{scroll-margin-top:72px}
+.site .bar .wrap{gap:12px}
+.site .bar-place{gap:4px;min-width:0}
+.site .bar-place>*{display:block;line-height:44px;padding:0 8px;white-space:nowrap}
+.site .bar-place>:first-child{margin-left:-8px}
+.site .bar-back,.site a.bar-tut{border-bottom:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair);text-decoration-thickness:1px;text-underline-offset:5px}
+.site .bar-back:hover,.site a.bar-tut:hover{text-decoration-color:var(--ink)}
+.site .bar-tut{font-weight:500}
+.site .bar-tut::before{content:"";display:inline-block;vertical-align:middle;width:1px;height:16px;margin:-2px 12px 0 -4px;background:var(--hair)}
+.site .toc-btn{position:static;z-index:auto;overflow:visible;box-shadow:none;min-width:44px;min-height:0;border:0;background:none;color:var(--ink);font:inherit;line-height:44px;cursor:pointer}
+.site .toc-btn:hover{background:var(--hover)}
+.site .toc-btn::after{display:none}
+.site .toc-btn [aria-hidden]{font-size:16px;vertical-align:-1px}
+.site .bar-sub,.site .theme-switch{position:relative}
+.site .bar-sub::after,.site .theme-switch::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* the Chapters panel: one name, sans type, the number in its own column (a tick when done), no progress line */
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.toc-head .toc-title{margin:0}
+.toc-close{min-height:44px;margin:-12px -8px -12px 0;padding:4px 8px;border:0;background:none;color:var(--ink);font:500 12.5px/1 var(--mono);cursor:pointer}
+.toc-close:hover{background:var(--hover)}
+.site .toc{font:400 13.5px/1.35 var(--sans)}
+.site .toc-list{padding-left:0;border-left:0}
+.site .toc a{position:relative;padding:4px 0 4px 1.9em}
+.site .toc li.h2>a{margin-top:4px}
+.site .toc ol ol{margin:2px 0 6px;padding-left:1.9em}
+.site .toc ol ol a{padding-left:0}
+.toc .cp-tn{position:absolute;left:0;top:4px;color:var(--grey)}
+.site .toc a.on .cp-tn{padding:0;margin:0;background:none}
+.site .toc li.done>a .cp-tn{display:grid;place-items:center;top:3px;width:18px;height:18px;border-radius:50%;background:var(--mint);color:var(--t-mint,var(--ink));font-size:0}
+.toc li.done>a .cp-tn::before{content:"✓";font-size:11px;font-weight:700}
+@media(min-width:1400px){
+ .site .toc{left:max(16px,calc((100vw - 1018px)/2 + 56px - 222px));width:190px}
+ .toc-close{display:none}
+ .site .toc-btn+.bar-back{margin-left:-8px}
+}
+@media(max-width:520px){
+ .cp-list a{grid-template-columns:30px 1fr;gap:4px 12px}.cp-min{grid-column:2}.cp-n{width:28px;height:28px}
+ .site .bar .wrap{gap:6px}
+ .site .bn-pre,.site .bn-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .site.chapter a.bar-tut{display:none}   /* chapter pages: "☰ Chapters", "← Map", Subscribe, the switch; the Chapters panel names the tutorial */
+}
+@media(max-width:440px){.site.chapter .ts-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.site.chapter .theme-switch{min-width:44px}}   /* the word "Dark" stays for screen readers */
+@media(max-width:400px){.site .bar-place>*{padding:0 6px}.site .bar-place>:first-child{margin-left:-6px}}
+/* phones: the start page's row (size, start button, link to the list) sits in the hero between the title and the drawing, on the first screen */
+.site .cp-top-m{display:none}
+@media(max-width:759px){
+ .site .hero-grid{grid-template-areas:"disp" "go" "map"}
+ .site .cp-top-m{display:flex;grid-area:go;margin:0}
+ .site main>.cp-top{display:none}
+}
+/* touch targets of at least 44 px on the website pages */
+@media(max-width:1399px){
+ .site .toc a{min-height:44px;padding-top:11px;padding-bottom:11px;font-size:15px}
+ .site .toc .cp-tn{top:11px}
+ .site .toc li.done>a .cp-tn{top:11px}
+}
+.site details.more>summary,.site .why>summary{min-height:44px}
+.site .card h4 a{display:inline-block;padding:12px 0;margin:-12px 0}
+.site picture{display:block}   /* build_site.py wraps screenshots in <picture> for their WebP copies */
+.site .art-bar .copy{flex:none}   /* a long box title does not squeeze the Copy button */
+@media(max-height:480px){.site.chapter .bar{position:static}}   /* landscape phone: the bar scrolls away and leaves the text the screen */
+@media(prefers-reduced-motion:reduce){.cp-fill,.btn.cp-start,.btn.cp-next,.btn.cp-mark{transition:none}.btn.cp-start:hover,.btn.cp-next:hover,.btn.cp-mark:hover{transform:none}}
 
 </style>
 </head>
-<body>
-<header class="bar"><div class="wrap wide"><span class="bar-place"><a class="bar-back" href="../../"><span aria-hidden="true">←</span> Map</a><span class="bar-title">The Long Build<span class="bt-long"> · Technical Series</span></span><span class="bar-district">District 1<span class="bd-long"> · The Apprentice Workshop</span></span></span><nav class="bar-links" aria-label="The Long Build on Substack"><a class="bar-stack" href="https://gloriamu.substack.com/">Substack</a><a class="bar-sub" href="https://gloriamu.substack.com/subscribe">Subscribe</a></nav><button class="theme-switch" type="button" role="switch" aria-checked="false"><span class="ts-label">Dark<span class="ts-long"> mode</span></span><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span></span></button></div></header>
+<body class="site chapter">
+<header class="bar"><div class="wrap wide"><span class="bar-place"><button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc"><span aria-hidden="true">☰</span><span class="tb-label"> Chapters</span></button><a class="bar-back" href="../../"><span aria-hidden="true">←</span> Map</a><a class="bar-tut" href="../"><span class="bn-pre">Tutorial </span>1.1<span class="bn-long"> · LLM fundamentals and tool selection</span></a></span><nav class="bar-links" aria-label="The Long Build on Substack"><a class="bar-sub" href="https://gloriamu.substack.com/subscribe">Subscribe</a></nav><button class="theme-switch" type="button" role="switch" aria-checked="false"><span class="ts-label">Dark<span class="ts-long"> mode</span></span><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span></span></button></div></header>
 <div class="wrap">
-<button class="btn toc-btn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
-<nav class="toc" id="toc" aria-label="Contents"><p class="toc-title">Checkpoints</p><div class="toc-list"><span class="toc-fill" aria-hidden="true"></span><ol>
-<li class="h2 cp-home"><a href="../"><span>Start: LLM fundamentals and tool selection</span></a></li>
-<li class="h2" data-cp="how-a-model-writes-an-answer"><a href="../1-how-a-model-writes-an-answer/"><span><span class="cp-tn">1</span> How a model writes an answer</span></a></li>
-<li class="h2" data-cp="why-a-long-chat-gets-worse"><a href="../2-why-a-long-chat-gets-worse/"><span><span class="cp-tn">2</span> Why a long chat gets worse</span></a></li>
-<li class="h2" data-cp="why-ai-states-wrong-things-so-confidently"><a href="../3-why-ai-states-wrong-things-so-confidently/"><span><span class="cp-tn">3</span> Why AI states wrong things so confidently</span></a></li>
-<li class="h2" data-cp="how-to-catch-a-wrong-answer"><a href="#how-to-catch-a-wrong-answer"><span><span class="cp-tn">4</span> How to catch a wrong answer</span></a></li>
-<li class="h2" data-cp="when-to-let-the-assistant-carry-out-a-whole-task"><a href="../5-when-to-let-the-assistant-carry-out-a-whole-task/"><span><span class="cp-tn">5</span> When to let the assistant carry out a whole task</span></a></li>
-<li class="h2" data-cp="which-model-to-use-and-how-hard-it-should-think"><a href="../6-which-model-to-use-and-how-hard-it-should-think/"><span><span class="cp-tn">6</span> Which model to use, and how hard it should think</span></a></li>
-<li class="h2" data-cp="does-it-matter-which-assistant-you-use"><a href="../7-does-it-matter-which-assistant-you-use/"><span><span class="cp-tn">7</span> Does it matter which assistant you use?</span></a></li>
-<li class="h2" data-cp="do-you-need-a-paid-plan"><a href="../8-do-you-need-a-paid-plan/"><span><span class="cp-tn">8</span> Do you need a paid plan?</span></a></li>
-<li class="h2" data-cp="when-you-need-images-video-or-voice"><a href="../9-when-you-need-images-video-or-voice/"><span><span class="cp-tn">9</span> When you need images, video or voice</span></a></li>
-<li class="h2" data-cp="can-you-run-a-model-on-your-own-computer"><a href="../10-can-you-run-a-model-on-your-own-computer/"><span><span class="cp-tn">10</span> Can you run a model on your own computer?</span></a></li>
-<li class="h2" data-cp="mistakes-to-avoid-with-ai-assistants"><a href="../11-mistakes-to-avoid-with-ai-assistants/"><span><span class="cp-tn">11</span> Mistakes to avoid with AI assistants</span></a></li>
+<nav class="toc" id="toc" aria-label="Chapters"><div class="toc-head"><p class="toc-title">Tutorial 1.1 · Chapters</p><button class="toc-close" type="button">Close <span aria-hidden="true">✕</span></button></div><div class="toc-list"><ol>
+<li class="h2 cp-home"><a href="../"><span class="cp-tn"></span><span>Tutorial start</span></a></li>
+<li class="h2" data-cp="how-a-model-writes-an-answer"><a href="../1-how-a-model-writes-an-answer/"><span class="cp-tn">1. </span><span>What happens when you send AI a message?</span></a></li>
+<li class="h2" data-cp="why-a-long-chat-gets-worse"><a href="../2-why-a-long-chat-gets-worse/"><span class="cp-tn">2. </span><span>Why a long chat gets worse with every message</span></a></li>
+<li class="h2" data-cp="why-ai-states-wrong-things-so-confidently"><a href="../3-why-ai-states-wrong-things-so-confidently/"><span class="cp-tn">3. </span><span>Why AI makes things up and sounds so sure</span></a></li>
+<li class="h2" data-cp="how-to-catch-a-wrong-answer"><a href="#how-to-catch-a-wrong-answer"><span class="cp-tn">4. </span><span>How to catch a made‑up answer in three steps</span></a></li>
+<li class="h2" data-cp="when-to-let-the-assistant-carry-out-a-whole-task"><a href="../5-when-to-let-the-assistant-carry-out-a-whole-task/"><span class="cp-tn">5. </span><span>When to hand AI the whole task</span></a></li>
+<li class="h2" data-cp="which-model-to-use-and-how-hard-it-should-think"><a href="../6-which-model-to-use-and-how-hard-it-should-think/"><span class="cp-tn">6. </span><span>Choose your model, then set how hard it thinks</span></a></li>
+<li class="h2" data-cp="does-it-matter-which-assistant-you-use"><a href="../7-does-it-matter-which-assistant-you-use/"><span class="cp-tn">7. </span><span>Should you switch to another AI assistant?</span></a></li>
+<li class="h2" data-cp="do-you-need-a-paid-plan"><a href="../8-do-you-need-a-paid-plan/"><span class="cp-tn">8. </span><span>When is it worth paying for AI?</span></a></li>
+<li class="h2" data-cp="when-you-need-images-video-or-voice"><a href="../9-when-you-need-images-video-or-voice/"><span class="cp-tn">9. </span><span>What to use for images, video and voice</span></a></li>
+<li class="h2" data-cp="can-you-run-a-model-on-your-own-computer"><a href="../10-can-you-run-a-model-on-your-own-computer/"><span class="cp-tn">10. </span><span>Should you run AI on your own computer?</span></a></li>
+<li class="h2" data-cp="mistakes-to-avoid-with-ai-assistants"><a href="../11-mistakes-to-avoid-with-ai-assistants/"><span class="cp-tn">11. </span><span>Five common mistakes with AI assistants</span></a></li>
 </ol></div></nav>
 <div class="toc-scrim" hidden></div>
 <main class="cp-page" data-tid="D1.1" data-cps="[[&quot;how-a-model-writes-an-answer&quot;,&quot;../1-how-a-model-writes-an-answer/&quot;],[&quot;why-a-long-chat-gets-worse&quot;,&quot;../2-why-a-long-chat-gets-worse/&quot;],[&quot;why-ai-states-wrong-things-so-confidently&quot;,&quot;../3-why-ai-states-wrong-things-so-confidently/&quot;],[&quot;how-to-catch-a-wrong-answer&quot;,&quot;../4-how-to-catch-a-wrong-answer/&quot;],[&quot;when-to-let-the-assistant-carry-out-a-whole-task&quot;,&quot;../5-when-to-let-the-assistant-carry-out-a-whole-task/&quot;],[&quot;which-model-to-use-and-how-hard-it-should-think&quot;,&quot;../6-which-model-to-use-and-how-hard-it-should-think/&quot;],[&quot;does-it-matter-which-assistant-you-use&quot;,&quot;../7-does-it-matter-which-assistant-you-use/&quot;],[&quot;do-you-need-a-paid-plan&quot;,&quot;../8-do-you-need-a-paid-plan/&quot;],[&quot;when-you-need-images-video-or-voice&quot;,&quot;../9-when-you-need-images-video-or-voice/&quot;],[&quot;can-you-run-a-model-on-your-own-computer&quot;,&quot;../10-can-you-run-a-model-on-your-own-computer/&quot;],[&quot;mistakes-to-avoid-with-ai-assistants&quot;,&quot;../11-mistakes-to-avoid-with-ai-assistants/&quot;]]" data-cur="how-to-catch-a-wrong-answer">
-<p class="cp-kick"><a href="../"><span aria-hidden="true">←</span> LLM fundamentals and tool selection</a><span>Checkpoint 4 of 11</span><span>about 5 min</span></p>
-<section class="sec" id="sec-how-to-catch-a-wrong-answer" aria-labelledby="how-to-catch-a-wrong-answer"><h1 class="cp-h1" id="how-to-catch-a-wrong-answer">How to catch a wrong answer</h1>
+<p class="cp-kick"><b>Chapter 4 of 11</b> · 3 min</p>
+<section class="sec" id="sec-how-to-catch-a-wrong-answer" aria-labelledby="how-to-catch-a-wrong-answer"><h1 class="cp-h1" id="how-to-catch-a-wrong-answer">How to catch a made‑up answer in three steps</h1>
 <p>Web search helps because it puts the fact in front of the model. The same fix works with any source. <span class="term"><strong>Grounding</strong> means that the model answers from a source in its context window, where you can check it, and not from its weights.</span> You put the source on the colleague's desk.</p>
 <p>We gave Claude Opus 5.5 the same task twice, with web search switched off. The task is about results that HubSpot published in November 2026, after the model's knowledge cutoff.</p>
 <figure class="figure" id="grounding-test" data-interactive="grounding-test">
@@ -760,7 +843,8 @@ main .cp-list li{margin:0;border-bottom:1px solid var(--hair)}
 </div>
 </figure>
 <p>The message that included the source contains the whole method. Grounding takes three steps:</p>
-<ol><li><strong>Put the source in the context window.</strong> Paste or upload the document (no confidential personal or work material), or tell the assistant to search the web. What you paste is sent to the company that runs the assistant.</li><li><strong>Ask for the exact quote behind each claim, and allow "Not in the document" as an answer.</strong> Both instructions are adapted from <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">Anthropic's guidance</a>.</li><li><strong>Check the quotes.</strong> Search the source for each one. If a quote is not there word for word, discard the claim.</li></ol>
+<ol><li><strong>Put the source in the context window.</strong> Paste or upload the document, or tell the assistant to search the web.</li><li><strong>Ask for the exact quote behind each claim, and allow "Not in the document" as an answer.</strong> Both instructions are adapted from <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">Anthropic's guidance</a>.</li><li><strong>Check the quotes.</strong> Search the source for each one. If a quote isn't there word for word, discard the claim.</li></ol>
+<aside class="caution"><span class="box-label">Caution</span><p>What you paste is sent to the company that runs the assistant. Don't put confidential personal or work material into an assistant your employer hasn't approved.</p></aside>
 <p>This template puts your source in front of the model and asks for the quote behind each answer.</p>
 <div class="artefact"><div class="art-bar"><span class="art-label">TEMPLATE<b>Grounded answers</b></span><button class="btn copy" type="button" aria-label="Copy to clipboard">Copy</button></div><pre><code>Use only the document between the &lt;document&gt; tags. Do not use your general knowledge.
 
@@ -772,14 +856,14 @@ Answer each question in one sentence. After each answer, give the exact quote fr
 
 1. <span class="ph">[your first question]</span>
 2. <span class="ph">[your second question]</span></code></pre></div>
-<p>Grounding reduces hallucinations. It does not end them: Anthropic says these techniques <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">"don't eliminate them entirely"</a>. A newer or larger model is no protection. In <a href="https://github.com/vectara/hallucination-leaderboard" target="_blank" rel="noopener">a summary test by the company Vectara</a>, the four recent large models on its list add claims the article does not make to 6.5% to 12.1% of their summaries; several small, older models do so in 3% to 4%. <span class="key">Whatever the model, check the quotes every time.</span></p>
+<p>Grounding reduces hallucinations. It doesn't end them: Anthropic says these techniques <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">"don't eliminate them entirely"</a>. A newer or larger model is no protection. In <a href="https://github.com/vectara/hallucination-leaderboard" target="_blank" rel="noopener">a summary test by the company Vectara</a>, the four recent large models on its list add claims the article doesn't make to 6.5% to 12.1% of their summaries; several small, older models do so in 3% to 4%. <span class="key">Whatever the model, check the quotes every time.</span></p>
 <p>For an answer you already have, ask the assistant to list what you should check.</p>
 <div class="artefact"><div class="art-bar"><span class="art-label">PROMPT TO COPY<b>Fact-check list</b></span><button class="btn copy" type="button" aria-label="Copy to clipboard">Copy</button></div><pre><code>List every statement in your last answer that I should fact-check: each number, date, name, quote and source.
 
 For each one, say where it came from: a page you read in this chat, or your memory.
 
 Do not add new claims.</code></pre></div>
-<p>You do not always have to paste the source yourself. Some products fetch or keep your sources for you, and most of them cite the source beside the answer.</p>
+<p>You don't always have to paste the source yourself. Some products fetch or keep your sources for you, and most of them cite the source beside the answer.</p>
 <details class="more"><summary>Show four products that bring the source to the model for you</summary><div>
 <p>Each of these four has a built-in way to put sources into the context window, and three of them cite the source for you.</p>
 <div class="cards c2"><div class="card"><h4><img class="logo" src="../assets/logos/claude.svg" alt="" width="22" height="22"><a href="https://support.claude.com/en/articles/10684626-enabling-and-using-web-search" target="_blank" rel="noopener">Claude with web search</a></h4><p>For questions about anything recent. Claude searches the web and reads the pages it finds. "Every response includes citations."</p></div><div class="card"><h4><img class="logo" src="../assets/logos/claude.svg" alt="" width="22" height="22"><a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">Claude Projects</a></h4><p>For questions about your own documents. You upload documents to a project once, and every chat in the project can answer from them. Ask for the exact quote behind each answer.</p></div><div class="card"><h4><img class="logo" src="../assets/logos/notebooklm.svg" alt="" width="22" height="22"><a href="https://support.google.com/notebooklm/answer/16164461" target="_blank" rel="noopener">Gemini Notebook</a></h4><p>For research across a set of sources. You add the sources, and Gemini Notebook answers from them "with clear in-line citations".</p></div><div class="card"><h4><img class="logo" src="../assets/logos/perplexity.svg" alt="" width="22" height="22"><a href="https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity" target="_blank" rel="noopener">Perplexity</a></h4><p>For looking things up on the web. An AI search engine: "Each response includes citations and links to original sources."</p></div></div>
@@ -787,13 +871,12 @@ Do not add new claims.</code></pre></div>
 </section>
 
 </main>
-<section class="quest cp-end" id="quest" aria-labelledby="quest-title" data-id="D1.1" data-cp="how-to-catch-a-wrong-answer">
-<div class="quest-head"><span class="q-mark" aria-hidden="true">4</span><div><h2 class="quest-title" id="quest-title" data-todo="Checkpoint 4 of 11">Checkpoint 4 of 11</h2><p class="quest-line"><span class="cl cl-todo">Finished this checkpoint? Mark it done to keep track of your progress.</span><span class="cl cl-done">Done. On to the next one when you are ready.</span></p></div></div>
-<p class="quest-actions"><button class="btn quest-stamp cp-mark" type="button" hidden><span class="qs-off">Mark checkpoint done</span><span class="qs-on">Checkpoint done</span></button></p>
-<div class="cp-progress"><span class="cp-track" aria-hidden="true"><span class="cp-fill"></span></span><span class="cp-count">0 of 11 checkpoints done</span></div>
-<p class="quest-note" role="status" hidden>Saved in this browser. Press the button again to remove the mark.</p>
-<p class="cp-prev"><a href="../3-why-ai-states-wrong-things-so-confidently/"><span aria-hidden="true">←</span> Previous: Why AI states wrong things so confidently</a></p>
-<p class="quest-next"><a href="../5-when-to-let-the-assistant-carry-out-a-whole-task/">Next checkpoint: When to let the assistant carry out a whole task <span aria-hidden="true">→</span></a></p>
+<section class="quest cp-end" aria-label="Your progress" data-id="D1.1" data-cp="how-to-catch-a-wrong-answer">
+<div class="cp-progress"><span class="cp-track" aria-hidden="true"><span class="cp-fill"></span></span><span class="cp-count">0 of 11 chapters done</span></div>
+<p class="cp-act"><a class="btn cp-next" href="../5-when-to-let-the-assistant-carry-out-a-whole-task/">Go to chapter 5 <span aria-hidden="true">→</span></a></p>
+<p class="cp-next-t">Next: 5. When to hand AI the whole task</p>
+<p class="cp-done-line" hidden><span class="cp-done-t">Chapter 4 done <span aria-hidden="true">✓</span></span><button class="cp-undo" type="button">Mark as not done</button></p>
+<p class="cp-prev"><a href="../3-why-ai-states-wrong-things-so-confidently/"><span aria-hidden="true">←</span> Previous: 3. Why AI makes things up and sounds so sure</a></p>
 </section>
 <div style="height:80px"></div>
 </div>
@@ -1169,13 +1252,14 @@ $$('#grounding-test, #two-briefs').forEach(function(f){
   function close(back){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');scrim.hidden=true;if(back)btn.focus();}
   btn.addEventListener('click',function(){nav.classList.contains('open')?close(true):open();});
   scrim.addEventListener('click',function(){close(true);});
+  var x=$('.toc-close',nav); if(x)x.addEventListener('click',function(){close(true);});   /* website pages: the panel's Close button */
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open'))close(true);});
   links.forEach(function(a){a.addEventListener('click',function(){if(!wide.matches)close(false);});});
   if(wide.addEventListener)wide.addEventListener('change',function(){close(false);});
 })();
 /* ---------- quest complete: stamp this stop as done; the course map reads the same list (localStorage 'tlb-done', JSON array of ids) ---------- */
 (function(){
-  var q=$('#quest'); if(!q||q.classList.contains('cp-end'))return;   /* a checkpoint page has its own panel (below) */
+  var q=$('#quest'); if(!q||q.classList.contains('cp-end'))return;   /* a website chapter page has its own panel (below) */
   var id=q.getAttribute('data-id'), btn=$('.quest-stamp',q), mark=$('.q-mark',q), note=$('.quest-note',q), KEY='tlb-done', mem=null;
   var STAMP='<svg class="stamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="st-bg" cx="12" cy="12" r="10.6"/><circle class="st-ring" cx="12" cy="12" r="10.6"/><circle class="st-in" cx="12" cy="12" r="7.7"/><path class="st-tick" d="M8 12.4l2.8 2.9 5.4-6.1"/></svg>';
   function read(){if(mem)return mem;try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
@@ -1198,14 +1282,17 @@ $$('#grounding-test, #two-briefs').forEach(function(f){
   show(read().indexOf(id)>=0,false);
   window.addEventListener('storage',function(e){if(e.key===KEY)show(read().indexOf(id)>=0,false);});
 })();
-/* ---------- checkpoints (course website): the reader marks each checkpoint done.
-   localStorage 'tlb-progress' = {"D1.2": [checkpoint ids]}. When every checkpoint is marked, the stop's id goes into 'tlb-done',
-   which the map reads; when one is unmarked, it comes out again. A stop stamped before checkpoints existed counts as all marked. ---------- */
+/* ---------- chapters (course website): the reader marks each chapter done.
+   localStorage 'tlb-progress' = {"D1.2": [chapter heading ids]}. When every chapter is marked, the stop's id goes into 'tlb-done',
+   which the map reads; when one is unmarked, it comes out again. A stop stamped before chapters existed counts as all marked.
+   Chapters 1 to N-1 end with one link to the next chapter; a plain click on it marks this chapter done first. The last chapter has a
+   "Mark chapter N done" button and turns into "Tutorial 1.2 complete" when every chapter is done. ---------- */
 (function(){
   var m=$('main[data-cps]'); if(!m)return;
   var tid=m.getAttribute('data-tid'), list=JSON.parse(m.getAttribute('data-cps')), ids=list.map(function(x){return x[0];}), N=ids.length;
-  var PK='tlb-progress', DK='tlb-done', memP=null, memD=null, q=$('.cp-end');
+  var PK='tlb-progress', DK='tlb-done', memP=null, memD=null, q=$('.cp-end'), canStore=true;
   var STAMP='<svg class="stamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="st-bg" cx="12" cy="12" r="10.6"/><circle class="st-ring" cx="12" cy="12" r="10.6"/><circle class="st-in" cx="12" cy="12" r="7.7"/><path class="st-tick" d="M8 12.4l2.8 2.9 5.4-6.1"/></svg>';
+  try{localStorage.setItem('tlb-test','1');localStorage.removeItem('tlb-test');}catch(e){canStore=false;}   /* storage blocked: the link to the next chapter stays a plain link */
   function get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
   function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
   function readP(){var o=memP||get(PK);return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}
@@ -1215,47 +1302,62 @@ $$('#grounding-test, #two-briefs').forEach(function(f){
     if(!Array.isArray(a))a=readD().indexOf(tid)>=0?ids.slice():[];
     return ids.filter(function(x){return a.indexOf(x)>=0;});
   }
-  function save(a){
+  function save(a,touch){   /* touch: the reader marked a chapter; this tutorial moves last in the object, which the map reads as the one read last */
     var p=readP(), d=readD(), had=d.indexOf(tid)>=0, all=a.length===N;
+    if(touch)delete p[tid];
     p[tid]=a; if(put(PK,p))memP=null; else memP=p;
     if(all&&!had)d.push(tid);   /* the newest stamp goes last: the map lands it when it opens */
     if(!all&&had)d=d.filter(function(x){return x!==tid;});
     if(all!==had){if(put(DK,d))memD=null; else memD=d;}
   }
+  function setMark(id,on){var a=marked().filter(function(x){return x!==id;});if(on)a.push(id);save(ids.filter(function(x){return a.indexOf(x)>=0;}),on);}
+  function count(n){return n+' of '+N+' chapters done'+(n<N&&N-n===1?' · one to go':n<N&&n*2>N?' · over halfway':'');}
   function render(land){
     var a=marked(), n=a.length, first=-1, i;
     if((n===N)!==(readD().indexOf(tid)>=0))save(a);   /* marks changed in another tab: keep the map's stamp in step */
     for(i=0;i<N;i++)if(a.indexOf(ids[i])<0){first=i;break;}
-    $$('li[data-cp]').forEach(function(li){li.classList.toggle('done',a.indexOf(li.getAttribute('data-cp'))>=0);});
+    $$('li[data-cp]').forEach(function(li){var id=li.getAttribute('data-cp');li.classList.toggle('done',a.indexOf(id)>=0);li.classList.toggle('next',first>=0&&id===ids[first]);});
     $$('.cp-fill').forEach(function(f){f.style.width=(n/N*100).toFixed(1)+'%';});
-    $$('.cp-count').forEach(function(c){c.textContent=n+' of '+N+' checkpoints done';});
-    var go=$('.cp-start');
-    if(go){
-      var to=first<0?0:first;
-      go.setAttribute('href',list[to][1]);
-      go.firstChild.nodeValue=(first<0?'Read again from checkpoint 1':n?'Continue with checkpoint '+(first+1):'Start checkpoint 1')+' ';
-    }
+    $$('.cp-count').forEach(function(c){c.textContent=count(n);});
+    $$('.cp-start').forEach(function(go){   /* both start buttons of the start page */
+      go.setAttribute('href',list[first<0?0:first][1]);
+      go.firstChild.nodeValue=(first<0?'Read again from chapter 1':n?'Continue with chapter '+(first+1):'Start chapter 1')+' ';
+    });
     if(!q)return;
-    var me=q.getAttribute('data-cp'), d=a.indexOf(me)>=0, mark=$('.q-mark',q), st=$('.stamp',mark), last=q.hasAttribute('data-last'), state;
-    q.classList.toggle('is-done',d); $('.quest-note',q).hidden=!d; $('.cp-mark',q).setAttribute('aria-pressed',d?'true':'false');
-    if(d&&!st){mark.insertAdjacentHTML('beforeend',STAMP);if(land&&!reduce)$('.stamp',mark).classList.add('land');}
-    if(!d&&st)st.remove();
-    if(last){
+    var me=q.getAttribute('data-cp'), d=a.indexOf(me)>=0, state;
+    q.classList.toggle('is-done',d); $('.cp-done-line',q).hidden=!d;
+    if(q.hasAttribute('data-last')){
       state=n===N?'all':d?'open':'todo';
-      var t=$('.quest-title',q); t.textContent=state==='all'?'Quest complete':t.getAttribute('data-todo');
-      var open=$('.cp-open',q);
-      if(open)open.innerHTML=list.map(function(x,j){return a.indexOf(x[0])<0?'<a href="'+x[1]+'">checkpoint '+(j+1)+'</a>':'';}).filter(Boolean).join(', ');
-    }else state=d?'done':'todo';
+      var box=$('.cp-complete',q), mark=$('.q-mark',box), st=$('.stamp',mark);
+      $('.cp-mark',q).parentNode.hidden=d;
+      $('.cp-open',q).innerHTML=list.map(function(x,j){return a.indexOf(x[0])<0?'<a href="'+x[1]+'">chapter '+(j+1)+'</a>':'';}).filter(Boolean).join(', ');
+      $('.cp-open-line',q).hidden=state!=='open';
+      box.hidden=state!=='all';
+      if(state==='all'&&!st){mark.insertAdjacentHTML('beforeend',STAMP);if(land&&!reduce)$('.stamp',mark).classList.add('land');}
+      if(state!=='all'&&st)st.remove();
+    }else{
+      state=d?'done':'todo';
+      $('.cp-next',q).firstChild.nodeValue=(d||!canStore?'Go to chapter ':'Mark done and go to chapter ')+(ids.indexOf(me)+2)+' ';
+    }
     q.setAttribute('data-state',state);
   }
+  if(!canStore){   /* storage blocked: no count that never moves, and say that progress is not saved */
+    $$('.cp-progress').forEach(function(x){x.style.display='none';});
+    var sum=$('.cp-sum'); if(sum)sum.textContent='Read one chapter at a time. This browser does not save progress, so note your chapter number when you stop.';
+  }
   if(q){
-    var btn=$('.cp-mark',q); btn.hidden=false;
-    btn.addEventListener('click',function(){
-      var me=q.getAttribute('data-cp'), a=marked().filter(function(x){return x!==me;});
-      if(!q.classList.contains('is-done'))a.push(me);
-      save(ids.filter(function(x){return a.indexOf(x)>=0;}));
-      render(true);
+    var me=q.getAttribute('data-cp'), last=q.hasAttribute('data-last'), mk=$('.cp-mark',q), go=$('.cp-next',q);
+    if(last){
+      mk.parentNode.hidden=false;
+      mk.addEventListener('click',function(){
+        setMark(me,true); render(true);
+        var box=$('.cp-complete',q); (box.hidden?$('.cp-undo',q):$('.cp-next',box)).focus();
+      });
+    }else go.addEventListener('click',function(e){   /* a plain click marks this chapter, then the browser follows the link */
+      if(!canStore||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||q.classList.contains('is-done'))return;
+      setMark(me,true);
     });
+    $('.cp-undo',q).addEventListener('click',function(){setMark(me,false);render(false);(last?mk:go).focus();});
   }
   render(false);
   window.addEventListener('storage',function(e){if(e.key===PK||e.key===DK)render(false);});

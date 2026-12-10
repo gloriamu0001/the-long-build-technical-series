@@ -76,7 +76,7 @@ Next: 1.3 Desktop agents for knowledge work. To get each new tutorial by email, 
 1. Open the [course map](https://gloriamu0001.github.io/the-long-build-technical-series/) and start at stop 1.1.
 2. Take the stops in order. The course is planned for about 2–3 hours a week.
 3. Do each "Try it" exercise with your own AI assistant and your own work.
-4. At the end of a tutorial, stamp the stop in the "Quest complete" panel. The map keeps your progress in your browser.
+4. Mark each chapter done at its end. When you finish the last chapter of a tutorial, its stop is stamped "Done" on the map. The map keeps your progress in your browser.
 
 ## Limits
 
@@ -86,7 +86,7 @@ Next: 1.3 Desktop agents for knowledge work. To get each new tutorial by email, 
 
 ## Privacy
 
-The course website collects no data. It has no accounts, no cookies, no analytics and no outside fonts or scripts. It saves two things in your own browser only: your "Done" stamps and your dark-mode choice. GitHub Pages may log standard request data under GitHub's own policy. Issues and discussions on GitHub are public, so remove private details before you post.
+The course website collects no data. It has no accounts, no cookies, no analytics and no outside fonts or scripts. It saves three things in your own browser only: the chapters you mark done, your "Done" stamps and your dark-mode choice. GitHub Pages may log standard request data under GitHub's own policy. Issues and discussions on GitHub are public, so remove private details before you post.
 
 ## License
 
