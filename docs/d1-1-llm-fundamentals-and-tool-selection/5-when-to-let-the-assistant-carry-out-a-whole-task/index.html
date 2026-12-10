@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,">
+<link rel="icon" href="../../favicon.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>5. When to hand AI the whole task · LLM fundamentals and tool selection</title>
 <meta name="description" content="Why AI assistants forget, make things up and run out of usage, and how to choose a model, an assistant and a plan: Claude, ChatGPT or Gemini, free or $20.">
@@ -826,6 +828,7 @@ main .cp-list li{margin:0;border-bottom:1px solid var(--hair)}
 <p>So the line between a chat and an agent isn't sharp. A chat that searches the web already runs a short loop: the model searches, reads the results and may search again before it answers. That's a small agent with one tool. <span class="term">An <strong>agent mode</strong> goes further: it is a way of working, built into an assistant, that gives the model more tools and more access, to your files, your browser or your apps, so that it can carry out a whole task.</span> For each task, you choose how many of the steps the model carries out.</p>
 <figure class="figure" id="chat-or-agent" data-interactive="chat-or-agent">
 <div class="frame" role="group" aria-label="Two loops: in a chat with no tools you ask, check and paste every turn; in an agent mode the model plans, uses a tool and reads the result until you review.">
+<p class="fig-title">Who carries out the steps of a task</p>
 <div class="ca">
 <div class="ca-col" data-loop="chat"><h4>A chat with no tools: you run every turn</h4>
 <div class="ca-wrap"><ol class="ca-loop"><li><div class="ca-box yours" data-k="0">You ask</div></li><li><div class="ca-box" data-k="1">The model answers</div></li><li><div class="ca-box yours" data-k="2">You check it</div></li><li><div class="ca-box yours" data-k="3">You paste the next input</div></li></ol><span class="ca-back" aria-hidden="true"></span></div></div>
