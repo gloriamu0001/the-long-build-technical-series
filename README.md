@@ -68,8 +68,14 @@ Also on Substack: [How AI models work](https://gloriamu.substack.com/p/how-ai-mo
 | --- | --- |
 | [1.1 LLM fundamentals and tool selection](https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/) | 8 December 2026 |
 | [1.2 Guiding AI](https://gloriamu0001.github.io/the-long-build-technical-series/d1-2-guiding-ai/) | 10 December 2026 |
+| [1.3 Delegating to an agent](https://gloriamu0001.github.io/the-long-build-technical-series/d1-3-delegating-to-an-agent/) | 21 December 2026 |
+| [1.4 Output verification](https://gloriamu0001.github.io/the-long-build-technical-series/d1-4-output-verification/) | 21 December 2026 |
+| [1.5 Learning with AI](https://gloriamu0001.github.io/the-long-build-technical-series/d1-5-learning-with-ai/) | 21 December 2026 |
+| [1.6 Security, privacy and responsible AI use](https://gloriamu0001.github.io/the-long-build-technical-series/d1-6-security-privacy-and-responsible-use/) | 21 December 2026 |
+| [1.7 Context management and skills](https://gloriamu0001.github.io/the-long-build-technical-series/d1-7-context-management-and-skills/) | 21 December 2026 |
+| [1.8 App integrations](https://gloriamu0001.github.io/the-long-build-technical-series/d1-8-app-integrations/) | 21 December 2026 |
 
-Next: 1.3 Desktop agents for knowledge work. To get each new tutorial by email, [subscribe on Substack](https://gloriamu.substack.com/subscribe).
+Next: 2.1 Development environment basics. To get each new tutorial by email, [subscribe on Substack](https://gloriamu.substack.com/subscribe).
 
 ## How to follow it
 
