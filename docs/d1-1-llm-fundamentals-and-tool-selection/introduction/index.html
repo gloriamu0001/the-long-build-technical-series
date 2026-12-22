@@ -6,18 +6,18 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Introduction · LLM fundamentals and tool selection</title>
+<title>0. Introduction · LLM fundamentals and tool selection</title>
 <meta name="description" content="Why AI assistants forget, make things up and run out of usage, and how to choose a model, an assistant and a plan: Claude, ChatGPT or Gemini, free or $20.">
 <link rel="canonical" href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/introduction/">
 <meta property="og:url" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/introduction/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Introduction · LLM fundamentals and tool selection">
+<meta property="og:title" content="0. Introduction · LLM fundamentals and tool selection">
 <meta property="og:description" content="Why AI assistants forget, make things up and run out of usage. Then six choices: the model, chat or agent, Claude, ChatGPT or Gemini, the plan and more.">
 <meta property="og:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/visual/cover-og-c.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Introduction · LLM fundamentals and tool selection">
+<meta name="twitter:title" content="0. Introduction · LLM fundamentals and tool selection">
 <meta name="twitter:description" content="Why AI assistants forget, make things up and run out of usage. Then six choices: the model, chat or agent, Claude, ChatGPT or Gemini, the plan and more.">
 <meta name="twitter:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/visual/cover-og-c.png">
 <script>(function(){var s=null;try{s=localStorage.getItem('tlb-theme');}catch(e){}var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</script>
@@ -1349,9 +1349,9 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <div class="wrap">
 <nav class="toc" id="toc" aria-label="Chapters"><div class="toc-head"><p class="toc-title">Tutorial 1.1 · Chapters</p><button class="toc-close" type="button">Close <span aria-hidden="true">✕</span></button></div><div class="toc-list"><ol>
 <li class="h2 cp-home"><a href="../"><span class="cp-tn"></span><span>Tutorial start</span></a></li>
-<li class="h2" data-cp="introduction"><a href="#introduction"><span class="cp-tn"></span><span>Introduction</span></a></li>
+<li class="h2" data-cp="introduction"><a href="#introduction"><span class="cp-tn">0. </span><span>Introduction</span></a></li>
 <li class="h2" data-cp="how-a-model-writes-an-answer"><a href="../1-how-a-model-writes-an-answer/"><span class="cp-tn">1. </span><span>What happens when you send AI a message?</span></a></li>
-<li class="h2" data-cp="why-a-long-chat-gets-worse"><a href="../2-why-a-long-chat-gets-worse/"><span class="cp-tn">2. </span><span>Why a long chat gets worse with every message</span></a></li>
+<li class="h2" data-cp="why-a-long-chat-gets-worse"><a href="../2-why-a-long-chat-gets-worse/"><span class="cp-tn">2. </span><span>Why a very long chat gets worse</span></a></li>
 <li class="h2" data-cp="why-ai-states-wrong-things-so-confidently"><a href="../3-why-ai-states-wrong-things-so-confidently/"><span class="cp-tn">3. </span><span>Why AI makes things up and sounds so sure</span></a></li>
 <li class="h2" data-cp="how-to-catch-a-wrong-answer"><a href="../4-how-to-catch-a-wrong-answer/"><span class="cp-tn">4. </span><span>How to catch a made‑up answer in three steps</span></a></li>
 <li class="h2" data-cp="when-to-let-the-assistant-carry-out-a-whole-task"><a href="../5-when-to-let-the-assistant-carry-out-a-whole-task/"><span class="cp-tn">5. </span><span>When to hand AI the whole task</span></a></li>
@@ -1364,7 +1364,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 </ol></div></nav>
 <div class="toc-scrim" hidden></div>
 <main class="cp-page" data-tid="D1.1" data-cps="[[&quot;how-a-model-writes-an-answer&quot;,&quot;../1-how-a-model-writes-an-answer/&quot;],[&quot;why-a-long-chat-gets-worse&quot;,&quot;../2-why-a-long-chat-gets-worse/&quot;],[&quot;why-ai-states-wrong-things-so-confidently&quot;,&quot;../3-why-ai-states-wrong-things-so-confidently/&quot;],[&quot;how-to-catch-a-wrong-answer&quot;,&quot;../4-how-to-catch-a-wrong-answer/&quot;],[&quot;when-to-let-the-assistant-carry-out-a-whole-task&quot;,&quot;../5-when-to-let-the-assistant-carry-out-a-whole-task/&quot;],[&quot;which-model-to-use-and-how-hard-it-should-think&quot;,&quot;../6-which-model-to-use-and-how-hard-it-should-think/&quot;],[&quot;does-it-matter-which-assistant-you-use&quot;,&quot;../7-does-it-matter-which-assistant-you-use/&quot;],[&quot;do-you-need-a-paid-plan&quot;,&quot;../8-do-you-need-a-paid-plan/&quot;],[&quot;when-you-need-images-video-or-voice&quot;,&quot;../9-when-you-need-images-video-or-voice/&quot;],[&quot;can-you-run-a-model-on-your-own-computer&quot;,&quot;../10-can-you-run-a-model-on-your-own-computer/&quot;],[&quot;mistakes-to-avoid-with-ai-assistants&quot;,&quot;../11-mistakes-to-avoid-with-ai-assistants/&quot;]]" data-intro="../introduction/">
-<p class="cp-kick">1 min</p>
+<p class="cp-kick"><b>Chapter 0</b> · 1 min</p>
 <section class="sec">
 <h1 class="cp-h1" id="introduction">Introduction</h1>
 <div class="intro">

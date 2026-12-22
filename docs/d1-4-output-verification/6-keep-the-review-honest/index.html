@@ -1343,7 +1343,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <div class="wrap">
 <nav class="toc" id="toc" aria-label="Chapters"><div class="toc-head"><p class="toc-title">Tutorial 1.4 · Chapters</p><button class="toc-close" type="button">Close <span aria-hidden="true">✕</span></button></div><div class="toc-list"><ol>
 <li class="h2 cp-home"><a href="../"><span class="cp-tn"></span><span>Tutorial start</span></a></li>
-<li class="h2" data-cp="introduction"><a href="../introduction/"><span class="cp-tn"></span><span>Introduction</span></a></li>
+<li class="h2" data-cp="introduction"><a href="../introduction/"><span class="cp-tn">0. </span><span>Introduction</span></a></li>
 <li class="h2" data-cp="why-an-agents-done-isnt-proof"><a href="../1-why-an-agents-done-isnt-proof/"><span class="cp-tn">1. </span><span>Why an agent's "done" isn't proof</span></a></li>
 <li class="h2" data-cp="check-the-work-itself"><a href="../2-check-the-work-itself/"><span class="cp-tn">2. </span><span>Check the work itself, not what the agent says about it</span></a></li>
 <li class="h2" data-cp="test-what-the-work-does"><a href="../3-test-what-the-work-does/"><span class="cp-tn">3. </span><span>Test what the work does, not how it was made</span></a></li>
@@ -1361,9 +1361,9 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <p><strong>Your question can invite a yes.</strong> "The prices are all correct, aren't they?" leans toward agreement. The UK's AI Security Institute gave GPT-4o, GPT-5 and Claude Sonnet 4.5 the same claims twice: once as a confident statement, once as a question. The models went along with the statement far more often: <a href="https://www.aisi.gov.uk/blog/ask-dont-tell-reducing-sycophancy-in-large-language-models-2" target="_blank" rel="noopener">the gap was 24 percentage points</a>, and turning the statement into a question worked better than telling the model not to agree. A model reads your statement as the view you hold and leans towards it. (The test prompts had no clear right answer, so the size of the gap on a price check will differ.) <span class="key">Ask questions that have to be answered from the work.</span></p>
 <figure class="fig tbl"><table class="rtable">
 <thead><tr><th scope="col">Instead of</th><th scope="col">Ask</th><th scope="col">Why</th></tr></thead><tbody>
-<tr><th scope="row">"Are all the prices right?"</th><td data-label="Ask">"For each price, quote the line on its saved page that shows it."</td><td data-label="Why">A quote can be checked; a yes can't</td></tr>
-<tr><th scope="row">"Did you cover every competitor?"</th><td data-label="Ask">"List the competitors in the inputs folder, then the rows in the table."</td><td data-label="Why">You compare two lists yourself</td></tr>
-<tr><th scope="row">"This looks good, doesn't it?"</th><td data-label="Ask">"What would a sceptical product lead question first in this report?"</td><td data-label="Why">It asks for problems without demanding them</td></tr>
+<tr><th scope="row">"Are all the prices right?"</th><td data-label="Ask">"For each price, quote the line on the shop's page that shows it."</td><td data-label="Why">A quote can be checked; a yes can't</td></tr>
+<tr><th scope="row">"Did you check every shop?"</th><td data-label="Ask">"List every shop page you opened, and the price you read on each."</td><td data-label="Why">You compare the list with the table yourself</td></tr>
+<tr><th scope="row">"This looks good, doesn't it?"</th><td data-label="Ask">"What would a careful shopper question first in this comparison?"</td><td data-label="Why">It asks for problems without demanding them</td></tr>
 </tbody></table></figure>
 <p><strong>Your pushback can talk it out of a right answer.</strong> If you tell a model it's wrong, it may agree with you even when it was right. In one 2025 test, where the user insisted on a wrong answer to a factual question, GPT-5 <a href="https://arxiv.org/abs/2511.17220" target="_blank" rel="noopener">switched to the user's answer 4% of the time</a>, against 80% for the older GPT-4. Newer models give in far less often, but in a review you can't tell which answer is the one in twenty-five.</p>
 <p><span class="key">When a model changes its answer after you push back, go to the source before you accept either version.</span></p>

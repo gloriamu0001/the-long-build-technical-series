@@ -2,15 +2,15 @@
 
 # The Long Build · Technical Series
 
-**You use AI for simple tasks. This course takes you from working well with AI to launching an app with paying users. No coding background needed.**
+**You use AI for simple tasks. This course takes you from working well with AI to building AI systems that other people rely on. No coding background needed.**
 
-A free course of 36 planned tutorials on one illustrated course map, published one at a time. For working professionals who want to build with AI, at about 2–3 hours a week.
+A free course of 43 planned tutorials on one illustrated course map, published one at a time. For working professionals who want to build with AI, at about 2–3 hours a week.
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
 
 [Open the course map](https://gloriamu0001.github.io/the-long-build-technical-series/) · [Start with tutorial 1.1](https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/) · [Get each new tutorial by email](https://gloriamu.substack.com/subscribe)
 
-<img src="docs/readme-images/social-preview.png" alt="The Long Build · Technical Series: from simple AI tasks to an app with paying users. A free course for professionals with no coding background. Beside the text, an illustrated town with five buildings on one road. The first has eight numbered yellow stops; the others are still grey." width="100%">
+<img src="docs/readme-images/social-preview.png" alt="The Long Build · Technical Series: from simple AI tasks to AI systems that other people rely on. A free course for professionals with no coding background. Beside the text, an illustrated town with five buildings on one road. The first has eight numbered yellow stops; the others are still grey." width="100%">
 
 </div>
 
@@ -21,13 +21,13 @@ A free course of 36 planned tutorials on one illustrated course map, published o
 Most guides to building with AI are out of date. Today's models are very capable, so the skills a builder needs have changed. The skills that grow are directing the AI and checking its work, not writing the code yourself. This course teaches only what still matters, and spends none of your time on the rest.
 
 - **For people with no coding background.** It is written for working professionals in roles such as marketing, consulting or operations, who use AI only for simple tasks today.
-- **A route, not a pile of tutorials.** The course is a map of 36 stops in five districts. Each district has a goal: a real result you can show.
+- **A route, not a pile of tutorials.** The course is a map of 43 stops in five districts. Each district has a goal: a real result you can show.
 - **Current.** Each tutorial shows the date it was last checked, and uses the models and tools of that date.
 - **Ready to use.** Each tutorial gives you prompts to copy, the tools and settings to choose, and the common mistakes with the fix for each.
 
 ## What you get
 
-**A course map.** The home page is an illustrated town. Each district is a building, and each tutorial is a numbered stop on the road through it. A yellow stop is published, a white stop is coming soon, and a dashed stop is planned. When you finish a tutorial, you can stamp it "Done" on your map.
+**A course map.** The home page is an illustrated town. Each district is a building, and each tutorial is a numbered stop on the road through it. A yellow stop is published, and a white stop is coming soon. When you finish a tutorial, you can stamp it "Done" on your map.
 
 <img src="docs/readme-images/course-map.png" alt="The course map: an illustrated town with the Apprentice Workshop, the Night-Shift Factory, the Corner Shop, the Busy Market and the Lab on the Hill, joined by one road. Each building has one sentence on what you will be able to do after it. Stops 1.1 to 1.8 are yellow, and a pink 'Start here' sign marks stop 1.1." width="100%">
 
@@ -38,12 +38,12 @@ Most guides to building with AI are out of date. Today's models are very capable
 | District | What you learn | What you have at the end | Tutorials |
 | --- | --- | --- | --- |
 | 1. The Apprentice Workshop | Working with AI | A multi-step work task completed with AI, all output verified | 8 |
-| 2. The Night-Shift Factory | Automation | A scheduled automation running unattended on a work task, with a test set, safe keys and a spend limit | 8 |
-| 3. The Corner Shop | Your first web application | A password-protected web tool at a public web address, with no exposed data and with backups | 6 |
-| 4. The Busy Market | Production applications | A deployed application with users and live payments | 9 |
-| 5. The Lab on the Hill (planned) | AI-native applications | An AI feature in production with evals, tracing and cost limits | 5 |
+| 2. The Night-Shift Factory | Automation | A recurring part of your work that runs without you, tested and within limits you set, and a coding agent set up for every later project | 10 |
+| 3. The Corner Shop | Your first web application | A web tool that a few colleagues use, behind a password or a login, with no exposed data and with backups | 7 |
+| 4. The Busy Market | Production applications | An application people can depend on: tested, secured, monitored and recoverable, with live payments if you charge for it | 11 |
+| 5. The Lab on the Hill | AI-native applications | An AI system for your own field, scored by your own tests, that other people rely on | 7 |
 
-Districts 1 to 4 will be written. District 5 is planned.
+All five districts will be written, in this order.
 
 ## Start here: tutorial 1.1
 

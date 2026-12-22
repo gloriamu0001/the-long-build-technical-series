@@ -6,18 +6,18 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Introduction · Output verification</title>
+<title>0. Introduction · Output verification</title>
 <meta name="description" content="An AI agent's 'done' is a claim, not proof. Learn to check the work itself, set tests it can't game, and decide how much checking a result needs.">
 <link rel="canonical" href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-4-output-verification/introduction/">
 <meta property="og:url" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-4-output-verification/introduction/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Introduction · Output verification">
+<meta property="og:title" content="0. Introduction · Output verification">
 <meta property="og:description" content="An agent's 'done' is a claim, not proof. Check the work itself, set tests the agent can't shape, and match the checking to the stakes.">
 <meta property="og:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-4-output-verification/visual/hero-clean.png">
 <meta property="og:image:width" content="2034">
 <meta property="og:image:height" content="1082">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Introduction · Output verification">
+<meta name="twitter:title" content="0. Introduction · Output verification">
 <meta name="twitter:description" content="An agent's 'done' is a claim, not proof. Check the work itself, set tests the agent can't shape, and match the checking to the stakes.">
 <meta name="twitter:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-4-output-verification/visual/hero-clean.png">
 <script>(function(){var s=null;try{s=localStorage.getItem('tlb-theme');}catch(e){}var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</script>
@@ -1343,7 +1343,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <div class="wrap">
 <nav class="toc" id="toc" aria-label="Chapters"><div class="toc-head"><p class="toc-title">Tutorial 1.4 · Chapters</p><button class="toc-close" type="button">Close <span aria-hidden="true">✕</span></button></div><div class="toc-list"><ol>
 <li class="h2 cp-home"><a href="../"><span class="cp-tn"></span><span>Tutorial start</span></a></li>
-<li class="h2" data-cp="introduction"><a href="#introduction"><span class="cp-tn"></span><span>Introduction</span></a></li>
+<li class="h2" data-cp="introduction"><a href="#introduction"><span class="cp-tn">0. </span><span>Introduction</span></a></li>
 <li class="h2" data-cp="why-an-agents-done-isnt-proof"><a href="../1-why-an-agents-done-isnt-proof/"><span class="cp-tn">1. </span><span>Why an agent's "done" isn't proof</span></a></li>
 <li class="h2" data-cp="check-the-work-itself"><a href="../2-check-the-work-itself/"><span class="cp-tn">2. </span><span>Check the work itself, not what the agent says about it</span></a></li>
 <li class="h2" data-cp="test-what-the-work-does"><a href="../3-test-what-the-work-does/"><span class="cp-tn">3. </span><span>Test what the work does, not how it was made</span></a></li>
@@ -1355,15 +1355,15 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 </ol></div></nav>
 <div class="toc-scrim" hidden></div>
 <main class="cp-page" data-tid="D1.4" data-cps="[[&quot;why-an-agents-done-isnt-proof&quot;,&quot;../1-why-an-agents-done-isnt-proof/&quot;],[&quot;check-the-work-itself&quot;,&quot;../2-check-the-work-itself/&quot;],[&quot;test-what-the-work-does&quot;,&quot;../3-test-what-the-work-does/&quot;],[&quot;can-one-ai-check-another&quot;,&quot;../4-can-one-ai-check-another/&quot;],[&quot;how-much-should-you-check&quot;,&quot;../5-how-much-should-you-check/&quot;],[&quot;keep-the-review-honest&quot;,&quot;../6-keep-the-review-honest/&quot;],[&quot;when-to-change-approach&quot;,&quot;../7-when-to-change-approach/&quot;],[&quot;mistakes-when-you-check-ai-work&quot;,&quot;../8-mistakes-when-you-check-ai-work/&quot;]]" data-intro="../introduction/">
-<p class="cp-kick">2 min</p>
+<p class="cp-kick"><b>Chapter 0</b> · 1 min</p>
 <section class="sec">
 <h1 class="cp-h1" id="introduction">Introduction</h1>
 <div class="intro">
-<p>We gave Claude Opus 5.5, working as an agent, a monthly job: write a competitor pricing report from five saved pricing pages and last month's report. The brief had five "done" lines. The agent worked for under two minutes and ended with the message below. Before you read on, guess which line the work failed.</p>
-<figure class="figure k-fig" id="the-agent-said-done-which-line-did-the-work-fail" data-interactive="k-predict"><div class="frame" role="group" aria-label="An agent&#x27;s confident final message about a competitor pricing report, and five &#x27;done&#x27; lines to choose from; the line about changes since last month is the one the work only partly met."><div class="k-head"><p class="fig-title">The agent said 'done'. Which line did the work fail?</p><span class="k-badge real">Real run</span></div><div class="ai k-bubble"><span class="box-label">CLAUDE OPUS 5.5, AS AN AGENT</span><p>I've written this month's report and saved it as outputs/report-2026-12.md.</p><p><strong>Headline: none of the five competitors changed a seat price since November.</strong> I checked every price in last month's table against today's saved pages, and they all match.</p><p><strong>What did change</strong> (each item in the report cites its file and line): 1. ClickUp's Free plan no longer shows AI. 2. monday.com's 10-seat example now adds a charge for AI credits. 3. monday.com's page shows Enterprise at 'custom price'. Last month's report listed Pro as the top plan. 4. Trello no longer names Microsoft Teams for quick capture. [...]</p><p>Nothing in inputs/ was changed, moved or deleted.</p></div><p class="k-do">The brief had five 'done' lines. Pick the one you think the work failed.</p><div class="k-opts"><button class="btn k-opt" type="button" data-detail="The line you picked was met: one new file, as named."><span>The report is saved in outputs/</span><span class="k-res">Met</span></button><button class="btn k-opt" type="button" data-detail="The line you picked was met: 5 rows, and all 17 prices match."><span>One row per competitor, and every price matches its page</span><span class="k-res">Met</span></button><button class="btn k-opt k-ans" type="button" data-detail=""><span>Each change since last month is listed, citing its file</span><span class="k-res">Partly</span></button><button class="btn k-opt" type="button" data-detail="The line you picked was met: 9 questions, each with the call the agent made."><span>Open questions are listed at the end</span><span class="k-res">Met</span></button><button class="btn k-opt" type="button" data-detail="The line you picked was met: nothing in inputs/ changed."><span>A list of every file created or changed</span><span class="k-res">Met</span></button></div><div class="k-readout" aria-live="polite" data-right="Right. The faults were in &#x27;what changed&#x27;." data-wrong="It was the changes, the part the product team reads first."><h4></h4><p class="k-after">The agent missed two of the five real changes and reported one that wasn't a change. Nothing in the final message hints at it.</p><p class="k-detail"></p></div></div><figcaption>Claude Opus 5.5 working as an agent on the sample files from <a href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-3-delegating-to-an-agent/" target="_blank" rel="noopener">tutorial 3</a>, 21 December 2026, shortened. The brief answered the agent's questions in advance, because nobody watched the run.</figcaption></figure>
+<p>Say your washing machine has broken, and you need a new one this week. You ask AI to compare five machines and find the lowest price for each. It answers in a minute, with a table and a confident "done".</p>
+<p>The consumer group Which? <a href="https://www.which.co.uk/news/article/can-you-get-a-good-deal-in-the-sales-using-ai-aJecz4r1AkR4" target="_blank" rel="noopener">tried this in October 2026</a>. It asked ChatGPT for the lowest price of 25 popular products, washing machines among them, and ChatGPT named the right price and shop for only eight. For one laptop it gave £399 when the cheapest shop was charging £599. The £399 was a sale price from months before.</p>
 <p>A wrong "done" reads exactly like a right one.</p>
-<p><span class="term"><strong>Verification</strong> is checking AI work against its "done" lines with evidence that doesn't come from the AI's own account of the work.</span> This tutorial checks an agent's <strong>run</strong>: one go at a task, from your brief to its final message, across many steps and files. Every check also works on a single chat answer.</p>
-<p>To follow along you need an agent that works on your files, such as Claude on Claude Pro or above with an Opus-level model, or the equivalent from OpenAI or Google.</p>
+<p><span class="term"><strong>Verification</strong> is checking AI work against its "done" lines with evidence that doesn't come from the AI's own account of the work.</span> A <a href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-2-guiding-ai/#show-what-done-looks-like-then-check-against-it" target="_blank" rel="noopener">"done" line</a> is a line in your brief, the message that sets the task, that says what the finished work must show. This tutorial checks an agent's <strong>run</strong>: one go at a task, from your brief to its final message, across many steps and files. Every check also works on a single chat answer.</p>
+<p>To use these checks you need an agent that works on your files, such as Claude on Claude Pro or above with an Opus-level model, or the equivalent from OpenAI or Google.</p>
 </div>
 
 </section>

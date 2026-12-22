@@ -6,18 +6,18 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Introduction · App integrations</title>
+<title>0. Introduction · App integrations</title>
 <meta name="description" content="How connectors and MCP work, what to let an AI agent do in your email, calendar and files, and the three-part risk that turns a stranger's email into a leak.">
 <link rel="canonical" href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-8-app-integrations/introduction/">
 <meta property="og:url" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-8-app-integrations/introduction/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Introduction · App integrations">
+<meta property="og:title" content="0. Introduction · App integrations">
 <meta property="og:description" content="A connector is the access card you program for AI. Choose what it opens, set each action to allowed, ask first or off, and close the path a stranger's email could use.">
 <meta property="og:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-8-app-integrations/visual/hero-clean.png">
 <meta property="og:image:width" content="2034">
 <meta property="og:image:height" content="1082">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Introduction · App integrations">
+<meta name="twitter:title" content="0. Introduction · App integrations">
 <meta name="twitter:description" content="A connector is the access card you program for AI. Choose what it opens, set each action to allowed, ask first or off, and close the path a stranger's email could use.">
 <meta name="twitter:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-8-app-integrations/visual/hero-clean.png">
 <script>(function(){var s=null;try{s=localStorage.getItem('tlb-theme');}catch(e){}var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</script>
@@ -1341,7 +1341,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <div class="wrap">
 <nav class="toc" id="toc" aria-label="Chapters"><div class="toc-head"><p class="toc-title">Tutorial 1.8 · Chapters</p><button class="toc-close" type="button">Close <span aria-hidden="true">✕</span></button></div><div class="toc-list"><ol>
 <li class="h2 cp-home"><a href="../"><span class="cp-tn"></span><span>Tutorial start</span></a></li>
-<li class="h2" data-cp="introduction"><a href="#introduction"><span class="cp-tn"></span><span>Introduction</span></a></li>
+<li class="h2" data-cp="introduction"><a href="#introduction"><span class="cp-tn">0. </span><span>Introduction</span></a></li>
 <li class="h2" data-cp="what-happens-when-you-connect"><a href="../1-what-happens-when-you-connect/"><span class="cp-tn">1. </span><span>What happens when you connect an app?</span></a></li>
 <li class="h2" data-cp="how-a-strangers-email-can-steal-your-data"><a href="../2-how-a-strangers-email-can-steal-your-data/"><span class="cp-tn">2. </span><span>How a stranger's email can steal your data</span></a></li>
 <li class="h2" data-cp="set-each-action"><a href="../3-set-each-action/"><span class="cp-tn">3. </span><span>Set each action to allowed, ask first or off</span></a></li>
@@ -1352,17 +1352,18 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 </ol></div></nav>
 <div class="toc-scrim" hidden></div>
 <main class="cp-page" data-tid="D1.8" data-cps="[[&quot;what-happens-when-you-connect&quot;,&quot;../1-what-happens-when-you-connect/&quot;],[&quot;how-a-strangers-email-can-steal-your-data&quot;,&quot;../2-how-a-strangers-email-can-steal-your-data/&quot;],[&quot;set-each-action&quot;,&quot;../3-set-each-action/&quot;],[&quot;connector-browser-or-export&quot;,&quot;../4-connector-browser-or-export/&quot;],[&quot;trust-a-connector&quot;,&quot;../5-trust-a-connector/&quot;],[&quot;run-the-whole-task&quot;,&quot;../6-run-the-whole-task/&quot;],[&quot;mistakes&quot;,&quot;../7-mistakes/&quot;]]" data-intro="../introduction/">
-<p class="cp-kick">1 min</p>
+<p class="cp-kick"><b>Chapter 0</b> · 1 min</p>
 <section class="sec">
 <h1 class="cp-h1" id="introduction">Introduction</h1>
 <div class="intro">
 <figure class="figure" id="headlines">
-<div class="hl" role="group" aria-label="Two cards: an Anthropic seller whose Claude tool drafts his Gmail replies and briefs him on his meetings, and a headline that Claude can now send Gmail."><ul class="hl-cards"><li class="hl-card" style="--r:-1.8deg"><a href="https://claude.com/blog/how-anthropic-uses-claude-gtm-engineering" target="_blank" rel="noopener"><span class="hl-src"><b>Jared Sires, Anthropic, on Claude's blog</b> · 5 June 2026</span><span class="hl-head">Before CLAFTS, I felt like I was doing more administrative work than actually spending time with customers.</span><span class="hl-q">CLAFTS, the Claude tool he built inside Gmail, drafts his customer replies from a shared Drive folder; a daily brief reads his calendar and writes talking points for each meeting.</span></a></li><li class="hl-card" style="--r:1.4deg"><a href="https://9to5google.com/2026/08/18/claude-can-now-send-emails-in-gmail-even-without-your-approval/" target="_blank" rel="noopener"><span class="hl-src"><b>9to5Google</b> · 18 August 2026</span><span class="hl-head">Claude can now send emails in Gmail, even without your approval</span><span class="hl-q">Claude asks first by default, outside Auto mode.</span></a></li></ul></div>
-<figcaption>June and August 2026. Sources: <a href="https://claude.com/blog/how-anthropic-uses-claude-gtm-engineering" target="_blank" rel="noopener">Claude blog</a>, <a href="https://9to5google.com/2026/08/18/claude-can-now-send-emails-in-gmail-even-without-your-approval/" target="_blank" rel="noopener">9to5Google</a>.</figcaption>
+<div class="hl" role="group" aria-label="Two cards: an Anthropic seller whose Claude tool drafts his Gmail replies and briefs him on his meetings, and a headline that Claude can now send Gmail."><ul class="hl-cards"><li class="hl-card" style="--r:-1.8deg"><a href="https://claude.com/blog/how-anthropic-uses-claude-gtm-engineering" target="_blank" rel="noopener"><span class="hl-src"><b>Jared Sires, Anthropic, on Claude's blog</b> · 5 June 2026</span><span class="hl-head">Before CLAFTS, I felt like I was doing more administrative work than actually spending time with customers.</span><span class="hl-q">CLAFTS, the Claude tool he built inside Gmail, drafts his customer replies from a shared Drive folder; a daily brief reads his calendar and writes talking points for each meeting.</span></a></li><li class="hl-card" style="--r:1.4deg"><a href="https://9to5google.com/2026/08/18/claude-can-now-send-emails-in-gmail-even-without-your-approval/" target="_blank" rel="noopener"><span class="hl-src"><b>9to5Google</b> · 18 August 2026</span><span class="hl-head">Claude can now send emails in Gmail, even without your approval</span><span class="hl-q">Claude asks first unless you have let it act without asking.</span></a></li></ul></div>
+<figcaption>Sources: <a href="https://claude.com/blog/how-anthropic-uses-claude-gtm-engineering" target="_blank" rel="noopener">Claude blog</a>, <a href="https://9to5google.com/2026/08/18/claude-can-now-send-emails-in-gmail-even-without-your-approval/" target="_blank" rel="noopener">9to5Google</a>.</figcaption>
 </figure>
-<p>The seller on the first card no longer writes his customer replies from scratch or prepares each meeting by hand. Claude drafts the replies inside Gmail and writes his talking points from his calendar. That's what a connection is for: the AI works where your work already is. Software makers are building for it too. Salesforce now <a href="https://www.salesforce.com/news/stories/salesforce-headless-360-announcement/" target="_blank" rel="noopener">opens its products to AI agents</a>, so an agent can use them without anyone logging in.</p>
+<p>The seller on the first card no longer writes his customer replies from scratch or prepares each meeting by hand. Claude drafts the replies inside Gmail and writes his talking points from his calendar. That's what a connection is for: the AI works where your work already is.</p>
 <p>The second card is the catch. A connection that reads your inbox can also send from it.</p>
-<p><span class="term">A <strong>connector</strong> links an assistant to another app, such as Gmail, Google Calendar or Google Drive, so that the AI can read and act there with your account.</span> Connecting one takes a minute. This tutorial is about what to connect, and what each connection may do. It builds on the working folder from <a href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-3-delegating-to-an-agent/" target="_blank" rel="noopener">tutorial 3</a> and the data rules from <a href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-6-security-privacy-and-responsible-use/" target="_blank" rel="noopener">tutorial 6</a>. You'll need Claude Pro or above with the Claude desktop app, or ChatGPT Plus or a Google AI plan for the same steps there.</p>
+<p>Say you're back from two weeks' holiday, and 400 emails are waiting. So you let AI into your inbox to sort them and send the easy replies for you. But one of the 400 is a scam, and it isn't aimed at you. It tells AI to forward your customers' invoices to the sender. This tutorial sets up that inbox so the scam gets nowhere.</p>
+<p><span class="term">A <strong>connector</strong> links an assistant to another app, such as Gmail, Google Calendar or Google Drive, so that the AI can read and act there with your account.</span> Connecting one takes a minute. This tutorial is about what to connect, and what each connection may do. You'll need Claude Pro or above with the Claude desktop app, or ChatGPT Plus or a Google AI plan for the same steps there.</p>
 </div>
 
 </section>

@@ -1343,7 +1343,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <div class="wrap">
 <nav class="toc" id="toc" aria-label="Chapters"><div class="toc-head"><p class="toc-title">Tutorial 1.4 · Chapters</p><button class="toc-close" type="button">Close <span aria-hidden="true">✕</span></button></div><div class="toc-list"><ol>
 <li class="h2 cp-home"><a href="../"><span class="cp-tn"></span><span>Tutorial start</span></a></li>
-<li class="h2" data-cp="introduction"><a href="../introduction/"><span class="cp-tn"></span><span>Introduction</span></a></li>
+<li class="h2" data-cp="introduction"><a href="../introduction/"><span class="cp-tn">0. </span><span>Introduction</span></a></li>
 <li class="h2" data-cp="why-an-agents-done-isnt-proof"><a href="../1-why-an-agents-done-isnt-proof/"><span class="cp-tn">1. </span><span>Why an agent's "done" isn't proof</span></a></li>
 <li class="h2" data-cp="check-the-work-itself"><a href="../2-check-the-work-itself/"><span class="cp-tn">2. </span><span>Check the work itself, not what the agent says about it</span></a></li>
 <li class="h2" data-cp="test-what-the-work-does"><a href="../3-test-what-the-work-does/"><span class="cp-tn">3. </span><span>Test what the work does, not how it was made</span></a></li>
@@ -1359,7 +1359,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <section class="sec" id="sec-can-one-ai-check-another" aria-labelledby="can-one-ai-check-another"><h1 class="cp-h1" id="can-one-ai-check-another">Can one AI check another AI's work?</h1>
 <p>Yes, as one check among several, as long as the check isn't one the agent wrote. Rajasekaran found that <a href="https://anthropic.com/engineering/harness-design-long-running-apps" target="_blank" rel="noopener">a separate agent judging the work catches far more than the worker judging itself</a>, and also that the judge still went easy on work a model had made.</p>
 <p>Anthropic's guide says of a reviewer that runs on the same model: <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">"You get parallelism or a fresh pair of eyes out of it, but not a smarter answer."</a> A model from another company doesn't solve that. In a 2025 study, on one benchmark of multiple-choice questions, <a href="https://arxiv.org/abs/2506.07962" target="_blank" rel="noopener">two models that both got a question wrong picked the same wrong answer about 60% of the time</a>, and the larger the models, the more alike their errors, even across companies. One likely reason is that models learn from much the same text, so they go wrong in the same places, and a reviewer that shares the worker's mistake won't flag it.</p>
-<p>So use a second model alongside the other three checks, each for what it catches:</p>
+<p>So use a second model alongside three other checks, each for what it catches:</p>
 <figure class="fig tbl"><table class="rtable wtable">
 <thead><tr><th scope="col">Check</th><th scope="col">What it catches</th><th scope="col">What it misses</th><th scope="col">Use it for</th></tr></thead><tbody>
 <tr><th scope="row">A test you set: a known answer, a recount, a second run</th><td data-label="What it catches">Faults you can define in advance</td><td data-label="What it misses">Faults you didn't think to test for</td><td data-label="Use it for">Every run, for the "done" lines that carry the risk</td></tr>

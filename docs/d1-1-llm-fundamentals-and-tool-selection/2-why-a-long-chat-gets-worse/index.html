@@ -6,18 +6,18 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2. Why a long chat gets worse with every message · LLM fundamentals and tool selection</title>
+<title>2. Why a very long chat gets worse · LLM fundamentals and tool selection</title>
 <meta name="description" content="Why AI assistants forget, make things up and run out of usage, and how to choose a model, an assistant and a plan: Claude, ChatGPT or Gemini, free or $20.">
 <link rel="canonical" href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/2-why-a-long-chat-gets-worse/">
 <meta property="og:url" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/2-why-a-long-chat-gets-worse/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="2. Why a long chat gets worse with every message · LLM fundamentals and tool selection">
+<meta property="og:title" content="2. Why a very long chat gets worse · LLM fundamentals and tool selection">
 <meta property="og:description" content="Why AI assistants forget, make things up and run out of usage. Then six choices: the model, chat or agent, Claude, ChatGPT or Gemini, the plan and more.">
 <meta property="og:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/visual/cover-og-c.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2. Why a long chat gets worse with every message · LLM fundamentals and tool selection">
+<meta name="twitter:title" content="2. Why a very long chat gets worse · LLM fundamentals and tool selection">
 <meta name="twitter:description" content="Why AI assistants forget, make things up and run out of usage. Then six choices: the model, chat or agent, Claude, ChatGPT or Gemini, the plan and more.">
 <meta name="twitter:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-1-llm-fundamentals-and-tool-selection/visual/cover-og-c.png">
 <script>(function(){var s=null;try{s=localStorage.getItem('tlb-theme');}catch(e){}var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</script>
@@ -1349,9 +1349,9 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <div class="wrap">
 <nav class="toc" id="toc" aria-label="Chapters"><div class="toc-head"><p class="toc-title">Tutorial 1.1 · Chapters</p><button class="toc-close" type="button">Close <span aria-hidden="true">✕</span></button></div><div class="toc-list"><ol>
 <li class="h2 cp-home"><a href="../"><span class="cp-tn"></span><span>Tutorial start</span></a></li>
-<li class="h2" data-cp="introduction"><a href="../introduction/"><span class="cp-tn"></span><span>Introduction</span></a></li>
+<li class="h2" data-cp="introduction"><a href="../introduction/"><span class="cp-tn">0. </span><span>Introduction</span></a></li>
 <li class="h2" data-cp="how-a-model-writes-an-answer"><a href="../1-how-a-model-writes-an-answer/"><span class="cp-tn">1. </span><span>What happens when you send AI a message?</span></a></li>
-<li class="h2" data-cp="why-a-long-chat-gets-worse"><a href="#why-a-long-chat-gets-worse"><span class="cp-tn">2. </span><span>Why a long chat gets worse with every message</span></a></li>
+<li class="h2" data-cp="why-a-long-chat-gets-worse"><a href="#why-a-long-chat-gets-worse"><span class="cp-tn">2. </span><span>Why a very long chat gets worse</span></a></li>
 <li class="h2" data-cp="why-ai-states-wrong-things-so-confidently"><a href="../3-why-ai-states-wrong-things-so-confidently/"><span class="cp-tn">3. </span><span>Why AI makes things up and sounds so sure</span></a></li>
 <li class="h2" data-cp="how-to-catch-a-wrong-answer"><a href="../4-how-to-catch-a-wrong-answer/"><span class="cp-tn">4. </span><span>How to catch a made‑up answer in three steps</span></a></li>
 <li class="h2" data-cp="when-to-let-the-assistant-carry-out-a-whole-task"><a href="../5-when-to-let-the-assistant-carry-out-a-whole-task/"><span class="cp-tn">5. </span><span>When to hand AI the whole task</span></a></li>
@@ -1365,7 +1365,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <div class="toc-scrim" hidden></div>
 <main class="cp-page" data-tid="D1.1" data-cps="[[&quot;how-a-model-writes-an-answer&quot;,&quot;../1-how-a-model-writes-an-answer/&quot;],[&quot;why-a-long-chat-gets-worse&quot;,&quot;../2-why-a-long-chat-gets-worse/&quot;],[&quot;why-ai-states-wrong-things-so-confidently&quot;,&quot;../3-why-ai-states-wrong-things-so-confidently/&quot;],[&quot;how-to-catch-a-wrong-answer&quot;,&quot;../4-how-to-catch-a-wrong-answer/&quot;],[&quot;when-to-let-the-assistant-carry-out-a-whole-task&quot;,&quot;../5-when-to-let-the-assistant-carry-out-a-whole-task/&quot;],[&quot;which-model-to-use-and-how-hard-it-should-think&quot;,&quot;../6-which-model-to-use-and-how-hard-it-should-think/&quot;],[&quot;does-it-matter-which-assistant-you-use&quot;,&quot;../7-does-it-matter-which-assistant-you-use/&quot;],[&quot;do-you-need-a-paid-plan&quot;,&quot;../8-do-you-need-a-paid-plan/&quot;],[&quot;when-you-need-images-video-or-voice&quot;,&quot;../9-when-you-need-images-video-or-voice/&quot;],[&quot;can-you-run-a-model-on-your-own-computer&quot;,&quot;../10-can-you-run-a-model-on-your-own-computer/&quot;],[&quot;mistakes-to-avoid-with-ai-assistants&quot;,&quot;../11-mistakes-to-avoid-with-ai-assistants/&quot;]]" data-intro="../introduction/" data-cur="why-a-long-chat-gets-worse">
 <p class="cp-kick"><b>Chapter 2 of 11</b> · 2 min</p>
-<section class="sec" id="sec-why-a-long-chat-gets-worse" aria-labelledby="why-a-long-chat-gets-worse"><h1 class="cp-h1" id="why-a-long-chat-gets-worse">Why a long chat gets worse with every message</h1>
+<section class="sec" id="sec-why-a-long-chat-gets-worse" aria-labelledby="why-a-long-chat-gets-worse"><h1 class="cp-h1" id="why-a-long-chat-gets-worse">Why a very long chat gets worse</h1>
 <p>Before the model adds each token, it reads all the tokens in front of it.</p>
 <p><span class="term">Anthropic defines the <strong>context window</strong> as <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">"all the text a language model can reference when generating a response, including the response itself"</a>.</span> Its maximum size is counted in tokens. It holds more than your latest message: the instructions that the company behind the assistant wrote for the model, the whole conversation so far, every file you uploaded, every web page the assistant fetched, and the answer as it grows. <span class="term">A <strong>chat</strong> is one conversation with an assistant: you send a message, it answers, and the next step waits for you.</span></p>
 <p>The context window is the colleague's desk. A model can answer from two places only: what it learned in training, which is fixed in its weights, and what's on the desk. A new chat starts with the desk cleared. Nothing from your last conversation is there unless you paste it in or the assistant adds it, as Claude does with <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" target="_blank" rel="noopener">what it remembers from earlier chats</a>.</p>
@@ -1392,7 +1392,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 </figure>
 <p>A long chat hurts you in two ways:</p>
 <ul><li><strong>Each message costs more than the last.</strong> The model keeps nothing between messages, so with each new one it reads the whole conversation again. <a href="https://support.claude.com/en/articles/8606394-how-large-is-claude-s-context-window" target="_blank" rel="noopener">A longer conversation takes more of your usage limit</a>.</li><li><strong>A fuller context window is read less reliably.</strong> <span class="term">Anthropic calls this <strong>context rot</strong>: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">"As token count grows, accuracy and recall degrade"</a>.</span> <span class="key">When a long chat ignores an instruction you gave an hour ago, that instruction is one sheet in a very large pile.</span></li></ul>
-<p>You'll rarely reach the maximum size. Every current Claude model has a context window of <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">1 million tokens</a>, which is about 750,000 words. But reliability drops as the context window fills, so a long chat gets worse before the window is full.</p>
+<p>You'll rarely reach the maximum size. Every current Claude model has a context window of <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">1 million tokens</a>, which is about 750,000 words. But reliability drops as the context window fills, so a long chat gets worse before the window is full. When a chat gets very long, Claude can <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" target="_blank" rel="noopener">summarise the earlier messages</a> and carry on, but a summary leaves details out.</p>
 <aside class="tip"><span class="box-label">Tip</span><p>Give each task its own chat. When the assistant forgets an instruction or repeats itself, ask for a handoff note, start a new chat and paste the note in.</p></aside>
 <div class="artefact"><div class="art-bar"><span class="art-label">PROMPT TO COPY<b>Handoff note</b></span><button class="btn copy" type="button" aria-label="Copy to clipboard">Copy</button></div><pre><code>I'm moving this task to a new chat. Write a handoff note I can paste there.
 

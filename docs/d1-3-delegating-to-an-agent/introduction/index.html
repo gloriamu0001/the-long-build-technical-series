@@ -6,18 +6,18 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Introduction · Delegating to an agent</title>
+<title>0. Introduction · Delegating to an agent</title>
 <meta name="description" content="How to hand an AI agent a multi-step task on your computer: size it, give it a folder of copies, set its permissions, correct it while it works and find every result.">
 <link rel="canonical" href="https://gloriamu0001.github.io/the-long-build-technical-series/d1-3-delegating-to-an-agent/introduction/">
 <meta property="og:url" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-3-delegating-to-an-agent/introduction/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Introduction · Delegating to an agent">
+<meta property="og:title" content="0. Introduction · Delegating to an agent">
 <meta property="og:description" content="Size the task, give the agent a folder of copies, choose what it may do without asking, and correct it while it works.">
 <meta property="og:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-3-delegating-to-an-agent/visual/hero-clean.png">
 <meta property="og:image:width" content="2034">
 <meta property="og:image:height" content="1082">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Introduction · Delegating to an agent">
+<meta name="twitter:title" content="0. Introduction · Delegating to an agent">
 <meta name="twitter:description" content="Size the task, give the agent a folder of copies, choose what it may do without asking, and correct it while it works.">
 <meta name="twitter:image" content="https://gloriamu0001.github.io/the-long-build-technical-series/d1-3-delegating-to-an-agent/visual/hero-clean.png">
 <script>(function(){var s=null;try{s=localStorage.getItem('tlb-theme');}catch(e){}var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');})();</script>
@@ -1343,7 +1343,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <div class="wrap">
 <nav class="toc" id="toc" aria-label="Chapters"><div class="toc-head"><p class="toc-title">Tutorial 1.3 · Chapters</p><button class="toc-close" type="button">Close <span aria-hidden="true">✕</span></button></div><div class="toc-list"><ol>
 <li class="h2 cp-home"><a href="../"><span class="cp-tn"></span><span>Tutorial start</span></a></li>
-<li class="h2" data-cp="introduction"><a href="#introduction"><span class="cp-tn"></span><span>Introduction</span></a></li>
+<li class="h2" data-cp="introduction"><a href="#introduction"><span class="cp-tn">0. </span><span>Introduction</span></a></li>
 <li class="h2" data-cp="how-big-a-task"><a href="../1-how-big-a-task/"><span class="cp-tn">1. </span><span>How big a task can you hand an agent?</span></a></li>
 <li class="h2" data-cp="a-folder-of-copies"><a href="../2-a-folder-of-copies/"><span class="cp-tn">2. </span><span>Give the agent a folder of copies, not your files</span></a></li>
 <li class="h2" data-cp="permission-modes"><a href="../3-permission-modes/"><span class="cp-tn">3. </span><span>Decide what the agent may do without asking</span></a></li>
@@ -1354,13 +1354,14 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 </ol></div></nav>
 <div class="toc-scrim" hidden></div>
 <main class="cp-page" data-tid="D1.3" data-cps="[[&quot;how-big-a-task&quot;,&quot;../1-how-big-a-task/&quot;],[&quot;a-folder-of-copies&quot;,&quot;../2-a-folder-of-copies/&quot;],[&quot;permission-modes&quot;,&quot;../3-permission-modes/&quot;],[&quot;where-the-agent-runs&quot;,&quot;../4-where-the-agent-runs/&quot;],[&quot;watch-and-steer&quot;,&quot;../5-watch-and-steer/&quot;],[&quot;background-and-phone&quot;,&quot;../6-background-and-phone/&quot;],[&quot;mistakes&quot;,&quot;../7-mistakes/&quot;]]" data-intro="../introduction/">
-<p class="cp-kick">1 min</p>
+<p class="cp-kick"><b>Chapter 0</b> · 1 min</p>
 <section class="sec">
 <h1 class="cp-h1" id="introduction">Introduction</h1>
 <div class="intro">
-<p>An agent can now take a whole task off your desk: read fifty files, build the table, write the report and tell you when it's done. You describe the outcome in the ordinary chat box, and it <a href="https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude" target="_blank" rel="noopener">works through the steps on its own</a>.</p>
+<p>Say your energy company says you owe £640, and you don't believe it. You download two years of bills, 24 files. You want one table of what you used, what you were charged and what you paid each month, so you can see where the £640 comes from.</p>
+<p>Copying the numbers out of 24 bills is an evening's work. An agent can take the whole task off your desk: read the files, build the table, add it up and tell you when it's done. You describe the outcome in the ordinary chat box, and it <a href="https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude" target="_blank" rel="noopener">works through the steps on its own</a>.</p>
 <p>The catch is that it works on your files. Researchers collected <a href="https://arxiv.org/abs/2604.13536" target="_blank" rel="noopener">290 public reports of AI agents harming people's files</a>. The agent had mostly overwritten files with the wrong content or deleted them, and in 42% of the reports the damage landed outside the folder it was meant to work in: in the person's own files, system files, or saved passwords and keys. The causes were the same three each time. The agent did more than it was asked, the software's limits had gaps, and people who were tired of approving let everything through. You can close all three before the agent opens a file.</p>
-<p><span class="term"><strong>Delegating to an agent</strong> means handing it a goal and the limits it works within, then taking the result back to check.</span> This tutorial is one build in five steps, and each chapter is a step:</p>
+<p><span class="term"><strong>Delegating to an agent</strong> means handing it a goal and the limits it works within, then taking the result back to check.</span> This tutorial is one build in five steps:</p>
 <ol><li><a href="../1-how-big-a-task/#how-big-a-task">Pick a task</a> you can still check.</li><li><a href="../2-a-folder-of-copies/#a-folder-of-copies">Make a working folder</a> of copies.</li><li><a href="../3-permission-modes/#permission-modes">Set what the agent may do</a> without asking.</li><li><a href="../4-where-the-agent-runs/#where-the-agent-runs">Connect the folder</a>, knowing where your files go.</li><li><a href="../5-watch-and-steer/#watch-and-steer">Send the brief</a>, then watch and steer.</li></ol>
 </div>
 
