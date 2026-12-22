@@ -1217,14 +1217,133 @@ main .cp-list li{margin:0;border-bottom:1px solid var(--hair)}
 .ww-first{margin:0 0 16px}
 .k-fig .controls[hidden]{display:none}
 main p code,main li code,main td code{overflow-wrap:anywhere}
+/* ===== The course website's tutorial pages (start page, introduction, chapters): the quiet look Gloria chose on 22 December 2026 ("B: Quiet").
+   assemble.py adds this file after tutorial.css on the website pages only, so tutorial.html, the Substack screenshots and the share images keep their look.
+   The rules: one 760 px column; one action per page; one highlight colour (yellow = remember this); no box inside a box; the list of chapters waits behind its button. ===== */
+:root{--rule:#C9C9C6;--soft:#F6F6F4}
+:root[data-theme=dark]{--rule:#4A4A47;--soft:#1F1F1E}
+@media(min-width:900px){.site .wrap:not(.wide){max-width:840px;padding:0 40px}}
+
+/* links and buttons */
+.site main a:not(.btn){text-decoration-color:var(--hair)}
+.site main a:not(.btn):hover{text-decoration-color:var(--ink)}
+.site .btn{font-family:var(--sans);font-weight:600}
+.site .btn.cp-start,.site .btn.cp-next,.site .btn.cp-mark{box-shadow:none;border-color:transparent}
+.site .btn.cp-start:hover,.site .btn.cp-next:hover,.site .btn.cp-mark:hover{box-shadow:none;transform:none;background:#FFD91F}
+
+/* top bar: Chapters, Map, the tutorial, the dark-mode switch without its visible word */
+.site .bar{border-bottom-color:transparent}
+.site .bar .wrap{font:400 14px/1.3 var(--sans)}
+.site .ts-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.site .bar .theme-switch{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;min-width:44px;margin-left:auto}
+.site .bar-back,.site .bar-tut,.site a.bar-tut{text-decoration:none;font-weight:400;color:var(--grey)}
+.site .bar-back:hover,.site a.bar-tut:hover{color:var(--ink);text-decoration:underline}
+.site .bar-tut::before{display:none}
+
+/* foot of every page: when it was checked, and Subscribe */
+.pg-foot{margin:56px 0 0;padding:18px 0 0;border-top:1px solid var(--hair2);font:400 14px/1.5 var(--sans);color:var(--grey)}
+.pg-foot p{margin:0 0 4px;font:inherit}
+.pg-foot a{color:inherit}
+
+/* ---- start page: title and drawing, lede, one button, what you get, the chapters ---- */
+.site .hero-grid{padding-top:32px}
+.site .map g.lead,.site .map .ld,.site .map .ldot{display:none}   /* the lines that led to the drawing's labels */
+.site .map svg{height:auto}
+@media(min-width:900px){
+ .site .hero-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:40px;align-items:center}
+ .site .display{font-size:46px;line-height:1.04}
+ .site .map{margin-top:0}
+ .site .lede{font-size:20px}
+}
+.site main>.cp-top{margin-top:26px;flex-direction:row-reverse;justify-content:flex-end}
+.site .cp-meta,.site .cp-kick,.site .cp-progress{font:400 14px/1.3 var(--sans)}
+.site .k-promise{border:0;padding:0;margin:52px 0 0;background:none}
+.site .k-promise p{margin-bottom:12px}
+.site .k-promise ul{list-style:none;padding:0}
+.site .k-promise li{position:relative;padding-left:26px;margin-bottom:.4em}
+.site .k-promise li::before{content:"";position:absolute;left:3px;top:.35em;width:5px;height:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.site .sec.cp-route{border-top:0;margin-top:52px;padding-top:0}
+.site .cp-route>h2{font:700 17px/1.35 var(--sans);letter-spacing:-.01em;margin-bottom:6px}
+.site .cp-sum{font:400 14px/1.45 var(--sans);color:var(--grey)}
+.site .cp-progress{margin:10px 0}
+.site .cp-progress.zero{display:none}   /* no empty bar before the first chapter is marked (tutorial.js) */
+.site .cp-track{height:6px;border:0;background:var(--ground)}
+.site .cp-list{border-top:0;margin:0}
+.site main .cp-list li{border-bottom:0}
+.site .cp-list a{grid-template-columns:26px 1fr auto;gap:4px 12px;padding:9px 0;min-height:44px;align-items:baseline}
+.site .cp-list a:hover{background:none}
+.site .cp-list a:hover .cp-t{text-decoration:underline;text-underline-offset:3px}
+.site .cp-n{border:0;width:auto;height:auto;font:500 15px/1.3 var(--sans);color:var(--grey);background:none;place-items:center start}
+.site .cp-list li.done .cp-n{width:22px;height:22px;border-radius:50%;place-items:center}
+.site .cp-t{font-weight:500;font-size:16.5px}
+.site .cp-min{color:var(--grey);font:400 13.5px/1.3 var(--sans)}
+.site .cp-list li.next .cp-min::before{content:none}
+@media(max-width:520px){.site .cp-list a{grid-template-columns:26px 1fr}}
+
+/* ---- introduction and chapter pages ---- */
+.site.chapter .toc-btn{display:inline-block!important}   /* a drawer at every width: tutorial.css shows a fixed column from 1400 px */
+.site.chapter .toc-scrim:not([hidden]){display:block!important}
+.site .toc .toc-title{font-family:var(--sans)}
+.site .toc a.on span{background:none;font-weight:700}
+@media(min-width:1400px){
+ .site.chapter .toc{position:fixed;z-index:40;top:0;left:0;bottom:0;width:320px;max-height:none;background:var(--paper);border-right:1px solid var(--hair);padding:22px 20px 24px;overflow-y:auto;transform:translateX(-100%);visibility:hidden}
+ .site.chapter .toc.open{transform:none;visibility:visible}
+ .site.chapter .toc a{min-height:40px;padding-top:9px;padding-bottom:9px;font-size:15px}
+ .site.chapter .toc .cp-tn{top:9px}
+ .site .toc-close{display:block}
+}
+.site.chapter .cp-kick{margin-top:44px}
+.site.chapter .cp-kick b{color:inherit;font-weight:400}
+.site.chapter .cp-kick+.sec{margin-top:10px}
+.site.chapter .sec{border-top:0;padding-top:0}
+.site.chapter .sec>h1.cp-h1{font-size:clamp(32px,3vw,40px);margin-bottom:22px}
+.site.chapter .sub{margin-top:56px}
+.site.chapter .sub>h3{font-size:24px;margin-bottom:12px}
+.site .intro{margin-top:0}
+.site main :not(pre)>code{overflow-wrap:anywhere}
+/* a new term is bold; only a key point is highlighted */
+.site .term strong{background:none;padding:0;margin:0}
+.site .tip .box-label{background:none;padding:0}
+.site .tip,.site .caution{border-left:2px solid var(--hair);padding-left:18px}
+/* figures: a quiet panel between two thin lines */
+.site .figure,.site .artefact{margin-top:32px;margin-bottom:36px}
+.site .frame{border:0;background:none;padding:22px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.site .fig-title{font:700 16px/1.35 var(--sans);letter-spacing:-.005em}
+.site .k-badge{border:0;padding:0;background:none;color:var(--grey);font:400 13px/1.3 var(--sans);letter-spacing:0;text-transform:none}
+.site .k-badge::first-letter{text-transform:uppercase}
+.site .k-rail,.site .k-rail li{border-color:var(--rule)}
+.site .k-readout{border-top-color:var(--hair)}
+.site .controls .btn,.site .tabs .btn,.site [role=tablist] .btn{border-color:var(--rule)}
+.site .you{background:var(--soft);border:0}
+.site .ai{background:none;border:0;padding:4px 0 0}
+.site .you .box-label,.site .ai .box-label{font:600 13px/1.3 var(--sans);letter-spacing:0;color:var(--grey)}
+.site thead th,.site .rtable td::before{font:400 13.5px/1.3 var(--sans)}
+.site thead th{border-bottom-color:var(--hair)}
+.site td,.site tbody th{border-bottom-color:var(--hair2)}
+.site details.more>summary{font:500 15px/1.3 var(--sans)}
+/* a prompt to copy: one grey panel */
+.site .artefact{background:var(--soft);border-color:transparent}
+.site .artefact pre{padding-top:4px}
+.site .art-bar{padding-left:16px;border-color:transparent}
+.site .art-label{font:600 14px/1.3 var(--sans);letter-spacing:0}
+.site .art-label b{font-weight:400}
+.site .art-bar .copy{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.site .ph{background:none;padding:0;color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--mute);text-underline-offset:4px}
+/* the end: one way on, one way back */
+.site .quest.cp-end{border:0;margin-top:56px;padding:0;display:flex;flex-direction:column}
+.site .cp-end .cp-progress{display:none}
+.site .cp-end .cp-act{margin-top:0}
+.site .cp-end .cp-prev{border-top:0;margin-top:12px;padding:0;font-size:14.5px}
+.site .cp-end .cp-undo{font-family:var(--sans)}
 
 </style>
 </head>
 <body class="site chapter">
-<header class="bar"><div class="wrap wide"><span class="bar-place"><button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc"><span aria-hidden="true">☰</span><span class="tb-label"> Chapters</span></button><a class="bar-back" href="../../"><span aria-hidden="true">←</span> Map</a><a class="bar-tut" href="../"><span class="bn-pre">Tutorial </span>1.3<span class="bn-long"> · Delegating to an agent</span></a></span><nav class="bar-links" aria-label="The Long Build on Substack"><a class="bar-sub" href="https://gloriamu.substack.com/subscribe">Subscribe</a></nav><button class="theme-switch" type="button" role="switch" aria-checked="false"><span class="ts-label">Dark<span class="ts-long"> mode</span></span><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span></span></button></div></header>
+<header class="bar"><div class="wrap wide"><span class="bar-place"><button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc"><span aria-hidden="true">☰</span><span class="tb-label"> Chapters</span></button><a class="bar-back" href="../../"><span aria-hidden="true">←</span> Map</a><a class="bar-tut" href="../"><span class="bn-pre">Tutorial </span>1.3<span class="bn-long"> · Delegating to an agent</span></a></span><button class="theme-switch" type="button" role="switch" aria-checked="false"><span class="ts-label">Dark<span class="ts-long"> mode</span></span><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span></span></button></div></header>
 <div class="wrap">
 <nav class="toc" id="toc" aria-label="Chapters"><div class="toc-head"><p class="toc-title">Tutorial 1.3 · Chapters</p><button class="toc-close" type="button">Close <span aria-hidden="true">✕</span></button></div><div class="toc-list"><ol>
 <li class="h2 cp-home"><a href="../"><span class="cp-tn"></span><span>Tutorial start</span></a></li>
+<li class="h2" data-cp="introduction"><a href="../introduction/"><span class="cp-tn"></span><span>Introduction</span></a></li>
 <li class="h2" data-cp="how-big-a-task"><a href="../1-how-big-a-task/"><span class="cp-tn">1. </span><span>How big a task can you hand an agent?</span></a></li>
 <li class="h2" data-cp="a-folder-of-copies"><a href="#a-folder-of-copies"><span class="cp-tn">2. </span><span>Give the agent a folder of copies, not your files</span></a></li>
 <li class="h2" data-cp="permission-modes"><a href="../3-permission-modes/"><span class="cp-tn">3. </span><span>Decide what the agent may do without asking</span></a></li>
@@ -1234,7 +1353,7 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 <li class="h2" data-cp="mistakes"><a href="../7-mistakes/"><span class="cp-tn">7. </span><span>Five common mistakes when you hand AI a whole task</span></a></li>
 </ol></div></nav>
 <div class="toc-scrim" hidden></div>
-<main class="cp-page" data-tid="D1.3" data-cps="[[&quot;how-big-a-task&quot;,&quot;../1-how-big-a-task/&quot;],[&quot;a-folder-of-copies&quot;,&quot;../2-a-folder-of-copies/&quot;],[&quot;permission-modes&quot;,&quot;../3-permission-modes/&quot;],[&quot;where-the-agent-runs&quot;,&quot;../4-where-the-agent-runs/&quot;],[&quot;watch-and-steer&quot;,&quot;../5-watch-and-steer/&quot;],[&quot;background-and-phone&quot;,&quot;../6-background-and-phone/&quot;],[&quot;mistakes&quot;,&quot;../7-mistakes/&quot;]]" data-cur="a-folder-of-copies">
+<main class="cp-page" data-tid="D1.3" data-cps="[[&quot;how-big-a-task&quot;,&quot;../1-how-big-a-task/&quot;],[&quot;a-folder-of-copies&quot;,&quot;../2-a-folder-of-copies/&quot;],[&quot;permission-modes&quot;,&quot;../3-permission-modes/&quot;],[&quot;where-the-agent-runs&quot;,&quot;../4-where-the-agent-runs/&quot;],[&quot;watch-and-steer&quot;,&quot;../5-watch-and-steer/&quot;],[&quot;background-and-phone&quot;,&quot;../6-background-and-phone/&quot;],[&quot;mistakes&quot;,&quot;../7-mistakes/&quot;]]" data-intro="../introduction/" data-cur="a-folder-of-copies">
 <p class="cp-kick"><b>Chapter 2 of 7</b> · 2 min</p>
 <section class="sec" id="sec-a-folder-of-copies" aria-labelledby="a-folder-of-copies"><h1 class="cp-h1" id="a-folder-of-copies">Give the agent a folder of copies, not your files</h1>
 <p><strong>Step 2 of 5: make the folder.</strong> There are two ways to give an agent its files.</p>
@@ -1256,12 +1375,13 @@ main p code,main li code,main td code{overflow-wrap:anywhere}
 
 </main>
 <section class="quest cp-end" aria-label="Your progress" data-id="D1.3" data-cp="a-folder-of-copies">
-<div class="cp-progress"><span class="cp-track" aria-hidden="true"><span class="cp-fill"></span></span><span class="cp-count">0 of 7 chapters done</span></div>
+<div class="cp-progress zero"><span class="cp-track" aria-hidden="true"><span class="cp-fill"></span></span><span class="cp-count">0 of 7 chapters done</span></div>
 <p class="cp-act"><a class="btn cp-next" href="../3-permission-modes/">Go to chapter 3 <span aria-hidden="true">→</span></a></p>
 <p class="cp-next-t">Next: 3. Decide what the agent may do without asking</p>
 <p class="cp-done-line" hidden><span class="cp-done-t">Chapter 2 done <span aria-hidden="true">✓</span></span><button class="cp-undo" type="button">Mark as not done</button></p>
 <p class="cp-prev"><a href="../1-how-big-a-task/"><span aria-hidden="true">←</span> Previous: 1. How big a task can you hand an agent?</a></p>
 </section>
+<footer class="pg-foot"><p><a href="https://gloriamu.substack.com/subscribe">Subscribe</a> to get new tutorials by email.</p></footer>
 <div style="height:80px"></div>
 </div>
 <script>
@@ -1675,7 +1795,7 @@ $$('#altitude-ladder, #one-session, #hidden-instruction, #project-setup, #break-
   scrim.addEventListener('click',function(){close(true);});
   var x=$('.toc-close',nav); if(x)x.addEventListener('click',function(){close(true);});   /* website pages: the panel's Close button */
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open'))close(true);});
-  links.forEach(function(a){a.addEventListener('click',function(){if(!wide.matches)close(false);});});
+  links.forEach(function(a){a.addEventListener('click',function(){if(!wide.matches||document.body.classList.contains('site'))close(false);});});   /* the website's panel is a drawer at every width */
   if(wide.addEventListener)wide.addEventListener('change',function(){close(false);});
 })();
 /* ---------- quest complete: stamp this stop as done; the course map reads the same list (localStorage 'tlb-done', JSON array of ids) ---------- */
@@ -1711,7 +1831,7 @@ $$('#altitude-ladder, #one-session, #hidden-instruction, #project-setup, #break-
 (function(){
   var m=$('main[data-cps]'); if(!m)return;
   var tid=m.getAttribute('data-tid'), list=JSON.parse(m.getAttribute('data-cps')), ids=list.map(function(x){return x[0];}), N=ids.length;
-  var PK='tlb-progress', DK='tlb-done', memP=null, memD=null, q=$('.cp-end'), canStore=true;
+  var PK='tlb-progress', DK='tlb-done', memP=null, memD=null, q=$('.cp-end'), canStore=true, INTRO='introduction', introHref=m.getAttribute('data-intro');
   var STAMP='<svg class="stamp" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="st-bg" cx="12" cy="12" r="10.6"/><circle class="st-ring" cx="12" cy="12" r="10.6"/><circle class="st-in" cx="12" cy="12" r="7.7"/><path class="st-tick" d="M8 12.4l2.8 2.9 5.4-6.1"/></svg>';
   try{localStorage.setItem('tlb-test','1');localStorage.removeItem('tlb-test');}catch(e){canStore=false;}   /* storage blocked: the link to the next chapter stays a plain link */
   function get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
@@ -1723,10 +1843,12 @@ $$('#altitude-ladder, #one-session, #hidden-instruction, #project-setup, #break-
     if(!Array.isArray(a))a=readD().indexOf(tid)>=0?ids.slice():[];
     return ids.filter(function(x){return a.indexOf(x)>=0;});
   }
-  function save(a,touch){   /* touch: the reader marked a chapter; this tutorial moves last in the object, which the map reads as the one read last */
-    var p=readP(), d=readD(), had=d.indexOf(tid)>=0, all=a.length===N;
+  /* the introduction has a tick of its own, kept in the same list; it is not a chapter and does not count */
+  function introRead(){var a=readP()[tid];return Array.isArray(a)?a.indexOf(INTRO)>=0:readD().indexOf(tid)>=0;}
+  function save(a,touch,intro){   /* touch: the reader marked a chapter; this tutorial moves last in the object, which the map reads as the one read last */
+    var p=readP(), d=readD(), had=d.indexOf(tid)>=0, all=a.length===N, keep=intro||introRead();
     if(touch)delete p[tid];
-    p[tid]=a; if(put(PK,p))memP=null; else memP=p;
+    p[tid]=keep?a.concat(INTRO):a; if(put(PK,p))memP=null; else memP=p;
     if(all&&!had)d.push(tid);   /* the newest stamp goes last: the map lands it when it opens */
     if(!all&&had)d=d.filter(function(x){return x!==tid;});
     if(all!==had){if(put(DK,d))memD=null; else memD=d;}
@@ -1737,14 +1859,16 @@ $$('#altitude-ladder, #one-session, #hidden-instruction, #project-setup, #break-
     var a=marked(), n=a.length, first=-1, i;
     if((n===N)!==(readD().indexOf(tid)>=0))save(a);   /* marks changed in another tab: keep the map's stamp in step */
     for(i=0;i<N;i++)if(a.indexOf(ids[i])<0){first=i;break;}
-    $$('li[data-cp]').forEach(function(li){var id=li.getAttribute('data-cp');li.classList.toggle('done',a.indexOf(id)>=0);li.classList.toggle('next',first>=0&&id===ids[first]);});
+    $$('li[data-cp]').forEach(function(li){var id=li.getAttribute('data-cp');li.classList.toggle('done',id===INTRO?introRead():a.indexOf(id)>=0);li.classList.toggle('next',first>=0&&id===ids[first]);});
     $$('.cp-fill').forEach(function(f){f.style.width=(n/N*100).toFixed(1)+'%';});
+    $$('.cp-progress').forEach(function(x){x.classList.toggle('zero',!n);});   /* no empty bar before the first chapter is marked */
     $$('.cp-count').forEach(function(c){c.textContent=count(n);});
-    $$('.cp-start').forEach(function(go){   /* both start buttons of the start page */
-      go.setAttribute('href',list[first<0?0:first][1]);
-      go.firstChild.nodeValue=(first<0?'Read again from chapter 1':n?'Continue with chapter '+(first+1):'Start chapter 1')+' ';
+    $$('.cp-start').forEach(function(go){   /* the start button (the page holds it twice: wide and phone) */
+      var fresh=!n&&!introRead();
+      go.setAttribute('href',fresh?introHref:list[first<0?0:first][1]);
+      go.firstChild.nodeValue=(first<0?'Read again from chapter 1':fresh?'Start with the introduction':n?'Continue with chapter '+(first+1):'Start chapter 1')+' ';
     });
-    if(!q)return;
+    if(!q||q.hasAttribute('data-is-intro'))return;
     var me=q.getAttribute('data-cp'), d=a.indexOf(me)>=0, state;
     q.classList.toggle('is-done',d); $('.cp-done-line',q).hidden=!d;
     if(q.hasAttribute('data-last')){
@@ -1764,9 +1888,12 @@ $$('#altitude-ladder, #one-session, #hidden-instruction, #project-setup, #break-
   }
   if(!canStore){   /* storage blocked: no count that never moves, and say that progress is not saved */
     $$('.cp-progress').forEach(function(x){x.style.display='none';});
-    var sum=$('.cp-sum'); if(sum)sum.textContent='Read one chapter at a time. This browser does not save progress, so note your chapter number when you stop.';
+    var sum=$('.cp-sum'); if(sum){sum.hidden=false;sum.textContent='Read one chapter at a time. This browser does not save progress, so note your chapter number when you stop.';}
   }
-  if(q){
+  if(q&&q.hasAttribute('data-is-intro'))$('.cp-next',q).addEventListener('click',function(e){
+    if(canStore&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!introRead())save(marked(),true,true);
+  });
+  else if(q){
     var me=q.getAttribute('data-cp'), last=q.hasAttribute('data-last'), mk=$('.cp-mark',q), go=$('.cp-next',q);
     if(last){
       mk.parentNode.hidden=false;
