@@ -449,8 +449,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:28px;background:var(--pape
 
 /* table first columns on wide screens (D1.1's plan and product tables) */
 @media (min-width:700px){
- #sec-do-you-need-a-paid-plan .rtable thead th:first-child,#sec-do-you-need-a-paid-plan .rtable tbody th,#sec-when-you-need-images-video-or-voice .rtable thead th:first-child,#sec-when-you-need-images-video-or-voice .rtable tbody th{width:24%;min-width:11em;white-space:nowrap}
+ #sec-do-you-need-a-paid-plan .rtable thead th:first-child,#sec-do-you-need-a-paid-plan .rtable tbody th,#sec-when-you-need-images-video-or-voice .rtable thead th:first-child,#sec-when-you-need-images-video-or-voice .rtable tbody th{width:27%;min-width:11em;white-space:nowrap}
  .ttable tbody th{width:22%}
+ main .wtable tbody th code{overflow-wrap:break-word}   /* a file name keeps its comma beside it */
  .rtable:not(.ttable):not(.wtable) thead th:first-child,.rtable:not(.ttable):not(.wtable) tbody th{min-width:11em;white-space:nowrap}
 }
 
@@ -1060,6 +1061,7 @@ main .cp-list li{margin:0;border-bottom:1px solid var(--hair)}
 .ww-mark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 13px/1 var(--sans);color:#111}
 .ww-yes .ww-mark{background:var(--mint)}.ww-no .ww-mark{background:var(--pink)}
 .ww-why{display:block;margin-top:3px;font-size:13px;color:var(--grey)}
+@media(max-width:759px){.ww-check tbody th,.ww-check td{width:100%;border:0;padding:3px 0 5px}}   /* stacked on a phone, like every table */
 /* a knowledge base that grows */
 #kb-grows .we-top{margin-bottom:14px}
 .kb{display:grid;gap:14px}
